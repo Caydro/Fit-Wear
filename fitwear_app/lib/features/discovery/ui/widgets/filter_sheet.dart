@@ -5,6 +5,7 @@ import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/l10n/label_helpers.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/utils/money_format.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/features/catalog/domain/models/catalog_models.dart';
@@ -12,7 +13,6 @@ import 'package:fit_wear/features/discovery/domain/models/discovery_models.dart'
 import 'package:fit_wear/features/discovery/ui/view_models/filter_sheet_view_model.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/listing/ui/widgets/listing_labels.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -447,10 +447,8 @@ class _PriceRangeState extends State<_PriceRange> {
 
   String _major(int? minor) => minor == null ? '' : '${minor ~/ widget.minorPerMajor}';
 
-  int? _minor(String text) {
-    final value = int.tryParse(text.trim());
-    return value == null ? null : value * widget.minorPerMajor;
-  }
+  // Accepts Arabic digits and decimals, like every money field in the app.
+  int? _minor(String text) => parseMoneyInput(text);
 
   @override
   void didUpdateWidget(_PriceRange old) {
@@ -479,8 +477,7 @@ class _PriceRangeState extends State<_PriceRange> {
           child: TextField(
             controller: _min,
             decoration: decoration(l10n.filterPriceMin),
-            keyboardType: TextInputType.number,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
             textInputAction: TextInputAction.next,
             onChanged: _changed,
           ),
@@ -490,8 +487,7 @@ class _PriceRangeState extends State<_PriceRange> {
           child: TextField(
             controller: _max,
             decoration: decoration(l10n.filterPriceMax),
-            keyboardType: TextInputType.number,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
             textInputAction: TextInputAction.done,
             onChanged: _changed,
           ),

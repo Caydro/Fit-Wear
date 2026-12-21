@@ -19,6 +19,7 @@ import 'package:fit_wear/core/di/register_module.dart' as _i787;
 import 'package:fit_wear/core/error/error_mapper.dart' as _i145;
 import 'package:fit_wear/core/network/api_client.dart' as _i202;
 import 'package:fit_wear/core/network/resilience/single_flight.dart' as _i162;
+import 'package:fit_wear/core/realtime/realtime_client.dart' as _i685;
 import 'package:fit_wear/core/services/app_info_service.dart' as _i196;
 import 'package:fit_wear/core/services/connectivity_service.dart' as _i355;
 import 'package:fit_wear/core/services/crash_reporter.dart' as _i598;
@@ -50,6 +51,20 @@ import 'package:fit_wear/features/catalog/data/services/catalog_api_service.dart
     as _i639;
 import 'package:fit_wear/features/catalog/domain/repositories/catalog_repository.dart'
     as _i640;
+import 'package:fit_wear/features/chat/data/repositories/chat_repository_impl.dart'
+    as _i1065;
+import 'package:fit_wear/features/chat/data/services/chat_api_service.dart'
+    as _i75;
+import 'package:fit_wear/features/chat/domain/repositories/chat_repository.dart'
+    as _i299;
+import 'package:fit_wear/features/chat/ui/view_models/inbox_view_models.dart'
+    as _i464;
+import 'package:fit_wear/features/deals/data/repositories/deals_repository_impl.dart'
+    as _i988;
+import 'package:fit_wear/features/deals/data/services/deals_api_service.dart'
+    as _i546;
+import 'package:fit_wear/features/deals/domain/repositories/deals_repository.dart'
+    as _i880;
 import 'package:fit_wear/features/discovery/data/repositories/discovery_repository_impl.dart'
     as _i1014;
 import 'package:fit_wear/features/discovery/data/repositories/search_area_repository_impl.dart'
@@ -132,6 +147,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i895.Connectivity>(() => registerModule.connectivity);
     gh.lazySingleton<_i162.SingleFlight>(() => registerModule.singleFlight);
+    gh.lazySingleton<_i685.WebSocketConnector>(
+      () => _i685.WebSocketConnector(),
+    );
     gh.lazySingleton<_i257.CurrentLocale>(() => _i257.CurrentLocale());
     gh.lazySingleton<_i361.Dio>(
       () => registerModule.refreshDio(
@@ -208,6 +226,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i355.ConnectivityService>(),
       ),
     );
+    gh.lazySingleton<_i685.RealtimeAuthorizer>(
+      () => _i685.RealtimeAuthorizer(gh<_i202.ApiClient>()),
+    );
     gh.factory<_i842.LocationPermissionViewModel>(
       () => _i842.LocationPermissionViewModel(
         gh<_i374.DeviceLocationService>(),
@@ -219,6 +240,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i639.CatalogApiService>(
       () => _i639.CatalogApiService(gh<_i202.ApiClient>()),
+    );
+    gh.lazySingleton<_i75.ChatApiService>(
+      () => _i75.ChatApiService(gh<_i202.ApiClient>()),
+    );
+    gh.lazySingleton<_i546.DealsApiService>(
+      () => _i546.DealsApiService(gh<_i202.ApiClient>()),
     );
     gh.lazySingleton<_i770.DiscoveryApiService>(
       () => _i770.DiscoveryApiService(gh<_i202.ApiClient>()),
@@ -266,6 +293,26 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i145.ErrorMapper>(),
       ),
     );
+    gh.lazySingleton<_i299.NotificationsRepository>(
+      () => _i1065.NotificationsRepositoryImpl(
+        gh<_i75.ChatApiService>(),
+        gh<_i145.ErrorMapper>(),
+      ),
+    );
+    gh.lazySingleton<_i685.RealtimeClient>(
+      () => _i685.PusherRealtimeClient(
+        gh<_i708.AppConfigRepository>(),
+        gh<_i685.RealtimeAuthorizer>(),
+        gh<_i685.WebSocketConnector>(),
+        gh<_i106.AuthRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i880.DealsRepository>(
+      () => _i988.DealsRepositoryImpl(
+        gh<_i546.DealsApiService>(),
+        gh<_i145.ErrorMapper>(),
+      ),
+    );
     gh.lazySingleton<_i873.FavoritesRepository>(
       () => _i1014.FavoritesRepositoryImpl(
         gh<_i770.DiscoveryApiService>(),
@@ -276,6 +323,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i147.LocationRepository>(
       () => _i593.LocationRepositoryImpl(
         gh<_i478.PlacesApiService>(),
+        gh<_i145.ErrorMapper>(),
+      ),
+    );
+    gh.lazySingleton<_i299.ChatRepository>(
+      () => _i1065.ChatRepositoryImpl(
+        gh<_i75.ChatApiService>(),
         gh<_i145.ErrorMapper>(),
       ),
     );
@@ -338,6 +391,14 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i516.MySizesViewModel(
         gh<_i640.CatalogRepository>(),
         gh<_i124.ProfileRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i464.BadgesViewModel>(
+      () => _i464.BadgesViewModel(
+        gh<_i299.ChatRepository>(),
+        gh<_i299.NotificationsRepository>(),
+        gh<_i685.RealtimeClient>(),
+        gh<_i106.AuthRepository>(),
       ),
     );
     gh.factory<_i713.DeleteAccountViewModel>(

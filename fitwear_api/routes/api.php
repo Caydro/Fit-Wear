@@ -6,7 +6,9 @@ use App\Http\Controllers\Api\V1\Auth\RegisterController;
 use App\Http\Controllers\Api\V1\Auth\SessionController;
 use App\Http\Controllers\Api\V1\Auth\SocialAuthController;
 use App\Http\Controllers\Api\V1\Auth\TokenRefreshController;
+use App\Http\Controllers\Api\V1\Chat\ConversationController;
 use App\Http\Controllers\Api\V1\ConfigController;
+use App\Http\Controllers\Api\V1\Deals\DealController;
 use App\Http\Controllers\Api\V1\Discovery\FavoriteController;
 use App\Http\Controllers\Api\V1\Discovery\ItemSearchController;
 use App\Http\Controllers\Api\V1\Discovery\SavedSearchController;
@@ -27,12 +29,16 @@ use App\Http\Controllers\Api\V1\Me\AccountController;
 use App\Http\Controllers\Api\V1\Me\AddressController;
 use App\Http\Controllers\Api\V1\Me\AvatarController;
 use App\Http\Controllers\Api\V1\Me\ConsentController;
+use App\Http\Controllers\Api\V1\Me\DeviceController;
+use App\Http\Controllers\Api\V1\Me\NotificationController;
 use App\Http\Controllers\Api\V1\Me\PhoneController;
 use App\Http\Controllers\Api\V1\Me\ProfileController;
 use App\Http\Controllers\Api\V1\Me\SizeController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\Places\PlaceController;
 use App\Http\Controllers\Api\V1\UserController;
+use App\Http\Controllers\Api\V1\Users\BlockController;
+use App\Http\Controllers\Api\V1\Users\UserReviewController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->name('v1.')->group(function (): void {
@@ -49,6 +55,7 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
         Route::get('legal/{slug}', [LegalDocumentController::class, 'show'])->name('legal.show');
         Route::get('users/{user}', [UserController::class, 'show'])->name('users.show');
         Route::get('users/{user}/items', [UserController::class, 'items'])->name('users.items');
+        Route::get('users/{user}/reviews', [UserReviewController::class, 'index'])->name('users.reviews');
     });
 
     // Discovery is public; a token adds "my sizes", favourites and hides the member's own items.
@@ -112,6 +119,42 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
         Route::post('items/{item}/photos', [ItemPhotoController::class, 'store'])->middleware('throttle:uploads')->name('items.photos.store');
         Route::put('items/{item}/photos/order', [ItemPhotoController::class, 'order'])->name('items.photos.order');
         Route::delete('items/{item}/photos/{media}', [ItemPhotoController::class, 'destroy'])->name('items.photos.destroy');
+
+        // Deals.
+        Route::post('items/{item}/deals', [DealController::class, 'store'])->middleware(['throttle:deals', 'idempotent'])->name('items.deals.store');
+        Route::get('deals', [DealController::class, 'index'])->name('deals.index');
+        Route::get('deals/{deal}', [DealController::class, 'show'])->name('deals.show');
+        Route::middleware('throttle:deal-actions')->prefix('deals/{deal}')->name('deals.')->group(function (): void {
+            Route::post('counter', [DealController::class, 'counter'])->middleware('throttle:deals')->name('counter');
+            Route::post('accept', [DealController::class, 'accept'])->name('accept');
+            Route::post('decline', [DealController::class, 'decline'])->name('decline');
+            Route::post('cancel', [DealController::class, 'cancel'])->name('cancel');
+            Route::post('arrange', [DealController::class, 'arrange'])->name('arrange');
+            Route::post('ship', [DealController::class, 'ship'])->name('ship');
+            Route::post('received', [DealController::class, 'received'])->name('received');
+            Route::post('review', [DealController::class, 'review'])->name('review');
+        });
+
+        // Chat.
+        Route::post('items/{item}/conversation', [ConversationController::class, 'store'])->name('items.conversation');
+        Route::get('conversations', [ConversationController::class, 'index'])->name('conversations.index');
+        Route::get('conversations/unread', [ConversationController::class, 'unread'])->name('conversations.unread');
+        Route::get('conversations/{conversation}', [ConversationController::class, 'show'])->name('conversations.show');
+        Route::get('conversations/{conversation}/messages', [ConversationController::class, 'messages'])->name('conversations.messages');
+        Route::post('conversations/{conversation}/messages', [ConversationController::class, 'send'])->middleware('throttle:messages')->name('conversations.send');
+        Route::post('conversations/{conversation}/read', [ConversationController::class, 'read'])->name('conversations.read');
+        Route::post('conversations/{conversation}/typing', [ConversationController::class, 'typing'])->middleware('throttle:typing')->name('conversations.typing');
+
+        // Safety.
+        Route::get('me/blocks', [BlockController::class, 'index'])->name('me.blocks.index');
+        Route::post('users/{user}/block', [BlockController::class, 'store'])->name('users.block');
+        Route::delete('users/{user}/block', [BlockController::class, 'destroy'])->name('users.unblock');
+
+        // Notifications.
+        Route::get('me/notifications', [NotificationController::class, 'index'])->name('me.notifications.index');
+        Route::post('me/notifications/read', [NotificationController::class, 'read'])->name('me.notifications.read');
+        Route::post('me/devices', [DeviceController::class, 'store'])->name('me.devices.store');
+        Route::delete('me/devices', [DeviceController::class, 'destroy'])->name('me.devices.destroy');
 
         Route::middleware('throttle:places')->prefix('places')->name('places.')->group(function (): void {
             Route::get('autocomplete', [PlaceController::class, 'autocomplete'])->name('autocomplete');

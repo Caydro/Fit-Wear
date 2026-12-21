@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Http\Resources;
+
+use App\Enums\DealStatus;
+use App\Models\Conversation;
+use App\Services\Chat\ChatService;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * An inbox row or chat header, from the viewer's side.
+ *
+ * @mixin Conversation
+ */
+class ConversationResource extends JsonResource
+{
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        $viewer = $request->user();
+        $chat = app(ChatService::class);
+        $isBuyer = $viewer->id === $this->buyer_id;
+        $other = $isBuyer ? $this->seller : $this->buyer;
+        $otherReadAt = $isBuyer ? $this->seller_last_read_at : $this->buyer_last_read_at;
+
+        return [
+            'id' => $this->ulid,
+            'my_role' => $isBuyer ? 'buyer' : 'seller',
+            'item' => new ItemCardResource($this->item),
+            'other_party' => new UserSummaryResource($other),
+            'last_message' => $this->whenLoaded('latestMessage', fn () => $this->latestMessage === null
+                ? null
+                : (new MessageResource($this->latestMessage->setRelation('conversation', $this->resource)))->resolve($request)),
+            'unread_count' => $chat->unreadCountFor($this->resource, $viewer),
+            'other_read_at' => $otherReadAt?->toIso8601String(),
+            'contact_unlocked' => $this->contact_unlocked_at !== null,
+            'open_deal' => $this->openDealSummary(),
+            'is_blocked' => $other !== null && $viewer->isBlockedWith($other),
+            'last_message_at' => $this->last_message_at?->toIso8601String(),
+        ];
+    }
+
+    /**
+     * The deal currently in play in this chat, for the banner above the messages.
+     *
+     * @return array{id: string, status: string, kind: string}|null
+     */
+    private function openDealSummary(): ?array
+    {
+        $deal = $this->deals()
+            ->whereIn('status', DealStatus::values(DealStatus::open()))
+            ->latest('id')
+            ->first(['ulid', 'status', 'kind']);
+
+        return $deal === null ? null : ['id' => $deal->ulid, 'status' => $deal->status->value, 'kind' => $deal->kind->value];
+    }
+}

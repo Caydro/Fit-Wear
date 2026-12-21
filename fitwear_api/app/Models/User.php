@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Image\Enums\Fit;
@@ -90,6 +91,65 @@ class User extends Authenticatable implements HasMedia
     public function items(): HasMany
     {
         return $this->hasMany(Item::class);
+    }
+
+    /**
+     * Members this member blocked.
+     *
+     * @return BelongsToMany<User, $this>
+     */
+    public function blockedUsers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'user_blocks', 'blocker_id', 'blocked_id')->withPivot('created_at');
+    }
+
+    /**
+     * True when either member blocked the other: they can't see each other's items or talk.
+     */
+    public function isBlockedWith(User $other): bool
+    {
+        return DB::table('user_blocks')
+            ->where(fn ($q) => $q->where('blocker_id', $this->id)->where('blocked_id', $other->id))
+            ->orWhere(fn ($q) => $q->where('blocker_id', $other->id)->where('blocked_id', $this->id))
+            ->exists();
+    }
+
+    /**
+     * Ids of members on either side of a block with this member.
+     *
+     * @return list<int>
+     */
+    public function blockedEitherWayIds(): array
+    {
+        return DB::table('user_blocks')->where('blocker_id', $this->id)->pluck('blocked_id')
+            ->merge(DB::table('user_blocks')->where('blocked_id', $this->id)->pluck('blocker_id'))
+            ->unique()->values()->all();
+    }
+
+    /**
+     * @return HasMany<DeviceToken, $this>
+     */
+    public function deviceTokens(): HasMany
+    {
+        return $this->hasMany(DeviceToken::class);
+    }
+
+    /**
+     * Push tokens for the notification channel.
+     *
+     * @return list<string>
+     */
+    public function routeNotificationForPush(): array
+    {
+        return $this->deviceTokens()->pluck('token')->all();
+    }
+
+    /**
+     * Private realtime channel for this member.
+     */
+    public function receivesBroadcastNotificationsOn(): string
+    {
+        return 'users.'.$this->ulid;
     }
 
     /**

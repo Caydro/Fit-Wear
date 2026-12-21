@@ -661,5 +661,352 @@
   "newItemAlerts": "New-item alerts",
   "savedSearchDeleted": "Search deleted",
   "similarItems": "Similar items nearby",
-  "searchEverything": "Everything"
+  "searchEverything": "Everything",
+  "navInbox": "Inbox",
+  "inboxMessages": "Messages",
+  "inboxOffers": "Offers",
+  "inboxEmptyTitle": "No messages yet",
+  "inboxEmptyBody": "When you message a member or get an offer, it shows here.",
+  "inboxSignIn": "Sign in to see your messages and offers.",
+  "dealsBuying": "Buying",
+  "dealsSelling": "Selling",
+  "dealsOpen": "Active",
+  "dealsClosed": "Finished",
+  "dealsEmptyTitle": "No offers here",
+  "dealsEmptyBody": "Offers you send or receive show here.",
+  "chatHint": "Message",
+  "chatSend": "Send",
+  "chatSendPhoto": "Send a photo",
+  "chatTyping": "typing...",
+  "chatSeen": "Seen",
+  "chatContactHidden": "Phone numbers and links show once a deal is accepted.",
+  "chatBlocked": "You can't message this member.",
+  "chatEmpty": "Say hello and ask anything about the item.",
+  "chatNotSent": "Not sent",
+  "chatRetry": "Retry",
+  "chatDiscard": "Delete",
+  "chatPhoto": "Photo",
+  "block": "Block",
+  "unblock": "Unblock",
+  "blockTitle": "Block {name}?",
+  "@blockTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blockBody": "You won't see each other's items or messages.",
+  "viewItem": "View item",
+  "viewDeal": "View deal",
+  "messageMember": "Message",
+  "dealKindPurchase": "Purchase",
+  "dealKindOffer": "Offer",
+  "dealKindExchange": "Exchange",
+  "dealKindRequest": "Free item request",
+  "dealStatusPending": "Waiting for an answer",
+  "dealStatusCountered": "Counter-offer",
+  "dealStatusAccepted": "Accepted",
+  "dealStatusScheduled": "Handover arranged",
+  "dealStatusShipped": "Shipped",
+  "dealStatusCompleted": "Completed",
+  "dealStatusDeclined": "Declined",
+  "dealStatusExpired": "Expired",
+  "dealStatusCancelled": "Cancelled",
+  "cardOpenedPurchase": "Wants to buy for {amount}",
+  "@cardOpenedPurchase": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cardOpenedOffer": "Offered {amount}",
+  "@cardOpenedOffer": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cardOpenedExchange": "Proposed an exchange: {count, plural, =1{1 item} other{{count} items}}",
+  "@cardOpenedExchange": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cardOpenedRequest": "Asked for this item",
+  "cardCounteredAmount": "Counter-offer: {amount}",
+  "@cardCounteredAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cardCounteredExchange": "Changed the exchange",
+  "cardAccepted": "Deal accepted",
+  "cardDeclined": "Declined",
+  "cardCancelled": "Deal cancelled",
+  "cardScheduled": "Handover arranged",
+  "cardShipped": "Shipped",
+  "cardReceived": "Confirmed receiving the item",
+  "cardCompleted": "Deal completed",
+  "cardExpired": "Offer expired",
+  "cardUnavailable": "The item went to another deal",
+  "topUpByBuyer": "+ {amount} top-up from the buyer",
+  "@topUpByBuyer": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "topUpBySeller": "+ {amount} top-up from the seller",
+  "@topUpBySeller": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dealYourTurn": "Your turn to answer",
+  "dealWaitingFor": "Waiting for {name}",
+  "@dealWaitingFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dealAnswerBy": "Answer by {date}",
+  "@dealAnswerBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dealTheirItem": "Item",
+  "dealOfferedItems": "Offered in exchange",
+  "dealTerms": "Terms",
+  "dealPrice": "Price",
+  "dealMessage": "Message",
+  "dealTimeline": "History",
+  "dealHandover": "Handover",
+  "dealPayCash": "Cash at the meet-up",
+  "dealPayInApp": "Pay in the app (protected)",
+  "dealPayInAppSoon": "Paying in the app opens soon.",
+  "dealCashNotProtected": "Cash is not covered by buyer protection.",
+  "actionAccept": "Accept",
+  "actionDecline": "Decline",
+  "actionCounter": "Counter",
+  "actionCancelDeal": "Cancel deal",
+  "actionWithdraw": "Withdraw offer",
+  "actionArrange": "Arrange handover",
+  "actionChangeArrangement": "Change handover",
+  "actionMarkShipped": "Mark as shipped",
+  "actionConfirmReceived": "I received the item",
+  "actionReview": "Rate this deal",
+  "actionChat": "Chat",
+  "declineTitle": "Decline this offer?",
+  "cancelDealTitle": "Cancel this deal?",
+  "cancelDealBody": "Any reserved items go back on sale.",
+  "cancelReasonHint": "Reason (optional)",
+  "receivedTitle": "Received the item?",
+  "receivedBody": "Only confirm after checking it. This completes your side of the deal.",
+  "keep": "Keep",
+  "confirm": "Confirm",
+  "arrangeTitle": "How will it change hands?",
+  "arrangePayment": "Payment",
+  "arrangeNoteHint": "Place and time, e.g. Saturday 5 pm, mall gate 5",
+  "shippingBuyerPaysShort": "Buyer pays shipping",
+  "shippingSellerPaysShort": "Seller pays shipping",
+  "reviewTitle": "How was it?",
+  "reviewHint": "A short note (optional)",
+  "reviewSend": "Send review",
+  "ratingStars": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@ratingStars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "doneAccepted": "Deal accepted. The items are reserved.",
+  "doneDeclined": "Offer declined.",
+  "doneCancelled": "Deal cancelled.",
+  "doneScheduled": "Handover arranged.",
+  "doneShipped": "Marked as shipped.",
+  "doneReceived": "Thanks for confirming.",
+  "doneReviewed": "Thanks for your review.",
+  "safetyTitle": "Stay safe at the meet-up",
+  "safetyPublic": "Meet in a busy public place, in daylight if you can.",
+  "safetyCheck": "Check the item before you confirm or pay.",
+  "safetyInApp": "Keep chats and payments in FitWear.",
+  "safetyOk": "Got it",
+  "composerPurchase": "Buy this item",
+  "composerOffer": "Make an offer",
+  "composerExchange": "Propose an exchange",
+  "composerRequest": "Ask for this item",
+  "composerCounter": "Counter-offer",
+  "composerYourOffer": "Your offer",
+  "composerListedAt": "Listed at {price}",
+  "@composerListedAt": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "composerPurchaseNote": "The seller confirms, then you arrange the handover together.",
+  "composerRequestNote": "Tell the owner why you'd like it. They choose who gets it.",
+  "composerPickItems": "Choose up to {max} of your items",
+  "@composerPickItems": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "composerNoItems": "You have no live items to offer yet.",
+  "composerListItem": "List an item",
+  "composerTopUp": "Cash top-up (optional)",
+  "composerWhoAdds": "Who adds the top-up?",
+  "composerIAdd": "I add it",
+  "composerTheyAdd": "They add it",
+  "composerMessage": "Add a message (optional)",
+  "composerSend": "Send",
+  "composerAmountMissing": "Enter an amount.",
+  "composerAmountTooHigh": "An offer can't be above the price.",
+  "composerItemsMissing": "Choose at least one of your items.",
+  "composerPayerMissing": "Choose who adds the top-up.",
+  "composerSent": "Sent. We'll tell you when they answer.",
+  "notificationsTitle": "Notifications",
+  "markAllRead": "Mark all as read",
+  "notificationsEmptyTitle": "You're all caught up",
+  "notificationsEmptyBody": "Offers, replies and saved-search matches show here.",
+  "notifOfferReceived": "{name} sent an offer for {item}",
+  "@notifOfferReceived": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifCountered": "{name} replied to the offer for {item}",
+  "@notifCountered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAccepted": "{name} accepted the deal for {item}",
+  "@notifAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDeclined": "{name} declined the deal for {item}",
+  "@notifDeclined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifCancelled": "{name} cancelled the deal for {item}",
+  "@notifCancelled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifScheduled": "{name} arranged the handover of {item}",
+  "@notifScheduled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifShipped": "{item} is on its way",
+  "@notifShipped": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifReceived": "{name} confirmed receiving their item",
+  "@notifReceived": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifCompleted": "Deal for {item} completed. Rate it now.",
+  "@notifCompleted": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifExpired": "The offer for {item} expired",
+  "@notifExpired": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifUnavailable": "{item} went to another deal",
+  "@notifUnavailable": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSavedSearch": "{count, plural, =1{1 new item matches} other{{count} new items match}} \"{name}\"",
+  "@notifSavedSearch": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "someone": "Someone",
+  "reviewsTitle": "Reviews",
+  "reviewsEmpty": "No reviews yet",
+  "seeReviews": "See reviews"
 }

@@ -27,6 +27,14 @@ class ConfigController extends Controller
             'store_urls' => $settings->get('app.store_urls', ['android' => null, 'ios' => null]),
             'maintenance' => (bool) $settings->get('app.maintenance', false),
             'feature_flags' => $settings->get('feature_flags', []),
+            'payments_enabled' => (bool) $settings->get('payments_enabled', false),
+            // Public connection details for the realtime chat. The secret never leaves the server.
+            'realtime' => [
+                'key' => config('broadcasting.connections.reverb.key'),
+                'host' => config('broadcasting.connections.reverb.options.host'),
+                'port' => (int) config('broadcasting.connections.reverb.options.port'),
+                'scheme' => config('broadcasting.connections.reverb.options.scheme'),
+            ],
             'fees' => $fees->current(),
             'limits' => [
                 'listing' => config('fitwear.listing'),

@@ -65,4 +65,22 @@ return [
         'distance_options_km' => [1, 5, 10, 25, 50],
     ],
 
+    'deals' => [
+        // Offers and counters without an answer expire after this.
+        'offer_ttl_hours' => (int) env('FITWEAR_OFFER_TTL_HOURS', 48),
+        // An exchange confirmed by one side completes after this with no dispute.
+        'auto_confirm_hours' => (int) env('FITWEAR_AUTO_CONFIRM_HOURS', 72),
+        'max_exchange_items' => 5,
+        'review_window_days' => 30,
+        'message_max' => 2000,
+    ],
+
+    'push' => [
+        // log: write to the log (development). fcm: Firebase Cloud Messaging HTTP v1.
+        'driver' => env('FITWEAR_PUSH_DRIVER', 'log'),
+        'fcm_project_id' => env('FCM_PROJECT_ID'),
+        // Path to the Firebase service-account JSON. Keep it outside the web root.
+        'fcm_credentials' => env('FCM_CREDENTIALS_PATH'),
+    ],
+
 ];

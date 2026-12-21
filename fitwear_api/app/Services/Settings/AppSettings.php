@@ -10,4 +10,9 @@ class AppSettings
     {
         return AppSetting::query()->find($key)?->value ?? $default;
     }
+
+    public function set(string $key, mixed $value): void
+    {
+        AppSetting::query()->updateOrCreate(['key' => $key], ['value' => $value]);
+    }
 }

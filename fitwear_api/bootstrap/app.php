@@ -27,6 +27,10 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
+    ->withBroadcasting(
+        __DIR__.'/../routes/channels.php',
+        ['prefix' => 'api/v1', 'middleware' => ['auth:sanctum', 'active']],
+    )
     ->withMiddleware(function (Middleware $middleware): void {
         // Global, so even unmatched routes (404) are localized and carry security headers.
         $middleware->append([SetLocaleFromHeader::class, SecurityHeaders::class]);

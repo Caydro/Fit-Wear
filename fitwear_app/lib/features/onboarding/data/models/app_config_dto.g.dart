@@ -15,6 +15,8 @@ AppConfigDto _$AppConfigDtoFromJson(Map<String, dynamic> json) => AppConfigDto(
   fees: AppConfigDto._intMap(json['fees']),
   limits: LimitsDto.fromJson(json['limits'] as Map<String, dynamic>),
   search: SearchDto.fromJson(json['search'] as Map<String, dynamic>),
+  paymentsEnabled: json['payments_enabled'] as bool? ?? false,
+  realtime: AppConfigDto._realtime(json['realtime']),
 );
 
 CurrencyDto _$CurrencyDtoFromJson(Map<String, dynamic> json) =>

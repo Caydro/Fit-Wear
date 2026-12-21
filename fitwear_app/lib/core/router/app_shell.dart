@@ -4,11 +4,13 @@ import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/router/app_router.dart';
 import 'package:fit_wear/core/services/connectivity_service.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
+import 'package:fit_wear/features/chat/ui/view_models/inbox_view_models.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Bottom navigation: Home, Search, [Add item], Deals, Profile. "Add item" is
+/// Bottom navigation: Home, Search, [Add item], Inbox, Profile. "Add item" is
 /// not a tab; it opens the full-screen listing flow.
 class AppShell extends StatelessWidget {
   const AppShell({required this.navigationShell, required this.connectivity, super.key});
@@ -62,7 +64,18 @@ class AppShell extends StatelessWidget {
             ),
             label: l10n.navSell,
           ),
-          NavigationDestination(icon: const Icon(Icons.swap_horiz_rounded), label: l10n.navDeals),
+          NavigationDestination(
+            icon: BlocSelector<BadgesViewModel, BadgesState, int>(
+              selector: (badges) => badges.unreadMessages,
+              builder: (context, unread) => Badge(
+                isLabelVisible: unread > 0,
+                label: Text('$unread'),
+                child: const Icon(Icons.forum_outlined),
+              ),
+            ),
+            selectedIcon: const Icon(Icons.forum_rounded),
+            label: l10n.navInbox,
+          ),
           NavigationDestination(
             icon: const Icon(Icons.person_outline_rounded),
             selectedIcon: const Icon(Icons.person_rounded),

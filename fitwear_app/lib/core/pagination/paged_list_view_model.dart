@@ -84,6 +84,33 @@ abstract class PagedListViewModel<T> extends Cubit<PagedState<T>> {
     }
   }
 
+  /// Fetches the first page again without showing a loader (live updates).
+  /// Keeps what is on screen if it fails.
+  Future<void> reloadQuietly() async {
+    if (state.status != LoadStatus.ready) {
+      await refresh();
+      return;
+    }
+    final generation = ++_generation;
+    final result = await fetchPage(null, _cancelToken ?? CancelToken());
+    if (isClosed || generation != _generation) return;
+    if (result case Ok(value: final page)) {
+      emit(
+        PagedState<T>(
+          status: LoadStatus.ready,
+          items: page.items,
+          nextCursor: page.nextCursor,
+          hasMore: page.nextCursor != null,
+        ),
+      );
+    }
+  }
+
+  /// Replaces matching items in place (an item changed elsewhere).
+  void replaceWhere(bool Function(T item) test, T replacement) => emit(
+    _copy(state, items: state.items.map((item) => test(item) ? replacement : item).toList()),
+  );
+
   Future<void> loadMore() async {
     final current = state;
     if (current.status != LoadStatus.ready || current.isLoadingMore || !current.hasMore) return;

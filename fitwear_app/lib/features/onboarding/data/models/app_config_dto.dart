@@ -14,6 +14,8 @@ class AppConfigDto {
     required this.fees,
     required this.limits,
     required this.search,
+    this.paymentsEnabled = false,
+    this.realtime,
   });
 
   factory AppConfigDto.fromJson(Map<String, dynamic> json) => _$AppConfigDtoFromJson(json);
@@ -29,6 +31,9 @@ class AppConfigDto {
   final Map<String, int> fees;
   final LimitsDto limits;
   final SearchDto search;
+  final bool paymentsEnabled;
+  @JsonKey(fromJson: _realtime)
+  final RealtimeConfig? realtime;
 
   AppConfig toDomain() => AppConfig(
     currencyCode: currency.code,
@@ -45,7 +50,22 @@ class AppConfigDto {
     descriptionMaxLength: limits.listing.descriptionMax,
     pageSize: limits.pageSize,
     distanceOptionsKm: search.distanceOptionsKm,
+    paymentsEnabled: paymentsEnabled,
+    realtime: realtime,
   );
+
+  static RealtimeConfig? _realtime(Object? json) {
+    if (json is! Map) return null;
+    final key = json['key'];
+    final host = json['host'];
+    if (key is! String || key.isEmpty || host is! String || host.isEmpty) return null;
+    return RealtimeConfig(
+      key: key,
+      host: host,
+      port: (json['port'] as num?)?.toInt() ?? 443,
+      secure: json['scheme'] != 'http',
+    );
+  }
 
   // PHP encodes an empty associative array as `[]`, so maps must accept lists too.
   static Map<String, bool> _boolMap(Object? json) =>

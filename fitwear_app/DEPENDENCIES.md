@@ -15,6 +15,7 @@ Versions are pinned by `pubspec.lock` (committed). Upgrade one package at a time
 | connectivity_plus | Offline detection (hint only) | `core/services/connectivity_service.dart` | One file |
 | package_info_plus | Installed version for the force-update check | `core/services/app_info_service.dart` | One file |
 | url_launcher | Store and legal links | `core/services/url_opener.dart` | One file |
+| web_socket_channel (dart.dev) | Realtime chat over Reverb (Pusher protocol, in-house client) | `core/realtime/realtime_client.dart` | One file: implement `RealtimeClient` with another transport |
 | google_maps_flutter | Location picker map | `features/location/ui/views/location_picker_view.dart` | Map widget only |
 | geolocator | "Use my location", permission | `features/location/data/services/device_location_service.dart` | One file |
 | google_sign_in | Google ID token | `features/auth/data/services/social_sign_in_service.dart` | One file |

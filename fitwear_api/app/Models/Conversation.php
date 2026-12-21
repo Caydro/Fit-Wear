@@ -1,0 +1,104 @@
+<?php
+
+namespace App\Models;
+
+use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Str;
+
+/**
+ * One chat per item and interested member. All deals on that pair live here.
+ */
+#[Fillable(['item_id', 'buyer_id', 'seller_id', 'last_message_at', 'buyer_last_read_at', 'seller_last_read_at', 'contact_unlocked_at'])]
+class Conversation extends Model
+{
+    protected static function booted(): void
+    {
+        static::creating(fn (Conversation $conversation) => $conversation->ulid ??= (string) Str::ulid());
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'ulid';
+    }
+
+    /**
+     * @return BelongsTo<Item, $this>
+     */
+    public function item(): BelongsTo
+    {
+        return $this->belongsTo(Item::class)->withTrashed();
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function buyer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'buyer_id')->withTrashed();
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function seller(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'seller_id')->withTrashed();
+    }
+
+    /**
+     * @return HasMany<Message, $this>
+     */
+    public function messages(): HasMany
+    {
+        return $this->hasMany(Message::class);
+    }
+
+    /**
+     * @return HasOne<Message, $this>
+     */
+    public function latestMessage(): HasOne
+    {
+        return $this->hasOne(Message::class)->latestOfMany();
+    }
+
+    /**
+     * @return HasMany<Deal, $this>
+     */
+    public function deals(): HasMany
+    {
+        return $this->hasMany(Deal::class);
+    }
+
+    public function involves(?User $user): bool
+    {
+        return $user !== null && in_array($user->id, [$this->buyer_id, $this->seller_id], true);
+    }
+
+    public function otherParty(User $user): User
+    {
+        return $user->id === $this->buyer_id ? $this->seller : $this->buyer;
+    }
+
+    public function lastReadAtFor(User $user): ?CarbonInterface
+    {
+        return $user->id === $this->buyer_id ? $this->buyer_last_read_at : $this->seller_last_read_at;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'last_message_at' => 'datetime',
+            'buyer_last_read_at' => 'datetime',
+            'seller_last_read_at' => 'datetime',
+            'contact_unlocked_at' => 'datetime',
+        ];
+    }
+}

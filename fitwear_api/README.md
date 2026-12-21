@@ -29,6 +29,12 @@ Laravel 13 REST API for **FitWear, Clothes Exchange**. The Flutter app is in `..
 | `GOOGLE_PLACES_API_KEY` | empty | Server key for place search and reverse geocoding. Empty = city-list fallback |
 | `SCOUT_DRIVER` | database | Search engine. Use `meilisearch` in production |
 | `MEILISEARCH_HOST` / `MEILISEARCH_KEY` | localhost / empty | Meilisearch connection when `SCOUT_DRIVER=meilisearch` |
+| `REVERB_APP_ID` / `REVERB_APP_KEY` / `REVERB_APP_SECRET` | empty | Realtime chat server credentials (generate your own per environment) |
+| `REVERB_HOST` / `REVERB_PORT` / `REVERB_SCHEME` | localhost / 8080 / http | Where the app connects for realtime; public, sent in `/config` |
+| `FITWEAR_PUSH_DRIVER` | log | Push notifications: `log` (development) or `fcm` |
+| `FCM_PROJECT_ID` / `FCM_CREDENTIALS_PATH` | empty | Firebase project and the service-account JSON path (keep it outside the web root) |
+| `FITWEAR_OFFER_TTL_HOURS` | 48 | Unanswered offers expire after this |
+| `FITWEAR_AUTO_CONFIRM_HOURS` | 72 | An exchange confirmed by one side completes after this |
 | `MAIL_MAILER` | log | Password reset codes go to `storage/logs/laravel.log` while this is `log` |
 
 All other tunables are in `config/fitwear.php`. Fees and feature flags live in the database (`fee_settings`, `app_settings`).
@@ -52,11 +58,14 @@ Member: `GET|PUT|DELETE /me`, `POST|DELETE /me/avatar`, `GET|PUT /me/sizes`, `GE
 
 Items: `GET /items` (filters, `sort=nearest|newest|price_asc|price_desc|popular`, `lat`/`lng`/`radius_km`, cursor), `/items/count`, `/items/map?bbox=s,w,n,e`, `/items/{id}`, `/items/{id}/similar`, `/search/suggestions?q=`, `/users/{id}`, `/users/{id}/items`. Member: `POST /items`, `PUT|DELETE /items/{id}`, publish, status, photos, `GET /me/items`, `POST|DELETE /items/{id}/favorite`, `GET /me/favorites`, `GET|POST /me/saved-searches`, `PUT|DELETE /me/saved-searches/{id}`, `GET /fees/preview`.
 
+Deals: `POST /items/{id}/deals`, `GET /deals?role=buying|selling&state=open|closed`, `GET /deals/{id}`, `POST /deals/{id}/counter|accept|decline|cancel|arrange|ship|received|review`. Chat: `POST /items/{id}/conversation`, `GET /conversations`, `GET /conversations/unread`, `GET /conversations/{id}`, `GET|POST /conversations/{id}/messages`, `POST /conversations/{id}/read|typing`. Safety: `GET /me/blocks`, `POST|DELETE /users/{id}/block`. Notifications: `GET /me/notifications`, `POST /me/notifications/read`, `POST|DELETE /me/devices`. Public: `GET /users/{id}/reviews`. Realtime auth: `POST /broadcasting/auth` (private channels `users.{id}` and `conversations.{id}`).
+
 Run `php artisan storage:link` once so profile photos are served from `public/storage`.
 
 ## Notes
 
-- The scheduler sends saved-search alerts hourly: run `php artisan schedule:work` locally.
+- The scheduler sends saved-search alerts hourly and expires offers every 15 minutes: run `php artisan schedule:work` locally.
+- Realtime chat: `php artisan reverb:start`. Without it the app still works and refreshes chats every 15 seconds.
 - Switching to Meilisearch: set the env vars, then `php artisan scout:sync-index-settings` and `php artisan scout:import "App\Models\Item"`.
 - Horizon needs `pcntl`, which Windows lacks: run `php artisan queue:work` locally.
 - Tests run on MySQL (`fitwear_testing`) because later milestones use MySQL spatial functions.

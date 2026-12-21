@@ -5,15 +5,14 @@ import 'package:fit_wear/core/config/app_flavor.dart';
 import 'package:fit_wear/core/di/injection.dart';
 import 'package:fit_wear/core/error/result.dart';
 import 'package:fit_wear/core/l10n/l10n.dart';
+import 'package:fit_wear/core/realtime/realtime_client.dart';
 import 'package:fit_wear/core/router/app_shell.dart';
 import 'package:fit_wear/core/services/app_info_service.dart';
 import 'package:fit_wear/core/services/connectivity_service.dart';
 import 'package:fit_wear/core/services/image_picker_service.dart';
 import 'package:fit_wear/core/services/share_service.dart';
 import 'package:fit_wear/core/services/url_opener.dart';
-import 'package:fit_wear/core/theme/app_tokens.dart';
-import 'package:fit_wear/core/widgets/app_button.dart';
-import 'package:fit_wear/core/widgets/upcoming_section_view.dart';
+import 'package:fit_wear/core/storage/key_value_store.dart';
 import 'package:fit_wear/features/auth/domain/models/app_user.dart';
 import 'package:fit_wear/features/auth/domain/repositories/auth_repository.dart';
 import 'package:fit_wear/features/auth/ui/view_models/complete_profile_view_model.dart';
@@ -21,6 +20,7 @@ import 'package:fit_wear/features/auth/ui/view_models/email_auth_view_model.dart
 import 'package:fit_wear/features/auth/ui/view_models/forgot_password_view_model.dart';
 import 'package:fit_wear/features/auth/ui/view_models/otp_view_model.dart';
 import 'package:fit_wear/features/auth/ui/view_models/phone_entry_view_model.dart';
+import 'package:fit_wear/features/auth/ui/view_models/session_view_model.dart';
 import 'package:fit_wear/features/auth/ui/view_models/sign_in_hub_view_model.dart';
 import 'package:fit_wear/features/auth/ui/views/complete_profile_view.dart';
 import 'package:fit_wear/features/auth/ui/views/email_auth_view.dart';
@@ -30,6 +30,19 @@ import 'package:fit_wear/features/auth/ui/views/phone_entry_view.dart';
 import 'package:fit_wear/features/auth/ui/views/sign_in_hub_view.dart';
 import 'package:fit_wear/features/auth/ui/widgets/auth_navigation.dart';
 import 'package:fit_wear/features/catalog/domain/repositories/catalog_repository.dart';
+import 'package:fit_wear/features/chat/domain/repositories/chat_repository.dart';
+import 'package:fit_wear/features/chat/ui/view_models/chat_view_model.dart';
+import 'package:fit_wear/features/chat/ui/view_models/inbox_view_models.dart';
+import 'package:fit_wear/features/chat/ui/views/chat_view.dart';
+import 'package:fit_wear/features/chat/ui/views/inbox_view.dart';
+import 'package:fit_wear/features/chat/ui/views/notifications_view.dart';
+import 'package:fit_wear/features/deals/domain/models/deal_models.dart';
+import 'package:fit_wear/features/deals/domain/repositories/deals_repository.dart';
+import 'package:fit_wear/features/deals/ui/view_models/deal_composer_view_model.dart';
+import 'package:fit_wear/features/deals/ui/view_models/deal_details_view_model.dart';
+import 'package:fit_wear/features/deals/ui/view_models/deal_lists_view_models.dart';
+import 'package:fit_wear/features/deals/ui/views/deal_composer_view.dart';
+import 'package:fit_wear/features/deals/ui/views/deal_details_view.dart';
 import 'package:fit_wear/features/dev_tools/ui/views/design_gallery_view.dart';
 import 'package:fit_wear/features/discovery/domain/models/discovery_models.dart';
 import 'package:fit_wear/features/discovery/domain/repositories/discovery_repository.dart';
@@ -119,12 +132,15 @@ String? authRedirect(String location, AppUser? user) {
     '/auth/complete-profile',
     '/favorites',
     '/saved-searches',
+    '/chats',
+    '/deals',
+    '/notifications',
   ];
   final needsMember = memberOnly.any(location.startsWith);
   final isSignInFlow =
       location.startsWith('/auth') && !location.startsWith('/auth/complete-profile');
 
-  final isItemEdit = RegExp('^/items/[^/]+/edit').hasMatch(location);
+  final isItemEdit = RegExp('^/items/[^/]+/(edit|chat|deal)').hasMatch(location);
   if (user == null) return needsMember || isItemEdit ? const SignInRoute().location : null;
   if (isSignInFlow) {
     return user.isProfileComplete
@@ -413,6 +429,8 @@ Widget _editor(BuildContext context, String? itemId) {
   routes: [
     TypedGoRoute<ItemEditRoute>(path: 'edit'),
     TypedGoRoute<ItemPhotosRoute>(path: 'photos'),
+    TypedGoRoute<ItemChatRoute>(path: 'chat'),
+    TypedGoRoute<DealComposerRoute>(path: 'deal'),
   ],
 )
 class ItemDetailsRoute extends GoRouteData with $ItemDetailsRoute {
@@ -441,7 +459,16 @@ class ItemDetailsRoute extends GoRouteData with $ItemDetailsRoute {
         item.title ?? '',
         Uri.parse('${LinkConfig.webBase}/item/${item.id}'),
       ),
-      onDealIntent: (context, item, intent) => _dealIntent(context),
+      onDealIntent: (context, item, intent) => DealComposerRoute(
+        id: item.id,
+        kind: switch (intent) {
+          DealIntent.buy => DealKind.purchase,
+          DealIntent.offer => DealKind.offer,
+          DealIntent.exchange => DealKind.exchange,
+          DealIntent.request => DealKind.request,
+        }.name,
+      ).push<void>(context),
+      onMessage: (context, item) => ItemChatRoute(id: item.id).push<void>(context),
       onDeleted: (context) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(context.l10n.listingDeleted)));
@@ -462,30 +489,171 @@ class ItemDetailsRoute extends GoRouteData with $ItemDetailsRoute {
   );
 }
 
-/// Offers and exchanges ship in milestone 6; until then say so plainly.
-Future<void> _dealIntent(BuildContext context) async {
-  if (getIt<AuthRepository>().currentUser == null) {
-    await const SignInRoute().push<void>(context);
-    return;
-  }
-  if (!context.mounted) return;
-  await showModalBottomSheet<void>(
-    context: context,
-    builder: (sheet) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(sheet.l10n.dealsComingTitle, style: sheet.textStyles.titleLarge),
-            const SizedBox(height: AppSpacing.xs),
-            Text(sheet.l10n.dealsComingBody),
-            const SizedBox(height: AppSpacing.lg),
-            AppButton(label: sheet.l10n.close, onPressed: () => Navigator.pop(sheet)),
-          ],
+String? _myUserId() => getIt<AuthRepository>().currentUser?.id;
+
+class ItemChatRoute extends GoRouteData with $ItemChatRoute {
+  const ItemChatRoute({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => _chat(itemId: id);
+}
+
+/// One chat, opened from the inbox (conversation id) or from an item (item id).
+Widget _chat({String? conversationId, String? itemId}) => BlocProvider(
+  create: (_) {
+    final viewModel = ChatViewModel(
+      getIt<ChatRepository>(),
+      getIt<RealtimeClient>(),
+      conversationId: conversationId ?? '',
+      itemId: itemId,
+      myUserId: _myUserId(),
+    );
+    unawaited(viewModel.start());
+    return viewModel;
+  },
+  child: ChatView(
+    myUserId: _myUserId(),
+    picker: getIt<ImagePickerService>(),
+    onOpenItem: _openItem,
+    onOpenDeal: (context, dealId) => DealDetailsRoute(id: dealId).push<void>(context),
+    onOpenPhoto: (context, url) => Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => PhotoGalleryView(
+          photos: [ItemPhoto(id: 0, thumbUrl: url, mediumUrl: url, largeUrl: url)],
         ),
       ),
+    ),
+  ),
+);
+
+class DealComposerRoute extends GoRouteData with $DealComposerRoute {
+  const DealComposerRoute({required this.id, this.kind = 'purchase'});
+
+  final String id;
+  final String kind;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      _composer(itemId: id, kind: DealKind.values.asNameMap()[kind] ?? DealKind.purchase);
+}
+
+Widget _composer({required String itemId, required DealKind kind, Deal? counterOf}) => BlocProvider(
+  create: (_) {
+    final viewModel = DealComposerViewModel(
+      getIt<DealsRepository>(),
+      getIt<ListingRepository>(),
+      itemId: itemId,
+      kind: kind,
+      counterOf: counterOf,
+    );
+    unawaited(viewModel.load());
+    return viewModel;
+  },
+  child: DealComposerView(
+    currencyMinorUnit: getIt<AppConfigRepository>().current?.currencyMinorUnit ?? 2,
+    onListItem: (context) => const SellRoute().push<void>(context),
+    onSent: (context, deal) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.composerSent)));
+      if (counterOf != null) {
+        context.pop(true);
+      } else {
+        DealDetailsRoute(id: deal.id).pushReplacement(context);
+      }
+    },
+  ),
+);
+
+@TypedGoRoute<DealDetailsRoute>(
+  path: '/deals/:id',
+  routes: [TypedGoRoute<DealCounterRoute>(path: 'counter')],
+)
+class DealDetailsRoute extends GoRouteData with $DealDetailsRoute {
+  const DealDetailsRoute({required this.id});
+
+  final String id;
+
+  static const _safetyTipsKey = 'safety.tips.seen';
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => BlocProvider(
+    create: (_) {
+      final viewModel = DealDetailsViewModel(
+        getIt<DealsRepository>(),
+        getIt<RealtimeClient>(),
+        id,
+        myUserId: _myUserId(),
+      );
+      unawaited(viewModel.load());
+      return viewModel;
+    },
+    child: DealDetailsView(
+      paymentsEnabled: getIt<AppConfigRepository>().current?.paymentsEnabled ?? false,
+      onOpenItem: _openItem,
+      onOpenChat: (context, deal) => ChatRoute(id: deal.conversationId).push<void>(context),
+      onCounter: (context, deal) async =>
+          await DealCounterRoute(id: deal.id, $extra: deal).push<bool>(context) ?? false,
+      shouldShowSafetyTips: () async {
+        final store = getIt<KeyValueStore>();
+        if (store.getString(_safetyTipsKey) != null) return false;
+        await store.setString(_safetyTipsKey, '1');
+        return true;
+      },
+    ),
+  );
+}
+
+class DealCounterRoute extends GoRouteData with $DealCounterRoute {
+  const DealCounterRoute({required this.id, this.$extra});
+
+  final String id;
+  final Deal? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    final deal = $extra;
+    // A counter needs the deal it answers; without it (deep link) show the deal instead.
+    if (deal == null) return DealDetailsRoute(id: id).build(context, state);
+    return _composer(itemId: deal.item.id, kind: deal.kind, counterOf: deal);
+  }
+}
+
+@TypedGoRoute<ChatRoute>(path: '/chats/:id')
+class ChatRoute extends GoRouteData with $ChatRoute {
+  const ChatRoute({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => _chat(conversationId: id);
+}
+
+@TypedGoRoute<NotificationsRoute>(path: '/notifications')
+class NotificationsRoute extends GoRouteData with $NotificationsRoute {
+  const NotificationsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => BlocProvider(
+    create: (_) {
+      final viewModel = NotificationsViewModel(
+        getIt<NotificationsRepository>(),
+        getIt<BadgesViewModel>(),
+      );
+      unawaited(viewModel.refresh());
+      return viewModel;
+    },
+    child: NotificationsView(
+      onOpen: (context, notification) {
+        if (notification.dealId != null) {
+          unawaited(DealDetailsRoute(id: notification.dealId!).push<void>(context));
+        } else if (notification.type == 'saved_search_match') {
+          unawaited(const SavedSearchesRoute().push<void>(context));
+        } else if (notification.conversationId != null) {
+          unawaited(ChatRoute(id: notification.conversationId!).push<void>(context));
+        }
+      },
     ),
   );
 }
@@ -511,7 +679,10 @@ class ItemPhotosRoute extends GoRouteData with $ItemPhotosRoute {
       PhotoGalleryView(photos: $extra ?? const [], initialIndex: index);
 }
 
-@TypedGoRoute<SellerRoute>(path: '/users/:id')
+@TypedGoRoute<SellerRoute>(
+  path: '/users/:id',
+  routes: [TypedGoRoute<SellerReviewsRoute>(path: 'reviews')],
+)
 class SellerRoute extends GoRouteData with $SellerRoute {
   const SellerRoute({required this.id});
 
@@ -537,7 +708,24 @@ class SellerRoute extends GoRouteData with $SellerRoute {
     ],
     child: SellerProfileView(
       onOpenItem: (context, item) => ItemDetailsRoute(id: item.id).push<void>(context),
+      onOpenReviews: (context) => SellerReviewsRoute(id: id).push<void>(context),
     ),
+  );
+}
+
+class SellerReviewsRoute extends GoRouteData with $SellerReviewsRoute {
+  const SellerReviewsRoute({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => BlocProvider(
+    create: (_) {
+      final viewModel = ReviewsViewModel(getIt<DealsRepository>(), id);
+      unawaited(viewModel.refresh());
+      return viewModel;
+    },
+    child: const ReviewsView(),
   );
 }
 
@@ -752,7 +940,32 @@ class DealsRoute extends GoRouteData with $DealsRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      UpcomingSectionView(title: context.l10n.navDeals, icon: Icons.swap_horiz_rounded);
+      BlocBuilder<SessionViewModel, SessionState>(
+        buildWhen: (a, b) => a.isSignedIn != b.isSignedIn,
+        builder: (context, session) => InboxView(
+          key: ValueKey(session.user?.id),
+          isSignedIn: session.isSignedIn,
+          createInbox: () => InboxViewModel(
+            getIt<ChatRepository>(),
+            getIt<RealtimeClient>(),
+            myUserId: _myUserId(),
+          ),
+          createDeals: (role, {required open}) => DealsListViewModel(
+            getIt<DealsRepository>(),
+            getIt<RealtimeClient>(),
+            role: role,
+            open: open,
+            myUserId: _myUserId(),
+          ),
+          onOpenChat: (context, conversation) async {
+            await ChatRoute(id: conversation.id).push<void>(context);
+            unawaited(getIt<BadgesViewModel>().refresh());
+          },
+          onOpenDeal: (context, deal) => DealDetailsRoute(id: deal.id).push<void>(context),
+          onOpenNotifications: (context) => const NotificationsRoute().push<void>(context),
+          onSignIn: (context) => const SignInRoute().push<void>(context),
+        ),
+      );
 }
 
 class ProfileRoute extends GoRouteData with $ProfileRoute {

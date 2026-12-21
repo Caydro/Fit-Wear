@@ -15,7 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the buyer tapped on someone else's listing.
-enum DealIntent { buy, offer, exchange }
+enum DealIntent { buy, offer, exchange, request }
 
 /// S22: one listing. Buyers see the deal buttons; the owner sees edit, pause and delete.
 class ItemDetailsView extends StatelessWidget {
@@ -29,7 +29,11 @@ class ItemDetailsView extends StatelessWidget {
     super.key,
     this.favoriteAction,
     this.footer,
+    this.onMessage,
   });
+
+  /// "Message" for other people's items; opens the chat with the owner.
+  final void Function(BuildContext context, ItemDetails item)? onMessage;
 
   /// Heart in the top bar for other people's live items.
   final Widget Function(ItemDetails item)? favoriteAction;
@@ -104,6 +108,7 @@ class ItemDetailsView extends StatelessWidget {
                   : _BuyerBar(
                       item: item,
                       onIntent: (intent) => onDealIntent(context, item, intent),
+                      onMessage: onMessage == null ? null : () => onMessage!(context, item),
                     ),
             ),
           ),
@@ -443,10 +448,11 @@ class _SellerCard extends StatelessWidget {
 }
 
 class _BuyerBar extends StatelessWidget {
-  const _BuyerBar({required this.item, required this.onIntent});
+  const _BuyerBar({required this.item, required this.onIntent, this.onMessage});
 
   final ItemDetails item;
   final ValueChanged<DealIntent> onIntent;
+  final VoidCallback? onMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -457,6 +463,14 @@ class _BuyerBar extends StatelessWidget {
     final type = item.dealType;
     return Row(
       children: [
+        if (onMessage != null) ...[
+          IconButton.outlined(
+            tooltip: l10n.messageMember,
+            icon: const Icon(Icons.chat_bubble_outline_rounded),
+            onPressed: onMessage,
+          ),
+          const SizedBox(width: AppSpacing.sm),
+        ],
         if (type?.acceptsExchange ?? false)
           Expanded(
             child: AppButton(
@@ -477,7 +491,7 @@ class _BuyerBar extends StatelessWidget {
           ),
         if (type == DealType.giveAway)
           Expanded(
-            child: AppButton(label: l10n.askForIt, onPressed: () => onIntent(DealIntent.offer)),
+            child: AppButton(label: l10n.askForIt, onPressed: () => onIntent(DealIntent.request)),
           ),
       ],
     );

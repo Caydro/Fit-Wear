@@ -15,9 +15,12 @@ import 'package:material_ui/material_ui.dart';
 
 /// S24: another member's profile and their live listings.
 class SellerProfileView extends StatelessWidget {
-  const SellerProfileView({required this.onOpenItem, super.key});
+  const SellerProfileView({required this.onOpenItem, super.key, this.onOpenReviews});
 
   final void Function(BuildContext context, ItemCard item) onOpenItem;
+
+  /// Opens the member's reviews; shown once they have any.
+  final void Function(BuildContext context)? onOpenReviews;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +49,10 @@ class SellerProfileView extends StatelessWidget {
                 onRetry: context.read<SellerProfileViewModel>().load,
               ),
             ),
-            LoadStatus.ready => _Header(seller: profile.seller!),
+            LoadStatus.ready => _Header(
+              seller: profile.seller!,
+              onOpenReviews: onOpenReviews == null ? null : () => onOpenReviews!(context),
+            ),
           },
           itemBuilder: (context, item) =>
               ItemCardTile(item: item, onTap: () => onOpenItem(context, item)),
@@ -58,7 +64,9 @@ class SellerProfileView extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.seller});
+  const _Header({required this.seller, this.onOpenReviews});
+
+  final VoidCallback? onOpenReviews;
 
   final SellerSummary seller;
 
@@ -118,6 +126,11 @@ class _Header extends StatelessWidget {
                 _Fact(value: '${seller.memberSince!.year}', label: l10n.memberSince),
             ],
           ),
+          if (seller.ratingCount > 0 && onOpenReviews != null)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(onPressed: onOpenReviews, child: Text(l10n.seeReviews)),
+            ),
           if (seller.bio != null) ...[
             const SizedBox(height: AppSpacing.md),
             Text(seller.bio!, style: text.bodyMedium),

@@ -39,8 +39,8 @@ class ItemSearch
             ->where('items.status', ItemStatus::Active->value);
 
         if ($viewer !== null) {
-            // Members don't see their own items in discovery.
-            $query->where('items.user_id', '!=', $viewer->id);
+            // Members don't see their own items, or items of members on either side of a block.
+            $query->whereNotIn('items.user_id', [$viewer->id, ...$viewer->blockedEitherWayIds()]);
         }
 
         if (filled($filters['q'] ?? null)) {

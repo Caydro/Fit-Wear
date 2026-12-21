@@ -1392,4 +1392,545 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchEverything => 'Everything';
+
+  @override
+  String get navInbox => 'Inbox';
+
+  @override
+  String get inboxMessages => 'Messages';
+
+  @override
+  String get inboxOffers => 'Offers';
+
+  @override
+  String get inboxEmptyTitle => 'No messages yet';
+
+  @override
+  String get inboxEmptyBody => 'When you message a member or get an offer, it shows here.';
+
+  @override
+  String get inboxSignIn => 'Sign in to see your messages and offers.';
+
+  @override
+  String get dealsBuying => 'Buying';
+
+  @override
+  String get dealsSelling => 'Selling';
+
+  @override
+  String get dealsOpen => 'Active';
+
+  @override
+  String get dealsClosed => 'Finished';
+
+  @override
+  String get dealsEmptyTitle => 'No offers here';
+
+  @override
+  String get dealsEmptyBody => 'Offers you send or receive show here.';
+
+  @override
+  String get chatHint => 'Message';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatSendPhoto => 'Send a photo';
+
+  @override
+  String get chatTyping => 'typing...';
+
+  @override
+  String get chatSeen => 'Seen';
+
+  @override
+  String get chatContactHidden => 'Phone numbers and links show once a deal is accepted.';
+
+  @override
+  String get chatBlocked => 'You can\'t message this member.';
+
+  @override
+  String get chatEmpty => 'Say hello and ask anything about the item.';
+
+  @override
+  String get chatNotSent => 'Not sent';
+
+  @override
+  String get chatRetry => 'Retry';
+
+  @override
+  String get chatDiscard => 'Delete';
+
+  @override
+  String get chatPhoto => 'Photo';
+
+  @override
+  String get block => 'Block';
+
+  @override
+  String get unblock => 'Unblock';
+
+  @override
+  String blockTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String get blockBody => 'You won\'t see each other\'s items or messages.';
+
+  @override
+  String get viewItem => 'View item';
+
+  @override
+  String get viewDeal => 'View deal';
+
+  @override
+  String get messageMember => 'Message';
+
+  @override
+  String get dealKindPurchase => 'Purchase';
+
+  @override
+  String get dealKindOffer => 'Offer';
+
+  @override
+  String get dealKindExchange => 'Exchange';
+
+  @override
+  String get dealKindRequest => 'Free item request';
+
+  @override
+  String get dealStatusPending => 'Waiting for an answer';
+
+  @override
+  String get dealStatusCountered => 'Counter-offer';
+
+  @override
+  String get dealStatusAccepted => 'Accepted';
+
+  @override
+  String get dealStatusScheduled => 'Handover arranged';
+
+  @override
+  String get dealStatusShipped => 'Shipped';
+
+  @override
+  String get dealStatusCompleted => 'Completed';
+
+  @override
+  String get dealStatusDeclined => 'Declined';
+
+  @override
+  String get dealStatusExpired => 'Expired';
+
+  @override
+  String get dealStatusCancelled => 'Cancelled';
+
+  @override
+  String cardOpenedPurchase(String amount) {
+    return 'Wants to buy for $amount';
+  }
+
+  @override
+  String cardOpenedOffer(String amount) {
+    return 'Offered $amount';
+  }
+
+  @override
+  String cardOpenedExchange(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return 'Proposed an exchange: $_temp0';
+  }
+
+  @override
+  String get cardOpenedRequest => 'Asked for this item';
+
+  @override
+  String cardCounteredAmount(String amount) {
+    return 'Counter-offer: $amount';
+  }
+
+  @override
+  String get cardCounteredExchange => 'Changed the exchange';
+
+  @override
+  String get cardAccepted => 'Deal accepted';
+
+  @override
+  String get cardDeclined => 'Declined';
+
+  @override
+  String get cardCancelled => 'Deal cancelled';
+
+  @override
+  String get cardScheduled => 'Handover arranged';
+
+  @override
+  String get cardShipped => 'Shipped';
+
+  @override
+  String get cardReceived => 'Confirmed receiving the item';
+
+  @override
+  String get cardCompleted => 'Deal completed';
+
+  @override
+  String get cardExpired => 'Offer expired';
+
+  @override
+  String get cardUnavailable => 'The item went to another deal';
+
+  @override
+  String topUpByBuyer(String amount) {
+    return '+ $amount top-up from the buyer';
+  }
+
+  @override
+  String topUpBySeller(String amount) {
+    return '+ $amount top-up from the seller';
+  }
+
+  @override
+  String get dealYourTurn => 'Your turn to answer';
+
+  @override
+  String dealWaitingFor(String name) {
+    return 'Waiting for $name';
+  }
+
+  @override
+  String dealAnswerBy(String date) {
+    return 'Answer by $date';
+  }
+
+  @override
+  String get dealTheirItem => 'Item';
+
+  @override
+  String get dealOfferedItems => 'Offered in exchange';
+
+  @override
+  String get dealTerms => 'Terms';
+
+  @override
+  String get dealPrice => 'Price';
+
+  @override
+  String get dealMessage => 'Message';
+
+  @override
+  String get dealTimeline => 'History';
+
+  @override
+  String get dealHandover => 'Handover';
+
+  @override
+  String get dealPayCash => 'Cash at the meet-up';
+
+  @override
+  String get dealPayInApp => 'Pay in the app (protected)';
+
+  @override
+  String get dealPayInAppSoon => 'Paying in the app opens soon.';
+
+  @override
+  String get dealCashNotProtected => 'Cash is not covered by buyer protection.';
+
+  @override
+  String get actionAccept => 'Accept';
+
+  @override
+  String get actionDecline => 'Decline';
+
+  @override
+  String get actionCounter => 'Counter';
+
+  @override
+  String get actionCancelDeal => 'Cancel deal';
+
+  @override
+  String get actionWithdraw => 'Withdraw offer';
+
+  @override
+  String get actionArrange => 'Arrange handover';
+
+  @override
+  String get actionChangeArrangement => 'Change handover';
+
+  @override
+  String get actionMarkShipped => 'Mark as shipped';
+
+  @override
+  String get actionConfirmReceived => 'I received the item';
+
+  @override
+  String get actionReview => 'Rate this deal';
+
+  @override
+  String get actionChat => 'Chat';
+
+  @override
+  String get declineTitle => 'Decline this offer?';
+
+  @override
+  String get cancelDealTitle => 'Cancel this deal?';
+
+  @override
+  String get cancelDealBody => 'Any reserved items go back on sale.';
+
+  @override
+  String get cancelReasonHint => 'Reason (optional)';
+
+  @override
+  String get receivedTitle => 'Received the item?';
+
+  @override
+  String get receivedBody =>
+      'Only confirm after checking it. This completes your side of the deal.';
+
+  @override
+  String get keep => 'Keep';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get arrangeTitle => 'How will it change hands?';
+
+  @override
+  String get arrangePayment => 'Payment';
+
+  @override
+  String get arrangeNoteHint => 'Place and time, e.g. Saturday 5 pm, mall gate 5';
+
+  @override
+  String get shippingBuyerPaysShort => 'Buyer pays shipping';
+
+  @override
+  String get shippingSellerPaysShort => 'Seller pays shipping';
+
+  @override
+  String get reviewTitle => 'How was it?';
+
+  @override
+  String get reviewHint => 'A short note (optional)';
+
+  @override
+  String get reviewSend => 'Send review';
+
+  @override
+  String ratingStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get doneAccepted => 'Deal accepted. The items are reserved.';
+
+  @override
+  String get doneDeclined => 'Offer declined.';
+
+  @override
+  String get doneCancelled => 'Deal cancelled.';
+
+  @override
+  String get doneScheduled => 'Handover arranged.';
+
+  @override
+  String get doneShipped => 'Marked as shipped.';
+
+  @override
+  String get doneReceived => 'Thanks for confirming.';
+
+  @override
+  String get doneReviewed => 'Thanks for your review.';
+
+  @override
+  String get safetyTitle => 'Stay safe at the meet-up';
+
+  @override
+  String get safetyPublic => 'Meet in a busy public place, in daylight if you can.';
+
+  @override
+  String get safetyCheck => 'Check the item before you confirm or pay.';
+
+  @override
+  String get safetyInApp => 'Keep chats and payments in FitWear.';
+
+  @override
+  String get safetyOk => 'Got it';
+
+  @override
+  String get composerPurchase => 'Buy this item';
+
+  @override
+  String get composerOffer => 'Make an offer';
+
+  @override
+  String get composerExchange => 'Propose an exchange';
+
+  @override
+  String get composerRequest => 'Ask for this item';
+
+  @override
+  String get composerCounter => 'Counter-offer';
+
+  @override
+  String get composerYourOffer => 'Your offer';
+
+  @override
+  String composerListedAt(String price) {
+    return 'Listed at $price';
+  }
+
+  @override
+  String get composerPurchaseNote => 'The seller confirms, then you arrange the handover together.';
+
+  @override
+  String get composerRequestNote => 'Tell the owner why you\'d like it. They choose who gets it.';
+
+  @override
+  String composerPickItems(int max) {
+    return 'Choose up to $max of your items';
+  }
+
+  @override
+  String get composerNoItems => 'You have no live items to offer yet.';
+
+  @override
+  String get composerListItem => 'List an item';
+
+  @override
+  String get composerTopUp => 'Cash top-up (optional)';
+
+  @override
+  String get composerWhoAdds => 'Who adds the top-up?';
+
+  @override
+  String get composerIAdd => 'I add it';
+
+  @override
+  String get composerTheyAdd => 'They add it';
+
+  @override
+  String get composerMessage => 'Add a message (optional)';
+
+  @override
+  String get composerSend => 'Send';
+
+  @override
+  String get composerAmountMissing => 'Enter an amount.';
+
+  @override
+  String get composerAmountTooHigh => 'An offer can\'t be above the price.';
+
+  @override
+  String get composerItemsMissing => 'Choose at least one of your items.';
+
+  @override
+  String get composerPayerMissing => 'Choose who adds the top-up.';
+
+  @override
+  String get composerSent => 'Sent. We\'ll tell you when they answer.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get markAllRead => 'Mark all as read';
+
+  @override
+  String get notificationsEmptyTitle => 'You\'re all caught up';
+
+  @override
+  String get notificationsEmptyBody => 'Offers, replies and saved-search matches show here.';
+
+  @override
+  String notifOfferReceived(String name, String item) {
+    return '$name sent an offer for $item';
+  }
+
+  @override
+  String notifCountered(String name, String item) {
+    return '$name replied to the offer for $item';
+  }
+
+  @override
+  String notifAccepted(String name, String item) {
+    return '$name accepted the deal for $item';
+  }
+
+  @override
+  String notifDeclined(String name, String item) {
+    return '$name declined the deal for $item';
+  }
+
+  @override
+  String notifCancelled(String name, String item) {
+    return '$name cancelled the deal for $item';
+  }
+
+  @override
+  String notifScheduled(String name, String item) {
+    return '$name arranged the handover of $item';
+  }
+
+  @override
+  String notifShipped(String item) {
+    return '$item is on its way';
+  }
+
+  @override
+  String notifReceived(String name) {
+    return '$name confirmed receiving their item';
+  }
+
+  @override
+  String notifCompleted(String item) {
+    return 'Deal for $item completed. Rate it now.';
+  }
+
+  @override
+  String notifExpired(String item) {
+    return 'The offer for $item expired';
+  }
+
+  @override
+  String notifUnavailable(String item) {
+    return '$item went to another deal';
+  }
+
+  @override
+  String notifSavedSearch(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new items match',
+      one: '1 new item matches',
+    );
+    return '$_temp0 \"$name\"';
+  }
+
+  @override
+  String get someone => 'Someone';
+
+  @override
+  String get reviewsTitle => 'Reviews';
+
+  @override
+  String get reviewsEmpty => 'No reviews yet';
+
+  @override
+  String get seeReviews => 'See reviews';
 }

@@ -2702,6 +2702,954 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Everything'**
   String get searchEverything;
+
+  /// No description provided for @navInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get navInbox;
+
+  /// No description provided for @inboxMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get inboxMessages;
+
+  /// No description provided for @inboxOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get inboxOffers;
+
+  /// No description provided for @inboxEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get inboxEmptyTitle;
+
+  /// No description provided for @inboxEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When you message a member or get an offer, it shows here.'**
+  String get inboxEmptyBody;
+
+  /// No description provided for @inboxSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to see your messages and offers.'**
+  String get inboxSignIn;
+
+  /// No description provided for @dealsBuying.
+  ///
+  /// In en, this message translates to:
+  /// **'Buying'**
+  String get dealsBuying;
+
+  /// No description provided for @dealsSelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling'**
+  String get dealsSelling;
+
+  /// No description provided for @dealsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get dealsOpen;
+
+  /// No description provided for @dealsClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get dealsClosed;
+
+  /// No description provided for @dealsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No offers here'**
+  String get dealsEmptyTitle;
+
+  /// No description provided for @dealsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers you send or receive show here.'**
+  String get dealsEmptyBody;
+
+  /// No description provided for @chatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get chatHint;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// No description provided for @chatSendPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a photo'**
+  String get chatSendPhoto;
+
+  /// No description provided for @chatTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'typing...'**
+  String get chatTyping;
+
+  /// No description provided for @chatSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen'**
+  String get chatSeen;
+
+  /// No description provided for @chatContactHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone numbers and links show once a deal is accepted.'**
+  String get chatContactHidden;
+
+  /// No description provided for @chatBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t message this member.'**
+  String get chatBlocked;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hello and ask anything about the item.'**
+  String get chatEmpty;
+
+  /// No description provided for @chatNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get chatNotSent;
+
+  /// No description provided for @chatRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get chatRetry;
+
+  /// No description provided for @chatDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get chatDiscard;
+
+  /// No description provided for @chatPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get chatPhoto;
+
+  /// No description provided for @block.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get block;
+
+  /// No description provided for @unblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get unblock;
+
+  /// No description provided for @blockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block {name}?'**
+  String blockTitle(String name);
+
+  /// No description provided for @blockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t see each other\'s items or messages.'**
+  String get blockBody;
+
+  /// No description provided for @viewItem.
+  ///
+  /// In en, this message translates to:
+  /// **'View item'**
+  String get viewItem;
+
+  /// No description provided for @viewDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'View deal'**
+  String get viewDeal;
+
+  /// No description provided for @messageMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get messageMember;
+
+  /// No description provided for @dealKindPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase'**
+  String get dealKindPurchase;
+
+  /// No description provided for @dealKindOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get dealKindOffer;
+
+  /// No description provided for @dealKindExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange'**
+  String get dealKindExchange;
+
+  /// No description provided for @dealKindRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Free item request'**
+  String get dealKindRequest;
+
+  /// No description provided for @dealStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for an answer'**
+  String get dealStatusPending;
+
+  /// No description provided for @dealStatusCountered.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter-offer'**
+  String get dealStatusCountered;
+
+  /// No description provided for @dealStatusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get dealStatusAccepted;
+
+  /// No description provided for @dealStatusScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Handover arranged'**
+  String get dealStatusScheduled;
+
+  /// No description provided for @dealStatusShipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipped'**
+  String get dealStatusShipped;
+
+  /// No description provided for @dealStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get dealStatusCompleted;
+
+  /// No description provided for @dealStatusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get dealStatusDeclined;
+
+  /// No description provided for @dealStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get dealStatusExpired;
+
+  /// No description provided for @dealStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get dealStatusCancelled;
+
+  /// No description provided for @cardOpenedPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Wants to buy for {amount}'**
+  String cardOpenedPurchase(String amount);
+
+  /// No description provided for @cardOpenedOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offered {amount}'**
+  String cardOpenedOffer(String amount);
+
+  /// No description provided for @cardOpenedExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed an exchange: {count, plural, =1{1 item} other{{count} items}}'**
+  String cardOpenedExchange(int count);
+
+  /// No description provided for @cardOpenedRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked for this item'**
+  String get cardOpenedRequest;
+
+  /// No description provided for @cardCounteredAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter-offer: {amount}'**
+  String cardCounteredAmount(String amount);
+
+  /// No description provided for @cardCounteredExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed the exchange'**
+  String get cardCounteredExchange;
+
+  /// No description provided for @cardAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal accepted'**
+  String get cardAccepted;
+
+  /// No description provided for @cardDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get cardDeclined;
+
+  /// No description provided for @cardCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal cancelled'**
+  String get cardCancelled;
+
+  /// No description provided for @cardScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Handover arranged'**
+  String get cardScheduled;
+
+  /// No description provided for @cardShipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipped'**
+  String get cardShipped;
+
+  /// No description provided for @cardReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed receiving the item'**
+  String get cardReceived;
+
+  /// No description provided for @cardCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal completed'**
+  String get cardCompleted;
+
+  /// No description provided for @cardExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer expired'**
+  String get cardExpired;
+
+  /// No description provided for @cardUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The item went to another deal'**
+  String get cardUnavailable;
+
+  /// No description provided for @topUpByBuyer.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {amount} top-up from the buyer'**
+  String topUpByBuyer(String amount);
+
+  /// No description provided for @topUpBySeller.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {amount} top-up from the seller'**
+  String topUpBySeller(String amount);
+
+  /// No description provided for @dealYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn to answer'**
+  String get dealYourTurn;
+
+  /// No description provided for @dealWaitingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name}'**
+  String dealWaitingFor(String name);
+
+  /// No description provided for @dealAnswerBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer by {date}'**
+  String dealAnswerBy(String date);
+
+  /// No description provided for @dealTheirItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get dealTheirItem;
+
+  /// No description provided for @dealOfferedItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Offered in exchange'**
+  String get dealOfferedItems;
+
+  /// No description provided for @dealTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get dealTerms;
+
+  /// No description provided for @dealPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get dealPrice;
+
+  /// No description provided for @dealMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get dealMessage;
+
+  /// No description provided for @dealTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get dealTimeline;
+
+  /// No description provided for @dealHandover.
+  ///
+  /// In en, this message translates to:
+  /// **'Handover'**
+  String get dealHandover;
+
+  /// No description provided for @dealPayCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash at the meet-up'**
+  String get dealPayCash;
+
+  /// No description provided for @dealPayInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay in the app (protected)'**
+  String get dealPayInApp;
+
+  /// No description provided for @dealPayInAppSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Paying in the app opens soon.'**
+  String get dealPayInAppSoon;
+
+  /// No description provided for @dealCashNotProtected.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash is not covered by buyer protection.'**
+  String get dealCashNotProtected;
+
+  /// No description provided for @actionAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get actionAccept;
+
+  /// No description provided for @actionDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get actionDecline;
+
+  /// No description provided for @actionCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter'**
+  String get actionCounter;
+
+  /// No description provided for @actionCancelDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel deal'**
+  String get actionCancelDeal;
+
+  /// No description provided for @actionWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw offer'**
+  String get actionWithdraw;
+
+  /// No description provided for @actionArrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange handover'**
+  String get actionArrange;
+
+  /// No description provided for @actionChangeArrangement.
+  ///
+  /// In en, this message translates to:
+  /// **'Change handover'**
+  String get actionChangeArrangement;
+
+  /// No description provided for @actionMarkShipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as shipped'**
+  String get actionMarkShipped;
+
+  /// No description provided for @actionConfirmReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'I received the item'**
+  String get actionConfirmReceived;
+
+  /// No description provided for @actionReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate this deal'**
+  String get actionReview;
+
+  /// No description provided for @actionChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get actionChat;
+
+  /// No description provided for @declineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline this offer?'**
+  String get declineTitle;
+
+  /// No description provided for @cancelDealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this deal?'**
+  String get cancelDealTitle;
+
+  /// No description provided for @cancelDealBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Any reserved items go back on sale.'**
+  String get cancelDealBody;
+
+  /// No description provided for @cancelReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get cancelReasonHint;
+
+  /// No description provided for @receivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Received the item?'**
+  String get receivedTitle;
+
+  /// No description provided for @receivedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only confirm after checking it. This completes your side of the deal.'**
+  String get receivedBody;
+
+  /// No description provided for @keep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get keep;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @arrangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How will it change hands?'**
+  String get arrangeTitle;
+
+  /// No description provided for @arrangePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get arrangePayment;
+
+  /// No description provided for @arrangeNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Place and time, e.g. Saturday 5 pm, mall gate 5'**
+  String get arrangeNoteHint;
+
+  /// No description provided for @shippingBuyerPaysShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer pays shipping'**
+  String get shippingBuyerPaysShort;
+
+  /// No description provided for @shippingSellerPaysShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller pays shipping'**
+  String get shippingSellerPaysShort;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was it?'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A short note (optional)'**
+  String get reviewHint;
+
+  /// No description provided for @reviewSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send review'**
+  String get reviewSend;
+
+  /// No description provided for @ratingStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
+  String ratingStars(int count);
+
+  /// No description provided for @doneAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal accepted. The items are reserved.'**
+  String get doneAccepted;
+
+  /// No description provided for @doneDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer declined.'**
+  String get doneDeclined;
+
+  /// No description provided for @doneCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal cancelled.'**
+  String get doneCancelled;
+
+  /// No description provided for @doneScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Handover arranged.'**
+  String get doneScheduled;
+
+  /// No description provided for @doneShipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as shipped.'**
+  String get doneShipped;
+
+  /// No description provided for @doneReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for confirming.'**
+  String get doneReceived;
+
+  /// No description provided for @doneReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for your review.'**
+  String get doneReviewed;
+
+  /// No description provided for @safetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay safe at the meet-up'**
+  String get safetyTitle;
+
+  /// No description provided for @safetyPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet in a busy public place, in daylight if you can.'**
+  String get safetyPublic;
+
+  /// No description provided for @safetyCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the item before you confirm or pay.'**
+  String get safetyCheck;
+
+  /// No description provided for @safetyInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep chats and payments in FitWear.'**
+  String get safetyInApp;
+
+  /// No description provided for @safetyOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get safetyOk;
+
+  /// No description provided for @composerPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy this item'**
+  String get composerPurchase;
+
+  /// No description provided for @composerOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Make an offer'**
+  String get composerOffer;
+
+  /// No description provided for @composerExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Propose an exchange'**
+  String get composerExchange;
+
+  /// No description provided for @composerRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for this item'**
+  String get composerRequest;
+
+  /// No description provided for @composerCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter-offer'**
+  String get composerCounter;
+
+  /// No description provided for @composerYourOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your offer'**
+  String get composerYourOffer;
+
+  /// No description provided for @composerListedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Listed at {price}'**
+  String composerListedAt(String price);
+
+  /// No description provided for @composerPurchaseNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The seller confirms, then you arrange the handover together.'**
+  String get composerPurchaseNote;
+
+  /// No description provided for @composerRequestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the owner why you\'d like it. They choose who gets it.'**
+  String get composerRequestNote;
+
+  /// No description provided for @composerPickItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to {max} of your items'**
+  String composerPickItems(int max);
+
+  /// No description provided for @composerNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no live items to offer yet.'**
+  String get composerNoItems;
+
+  /// No description provided for @composerListItem.
+  ///
+  /// In en, this message translates to:
+  /// **'List an item'**
+  String get composerListItem;
+
+  /// No description provided for @composerTopUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash top-up (optional)'**
+  String get composerTopUp;
+
+  /// No description provided for @composerWhoAdds.
+  ///
+  /// In en, this message translates to:
+  /// **'Who adds the top-up?'**
+  String get composerWhoAdds;
+
+  /// No description provided for @composerIAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'I add it'**
+  String get composerIAdd;
+
+  /// No description provided for @composerTheyAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'They add it'**
+  String get composerTheyAdd;
+
+  /// No description provided for @composerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a message (optional)'**
+  String get composerMessage;
+
+  /// No description provided for @composerSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get composerSend;
+
+  /// No description provided for @composerAmountMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount.'**
+  String get composerAmountMissing;
+
+  /// No description provided for @composerAmountTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'An offer can\'t be above the price.'**
+  String get composerAmountTooHigh;
+
+  /// No description provided for @composerItemsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one of your items.'**
+  String get composerItemsMissing;
+
+  /// No description provided for @composerPayerMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who adds the top-up.'**
+  String get composerPayerMissing;
+
+  /// No description provided for @composerSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. We\'ll tell you when they answer.'**
+  String get composerSent;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get markAllRead;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all caught up'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers, replies and saved-search matches show here.'**
+  String get notificationsEmptyBody;
+
+  /// No description provided for @notifOfferReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent an offer for {item}'**
+  String notifOfferReceived(String name, String item);
+
+  /// No description provided for @notifCountered.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} replied to the offer for {item}'**
+  String notifCountered(String name, String item);
+
+  /// No description provided for @notifAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted the deal for {item}'**
+  String notifAccepted(String name, String item);
+
+  /// No description provided for @notifDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} declined the deal for {item}'**
+  String notifDeclined(String name, String item);
+
+  /// No description provided for @notifCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cancelled the deal for {item}'**
+  String notifCancelled(String name, String item);
+
+  /// No description provided for @notifScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} arranged the handover of {item}'**
+  String notifScheduled(String name, String item);
+
+  /// No description provided for @notifShipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{item} is on its way'**
+  String notifShipped(String item);
+
+  /// No description provided for @notifReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} confirmed receiving their item'**
+  String notifReceived(String name);
+
+  /// No description provided for @notifCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal for {item} completed. Rate it now.'**
+  String notifCompleted(String item);
+
+  /// No description provided for @notifExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The offer for {item} expired'**
+  String notifExpired(String item);
+
+  /// No description provided for @notifUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{item} went to another deal'**
+  String notifUnavailable(String item);
+
+  /// No description provided for @notifSavedSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new item matches} other{{count} new items match}} \"{name}\"'**
+  String notifSavedSearch(int count, String name);
+
+  /// No description provided for @someone.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get someone;
+
+  /// No description provided for @reviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviewsTitle;
+
+  /// No description provided for @reviewsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet'**
+  String get reviewsEmpty;
+
+  /// No description provided for @seeReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'See reviews'**
+  String get seeReviews;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

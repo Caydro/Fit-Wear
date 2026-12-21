@@ -12,3 +12,4 @@ Schedule::call(function (): void {
 })->daily()->name('prune-auth-records')->withoutOverlapping();
 
 Schedule::command('saved-searches:alert')->hourly()->withoutOverlapping();
+Schedule::command('deals:process')->everyFifteenMinutes()->withoutOverlapping();

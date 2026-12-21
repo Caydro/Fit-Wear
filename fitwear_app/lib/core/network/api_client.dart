@@ -111,7 +111,17 @@ class ApiClient {
     () => _dio.delete<Object?>(path, data: data, cancelToken: cancelToken, options: _options()),
   );
 
-  Future<ApiResponse> _send(Future<Response<Object?>> Function() request) async {
+  /// POST to an endpoint that answers without the usual envelope (realtime channel auth).
+  Future<Map<String, dynamic>> postRaw(String path, {Object? data}) async {
+    final body = await _raw(() => _dio.post<Object?>(path, data: data, options: _options()));
+    if (body is! Map<String, dynamic>) throw const FormatException('Unexpected response');
+    return body;
+  }
+
+  Future<ApiResponse> _send(Future<Response<Object?>> Function() request) async =>
+      ApiResponse.fromEnvelope(await _raw(request));
+
+  Future<Object?> _raw(Future<Response<Object?>> Function() request) async {
     if (!_connectivity.hasNetwork && !await _connectivity.checkNow()) {
       throw DioException.connectionError(
         requestOptions: RequestOptions(),
@@ -119,7 +129,7 @@ class ApiClient {
       );
     }
     final response = await _breaker(() => _limiter.run(request), isFailure: _countsAgainstCircuit);
-    return ApiResponse.fromEnvelope(response.data);
+    return response.data;
   }
 
   static Options _options({bool authenticated = true, String? idempotencyKey}) => Options(

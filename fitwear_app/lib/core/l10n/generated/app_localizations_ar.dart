@@ -1389,4 +1389,550 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get searchEverything => 'كل شيء';
+
+  @override
+  String get navInbox => 'الرسائل';
+
+  @override
+  String get inboxMessages => 'المحادثات';
+
+  @override
+  String get inboxOffers => 'العروض';
+
+  @override
+  String get inboxEmptyTitle => 'لا توجد رسائل بعد';
+
+  @override
+  String get inboxEmptyBody => 'عندما تراسل عضوًا أو يصلك عرض، سيظهر هنا.';
+
+  @override
+  String get inboxSignIn => 'سجّل الدخول لترى رسائلك وعروضك.';
+
+  @override
+  String get dealsBuying => 'مشترياتي';
+
+  @override
+  String get dealsSelling => 'مبيعاتي';
+
+  @override
+  String get dealsOpen => 'النشطة';
+
+  @override
+  String get dealsClosed => 'المنتهية';
+
+  @override
+  String get dealsEmptyTitle => 'لا توجد عروض هنا';
+
+  @override
+  String get dealsEmptyBody => 'العروض التي ترسلها أو تستقبلها تظهر هنا.';
+
+  @override
+  String get chatHint => 'اكتب رسالة';
+
+  @override
+  String get chatSend => 'إرسال';
+
+  @override
+  String get chatSendPhoto => 'أرسل صورة';
+
+  @override
+  String get chatTyping => 'يكتب...';
+
+  @override
+  String get chatSeen => 'تمت القراءة';
+
+  @override
+  String get chatContactHidden => 'أرقام الهواتف والروابط تظهر بعد قبول الصفقة.';
+
+  @override
+  String get chatBlocked => 'لا يمكنك مراسلة هذا العضو.';
+
+  @override
+  String get chatEmpty => 'ألقِ التحية واسأل عن أي شيء يخص القطعة.';
+
+  @override
+  String get chatNotSent => 'لم تُرسل';
+
+  @override
+  String get chatRetry => 'إعادة المحاولة';
+
+  @override
+  String get chatDiscard => 'حذف';
+
+  @override
+  String get chatPhoto => 'صورة';
+
+  @override
+  String get block => 'حظر';
+
+  @override
+  String get unblock => 'إلغاء الحظر';
+
+  @override
+  String blockTitle(String name) {
+    return 'حظر $name؟';
+  }
+
+  @override
+  String get blockBody => 'لن يرى أحدكما قطع الآخر أو رسائله.';
+
+  @override
+  String get viewItem => 'عرض القطعة';
+
+  @override
+  String get viewDeal => 'عرض الصفقة';
+
+  @override
+  String get messageMember => 'مراسلة';
+
+  @override
+  String get dealKindPurchase => 'شراء';
+
+  @override
+  String get dealKindOffer => 'عرض سعر';
+
+  @override
+  String get dealKindExchange => 'تبادل';
+
+  @override
+  String get dealKindRequest => 'طلب قطعة مجانية';
+
+  @override
+  String get dealStatusPending => 'في انتظار الرد';
+
+  @override
+  String get dealStatusCountered => 'عرض مقابل';
+
+  @override
+  String get dealStatusAccepted => 'مقبولة';
+
+  @override
+  String get dealStatusScheduled => 'تم ترتيب التسليم';
+
+  @override
+  String get dealStatusShipped => 'تم الشحن';
+
+  @override
+  String get dealStatusCompleted => 'مكتملة';
+
+  @override
+  String get dealStatusDeclined => 'مرفوضة';
+
+  @override
+  String get dealStatusExpired => 'منتهية';
+
+  @override
+  String get dealStatusCancelled => 'ملغاة';
+
+  @override
+  String cardOpenedPurchase(String amount) {
+    return 'يريد الشراء بـ $amount';
+  }
+
+  @override
+  String cardOpenedOffer(String amount) {
+    return 'عرض $amount';
+  }
+
+  @override
+  String cardOpenedExchange(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قطعة',
+      few: '$count قطع',
+      two: 'قطعتان',
+      one: 'قطعة واحدة',
+    );
+    return 'اقترح تبادلًا: $_temp0';
+  }
+
+  @override
+  String get cardOpenedRequest => 'طلب هذه القطعة';
+
+  @override
+  String cardCounteredAmount(String amount) {
+    return 'عرض مقابل: $amount';
+  }
+
+  @override
+  String get cardCounteredExchange => 'عدّل التبادل';
+
+  @override
+  String get cardAccepted => 'تم قبول الصفقة';
+
+  @override
+  String get cardDeclined => 'تم الرفض';
+
+  @override
+  String get cardCancelled => 'تم إلغاء الصفقة';
+
+  @override
+  String get cardScheduled => 'تم ترتيب التسليم';
+
+  @override
+  String get cardShipped => 'تم الشحن';
+
+  @override
+  String get cardReceived => 'أكّد استلام القطعة';
+
+  @override
+  String get cardCompleted => 'اكتملت الصفقة';
+
+  @override
+  String get cardExpired => 'انتهت مدة العرض';
+
+  @override
+  String get cardUnavailable => 'ذهبت القطعة لصفقة أخرى';
+
+  @override
+  String topUpByBuyer(String amount) {
+    return '+ $amount فرق يدفعه المشتري';
+  }
+
+  @override
+  String topUpBySeller(String amount) {
+    return '+ $amount فرق يدفعه البائع';
+  }
+
+  @override
+  String get dealYourTurn => 'دورك في الرد';
+
+  @override
+  String dealWaitingFor(String name) {
+    return 'في انتظار $name';
+  }
+
+  @override
+  String dealAnswerBy(String date) {
+    return 'الرد قبل $date';
+  }
+
+  @override
+  String get dealTheirItem => 'القطعة';
+
+  @override
+  String get dealOfferedItems => 'المعروض للتبادل';
+
+  @override
+  String get dealTerms => 'الشروط';
+
+  @override
+  String get dealPrice => 'السعر';
+
+  @override
+  String get dealMessage => 'الرسالة';
+
+  @override
+  String get dealTimeline => 'السجل';
+
+  @override
+  String get dealHandover => 'التسليم';
+
+  @override
+  String get dealPayCash => 'نقدًا عند المقابلة';
+
+  @override
+  String get dealPayInApp => 'الدفع داخل التطبيق (محمي)';
+
+  @override
+  String get dealPayInAppSoon => 'الدفع داخل التطبيق قريبًا.';
+
+  @override
+  String get dealCashNotProtected => 'الدفع النقدي لا تشمله حماية المشتري.';
+
+  @override
+  String get actionAccept => 'قبول';
+
+  @override
+  String get actionDecline => 'رفض';
+
+  @override
+  String get actionCounter => 'عرض مقابل';
+
+  @override
+  String get actionCancelDeal => 'إلغاء الصفقة';
+
+  @override
+  String get actionWithdraw => 'سحب العرض';
+
+  @override
+  String get actionArrange => 'ترتيب التسليم';
+
+  @override
+  String get actionChangeArrangement => 'تغيير التسليم';
+
+  @override
+  String get actionMarkShipped => 'تعليم كمشحونة';
+
+  @override
+  String get actionConfirmReceived => 'استلمت القطعة';
+
+  @override
+  String get actionReview => 'قيّم الصفقة';
+
+  @override
+  String get actionChat => 'المحادثة';
+
+  @override
+  String get declineTitle => 'رفض هذا العرض؟';
+
+  @override
+  String get cancelDealTitle => 'إلغاء هذه الصفقة؟';
+
+  @override
+  String get cancelDealBody => 'تعود أي قطع محجوزة للعرض.';
+
+  @override
+  String get cancelReasonHint => 'السبب (اختياري)';
+
+  @override
+  String get receivedTitle => 'هل استلمت القطعة؟';
+
+  @override
+  String get receivedBody => 'أكّد فقط بعد فحصها. هذا يُكمل دورك في الصفقة.';
+
+  @override
+  String get keep => 'تراجع';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get arrangeTitle => 'كيف سيتم التسليم؟';
+
+  @override
+  String get arrangePayment => 'الدفع';
+
+  @override
+  String get arrangeNoteHint => 'المكان والوقت، مثال: السبت 5 مساءً، بوابة 5 بالمول';
+
+  @override
+  String get shippingBuyerPaysShort => 'المشتري يدفع الشحن';
+
+  @override
+  String get shippingSellerPaysShort => 'البائع يدفع الشحن';
+
+  @override
+  String get reviewTitle => 'كيف كانت التجربة؟';
+
+  @override
+  String get reviewHint => 'ملاحظة قصيرة (اختياري)';
+
+  @override
+  String get reviewSend => 'إرسال التقييم';
+
+  @override
+  String ratingStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نجمة',
+      few: '$count نجوم',
+      two: 'نجمتان',
+      one: 'نجمة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get doneAccepted => 'تم قبول الصفقة وحجز القطع.';
+
+  @override
+  String get doneDeclined => 'تم رفض العرض.';
+
+  @override
+  String get doneCancelled => 'تم إلغاء الصفقة.';
+
+  @override
+  String get doneScheduled => 'تم ترتيب التسليم.';
+
+  @override
+  String get doneShipped => 'تم التعليم كمشحونة.';
+
+  @override
+  String get doneReceived => 'شكرًا على التأكيد.';
+
+  @override
+  String get doneReviewed => 'شكرًا على تقييمك.';
+
+  @override
+  String get safetyTitle => 'حافظ على سلامتك عند المقابلة';
+
+  @override
+  String get safetyPublic => 'قابل في مكان عام مزدحم، ونهارًا إن أمكن.';
+
+  @override
+  String get safetyCheck => 'افحص القطعة قبل التأكيد أو الدفع.';
+
+  @override
+  String get safetyInApp => 'اجعل المحادثات والمدفوعات داخل FitWear.';
+
+  @override
+  String get safetyOk => 'فهمت';
+
+  @override
+  String get composerPurchase => 'شراء هذه القطعة';
+
+  @override
+  String get composerOffer => 'قدّم عرضًا';
+
+  @override
+  String get composerExchange => 'اقترح تبادلًا';
+
+  @override
+  String get composerRequest => 'اطلب هذه القطعة';
+
+  @override
+  String get composerCounter => 'عرض مقابل';
+
+  @override
+  String get composerYourOffer => 'عرضك';
+
+  @override
+  String composerListedAt(String price) {
+    return 'السعر المعروض $price';
+  }
+
+  @override
+  String get composerPurchaseNote => 'يؤكد البائع، ثم ترتبان التسليم معًا.';
+
+  @override
+  String get composerRequestNote => 'أخبر المالك لماذا تريدها. هو من يختار.';
+
+  @override
+  String composerPickItems(int max) {
+    return 'اختر حتى $max من قطعك';
+  }
+
+  @override
+  String get composerNoItems => 'ليست لديك قطع معروضة لتقدمها بعد.';
+
+  @override
+  String get composerListItem => 'اعرض قطعة';
+
+  @override
+  String get composerTopUp => 'فرق نقدي (اختياري)';
+
+  @override
+  String get composerWhoAdds => 'من يدفع الفرق؟';
+
+  @override
+  String get composerIAdd => 'أنا أدفعه';
+
+  @override
+  String get composerTheyAdd => 'الطرف الآخر يدفعه';
+
+  @override
+  String get composerMessage => 'أضف رسالة (اختياري)';
+
+  @override
+  String get composerSend => 'إرسال';
+
+  @override
+  String get composerAmountMissing => 'أدخل مبلغًا.';
+
+  @override
+  String get composerAmountTooHigh => 'لا يمكن أن يزيد العرض عن السعر.';
+
+  @override
+  String get composerItemsMissing => 'اختر قطعة واحدة على الأقل من قطعك.';
+
+  @override
+  String get composerPayerMissing => 'اختر من يدفع الفرق.';
+
+  @override
+  String get composerSent => 'تم الإرسال. سنخبرك عند الرد.';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get markAllRead => 'تعليم الكل كمقروء';
+
+  @override
+  String get notificationsEmptyTitle => 'لا جديد حاليًا';
+
+  @override
+  String get notificationsEmptyBody => 'العروض والردود ونتائج البحث المحفوظ تظهر هنا.';
+
+  @override
+  String notifOfferReceived(String name, String item) {
+    return 'أرسل $name عرضًا على $item';
+  }
+
+  @override
+  String notifCountered(String name, String item) {
+    return 'رد $name على العرض لـ $item';
+  }
+
+  @override
+  String notifAccepted(String name, String item) {
+    return 'قبل $name الصفقة على $item';
+  }
+
+  @override
+  String notifDeclined(String name, String item) {
+    return 'رفض $name الصفقة على $item';
+  }
+
+  @override
+  String notifCancelled(String name, String item) {
+    return 'ألغى $name الصفقة على $item';
+  }
+
+  @override
+  String notifScheduled(String name, String item) {
+    return 'رتّب $name تسليم $item';
+  }
+
+  @override
+  String notifShipped(String item) {
+    return '$item في الطريق إليك';
+  }
+
+  @override
+  String notifReceived(String name) {
+    return 'أكّد $name استلام قطعته';
+  }
+
+  @override
+  String notifCompleted(String item) {
+    return 'اكتملت صفقة $item. قيّمها الآن.';
+  }
+
+  @override
+  String notifExpired(String item) {
+    return 'انتهت مدة العرض على $item';
+  }
+
+  @override
+  String notifUnavailable(String item) {
+    return 'ذهبت $item لصفقة أخرى';
+  }
+
+  @override
+  String notifSavedSearch(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count قطعة جديدة تطابق',
+      few: '$count قطع جديدة تطابق',
+      two: 'قطعتان جديدتان تطابقان',
+      one: 'قطعة جديدة تطابق',
+    );
+    return '$_temp0 \"$name\"';
+  }
+
+  @override
+  String get someone => 'أحد الأعضاء';
+
+  @override
+  String get reviewsTitle => 'التقييمات';
+
+  @override
+  String get reviewsEmpty => 'لا توجد تقييمات بعد';
+
+  @override
+  String get seeReviews => 'عرض التقييمات';
 }

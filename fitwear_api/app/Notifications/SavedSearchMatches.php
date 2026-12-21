@@ -4,12 +4,14 @@ namespace App\Notifications;
 
 use App\Models\Item;
 use App\Models\SavedSearch;
+use App\Models\User;
+use App\Notifications\Channels\PushChannel;
+use App\Support\Push\PushMessage;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 
 /**
- * "3 new items match 'Denim jacket M'". Stored in the in-app notification centre;
- * push delivery is added with the notifications milestone.
+ * "3 new items match 'Denim jacket M'": in-app notification centre and push.
  */
 class SavedSearchMatches extends Notification
 {
@@ -22,7 +24,7 @@ class SavedSearchMatches extends Notification
      */
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', PushChannel::class];
     }
 
     /**
@@ -38,5 +40,16 @@ class SavedSearchMatches extends Notification
             'item_id' => $this->first->ulid,
             'item_title' => $this->first->title,
         ];
+    }
+
+    public function toPush(User $notifiable): PushMessage
+    {
+        $locale = $notifiable->locale ?? config('app.locale');
+
+        return new PushMessage(
+            __('messages.push.saved_search.title', ['name' => $this->search->name], $locale),
+            trans_choice('messages.push.saved_search.body', $this->count, ['count' => $this->count], $locale),
+            ['type' => 'saved_search', 'saved_search_id' => $this->search->ulid],
+        );
     }
 }

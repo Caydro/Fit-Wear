@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Support\Push\FcmPushSender;
+use App\Support\Push\LogPushSender;
+use App\Support\Push\PushSender;
 use App\Support\Sms\LogSmsProvider;
 use App\Support\Sms\SmsProvider;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -29,6 +32,19 @@ class AppServiceProvider extends ServiceProvider
             return match ($driver) {
                 'log' => new LogSmsProvider,
                 default => throw new RuntimeException("Unknown SMS driver [{$driver}]."),
+            };
+        });
+
+        $this->app->singleton(PushSender::class, function (): PushSender {
+            $driver = config('fitwear.push.driver');
+
+            return match ($driver) {
+                'log' => new LogPushSender,
+                'fcm' => new FcmPushSender(
+                    (string) config('fitwear.push.fcm_project_id'),
+                    (string) config('fitwear.push.fcm_credentials'),
+                ),
+                default => throw new RuntimeException("Unknown push driver [{$driver}]."),
             };
         });
     }
@@ -67,6 +83,12 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('register', fn (Request $request) => Limit::perHour(10)->by($request->ip()));
 
         RateLimiter::for('refresh', fn (Request $request) => Limit::perMinute(30)->by($request->ip()));
+
+        // "Max offers per hour" from the safety rules; actions on existing deals are looser.
+        RateLimiter::for('deals', fn (Request $request) => Limit::perHour(20)->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
+        RateLimiter::for('deal-actions', fn (Request $request) => Limit::perMinute(30)->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
+        RateLimiter::for('messages', fn (Request $request) => Limit::perMinute(40)->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
+        RateLimiter::for('typing', fn (Request $request) => Limit::perMinute(20)->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
 
         RateLimiter::for('search', fn (Request $request) => Limit::perMinute(90)
             ->by($request->user()?->getAuthIdentifier() ?: $request->ip()));

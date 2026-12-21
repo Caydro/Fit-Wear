@@ -17,6 +17,8 @@ class AppConfig extends Equatable {
     required this.descriptionMaxLength,
     required this.pageSize,
     required this.distanceOptionsKm,
+    this.paymentsEnabled = false,
+    this.realtime,
   });
 
   final String currencyCode;
@@ -39,6 +41,12 @@ class AppConfig extends Equatable {
   final int pageSize;
   final List<int> distanceOptionsKm;
 
+  /// Paying in the app (escrow) is switched on by the server once the gateway is live.
+  final bool paymentsEnabled;
+
+  /// Realtime chat server; null when the server has none configured.
+  final RealtimeConfig? realtime;
+
   bool isEnabled(String flag) => featureFlags[flag] ?? false;
 
   @override
@@ -57,5 +65,33 @@ class AppConfig extends Equatable {
     descriptionMaxLength,
     pageSize,
     distanceOptionsKm,
+    paymentsEnabled,
+    realtime,
   ];
+}
+
+/// Public Reverb (Pusher protocol) connection details. The secret stays on the server.
+class RealtimeConfig extends Equatable {
+  const RealtimeConfig({
+    required this.key,
+    required this.host,
+    required this.port,
+    required this.secure,
+  });
+
+  final String key;
+  final String host;
+  final int port;
+  final bool secure;
+
+  Uri get socketUri => Uri(
+    scheme: secure ? 'wss' : 'ws',
+    host: host,
+    port: port,
+    path: '/app/$key',
+    queryParameters: const {'protocol': '7', 'client': 'fitwear', 'version': '1.0'},
+  );
+
+  @override
+  List<Object?> get props => [key, host, port, secure];
 }
