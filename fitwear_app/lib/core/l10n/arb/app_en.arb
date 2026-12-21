@@ -1,0 +1,74 @@
+{
+  "@@locale": "en",
+  "appName": "FitWear",
+  "appTagline": "Clothes Exchange",
+  "wordmarkFit": "Fit",
+  "wordmarkWear": "Wear",
+  "@wordmarkFit": {
+    "description": "First half of the brand wordmark. Keep in Latin letters."
+  },
+  "loadingLabel": "Loading",
+  "retry": "Try again",
+  "close": "Close",
+  "navHome": "Home",
+  "navSearch": "Search",
+  "navSell": "Add item",
+  "navDeals": "Deals",
+  "navProfile": "Profile",
+  "upcomingSectionTitle": "{section} is on its way",
+  "@upcomingSectionTitle": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
+  "upcomingSectionBody": "This part of FitWear opens in a coming update.",
+  "errorNetwork": "No internet connection. Check your connection and try again.",
+  "errorTimeout": "The connection is slow. Please try again.",
+  "errorServer": "Something went wrong on our side. Please try again later.",
+  "errorUnauthorized": "Your session has ended. Please sign in again.",
+  "errorForbidden": "You are not allowed to do this.",
+  "errorNotFound": "We couldn't find what you were looking for.",
+  "errorConflict": "This was changed by someone else. Refresh and try again.",
+  "errorValidation": "Please check the highlighted fields.",
+  "errorRateLimited": "Too many attempts. Please wait {seconds} seconds.",
+  "@errorRateLimited": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "errorRateLimitedShort": "Too many attempts. Please wait a moment.",
+  "errorServiceUnavailable": "FitWear is temporarily unavailable. We'll be back shortly.",
+  "errorCache": "Saved data couldn't be read.",
+  "errorUnknown": "Something unexpected happened. Please try again.",
+  "offlineBanner": "You're offline. Some content may be out of date.",
+  "startupFailedTitle": "We couldn't start FitWear",
+  "forceUpdateTitle": "Update required",
+  "forceUpdateBody": "This version of FitWear is no longer supported. Please update to keep exchanging and selling safely.",
+  "forceUpdateAction": "Update now",
+  "maintenanceTitle": "We're improving FitWear",
+  "maintenanceBody": "The app is under maintenance. Please check back soon.",
+  "designGalleryTitle": "Design system",
+  "designGalleryOpen": "Open design system",
+  "galleryColors": "Colours",
+  "galleryTypography": "Typography",
+  "galleryButtons": "Buttons",
+  "galleryLoaders": "Loaders",
+  "galleryStates": "Screen states",
+  "galleryPrimaryButton": "Make an offer",
+  "gallerySecondaryButton": "Propose exchange",
+  "galleryTextButton": "View details",
+  "galleryEmptyTitle": "No items nearby yet",
+  "galleryEmptyBody": "Widen the distance to see more clothes around you.",
+  "galleryEmptyAction": "Widen distance",
+  "settingsLanguage": "Language",
+  "settingsTheme": "Theme",
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark"
+}

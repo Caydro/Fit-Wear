@@ -1,0 +1,27 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+formatter:
+  page_width: 100
+
+analyzer:
+  exclude:
+    - "lib/core/l10n/generated/**"
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+  errors:
+    invalid_annotation_target: ignore
+
+linter:
+  rules:
+    # The formatter is set to 100 columns; this rule assumes 80.
+    lines_longer_than_80_chars: false
+    # Doc comments are written where they explain "why"; not demanded on every member.
+    public_member_api_docs: false
+    # Keep classic `ClassName(...)` constructors: they match Flutter docs and every
+    # package, which keeps the code easy to read for a solo maintainer.
+    unnecessary_type_name_in_constructor: false
