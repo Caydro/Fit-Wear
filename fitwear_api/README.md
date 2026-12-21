@@ -1,6 +1,6 @@
 # FitWear API
 
-Laravel 13 REST API for **FitWear, Clothes Exchange**. The Flutter app lives in a separate repository (`fit_wear`).
+Laravel 13 REST API for **FitWear, Clothes Exchange**. The Flutter app is in `../fitwear_app`.
 
 ## Setup (Windows + Laragon)
 

@@ -2,8 +2,14 @@ name: API CI
 
 on:
   pull_request:
+    paths: ["fitwear_api/**", ".github/workflows/api.yml"]
   push:
     branches: [main]
+    paths: ["fitwear_api/**", ".github/workflows/api.yml"]
+
+defaults:
+  run:
+    working-directory: fitwear_api
 
 jobs:
   test:

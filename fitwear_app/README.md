@@ -1,7 +1,7 @@
 # FitWear (Flutter app)
 
 FitWear, Clothes Exchange: list, exchange and sell clothes and shoes nearby. Android and iOS, Arabic and English.
-The Laravel API lives in its own repository (`fitWear_apix`).
+The Laravel API is in `../fitwear_api`.
 
 ## Run it (under 10 steps)
 

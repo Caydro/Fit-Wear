@@ -2,8 +2,14 @@ name: App CI
 
 on:
   pull_request:
+    paths: ["fitwear_app/**", ".github/workflows/app.yml"]
   push:
     branches: [main]
+    paths: ["fitwear_app/**", ".github/workflows/app.yml"]
+
+defaults:
+  run:
+    working-directory: fitwear_app
 
 jobs:
   checks:
@@ -19,7 +25,7 @@ jobs:
         run: |
           dart run build_runner build
           flutter gen-l10n
-          git diff --exit-code -- lib
+          git diff --exit-code -- .
       - name: Format
         run: dart format --output=none --set-exit-if-changed lib test
       - name: Analyze
@@ -47,4 +53,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: fitwear-staging-apk
-          path: build/app/outputs/flutter-apk/app-staging-release.apk
+          path: fitwear_app/build/app/outputs/flutter-apk/app-staging-release.apk
