@@ -122,12 +122,20 @@ class ItemCard extends Equatable {
     this.sizeLabel,
     this.area,
     this.city,
+    this.distanceKm,
+    this.isFavorite,
   });
 
   final String id;
   final ItemStatus status;
   final String? title;
   final String? coverUrl;
+
+  /// Rounded, from the fuzzed point; only when a location was sent.
+  final double? distanceKm;
+
+  /// Null for guests.
+  final bool? isFavorite;
   final DealType? dealType;
   final Money? price;
   final String? sizeLabel;
@@ -135,7 +143,19 @@ class ItemCard extends Equatable {
   final String? city;
 
   @override
-  List<Object?> get props => [id, status, title, coverUrl, dealType, price, sizeLabel, area, city];
+  List<Object?> get props => [
+    id,
+    status,
+    title,
+    coverUrl,
+    dealType,
+    price,
+    sizeLabel,
+    area,
+    city,
+    distanceKm,
+    isFavorite,
+  ];
 }
 
 class NamedRef extends Equatable {
@@ -196,6 +216,7 @@ class ItemDetails extends Equatable {
     this.favoritesCount = 0,
     this.publishedAt,
     this.missingFields = const {},
+    this.isFavorite = false,
   });
 
   final String id;
@@ -246,6 +267,7 @@ class ItemDetails extends Equatable {
 
   /// Owner only: field -> what is still missing before publishing.
   final Map<String, String> missingFields;
+  final bool isFavorite;
 
   String? get displayBrand => brandName ?? brandOther;
 

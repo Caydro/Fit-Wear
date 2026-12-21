@@ -27,7 +27,15 @@ class ItemDetailsView extends StatelessWidget {
     required this.onDealIntent,
     required this.onDeleted,
     super.key,
+    this.favoriteAction,
+    this.footer,
   });
+
+  /// Heart in the top bar for other people's live items.
+  final Widget Function(ItemDetails item)? favoriteAction;
+
+  /// Shown under the details, e.g. similar items.
+  final Widget? footer;
 
   final void Function(BuildContext context, List<ItemPhoto> photos, int index) onOpenGallery;
   final void Function(BuildContext context, SellerSummary seller) onOpenSeller;
@@ -70,6 +78,9 @@ class ItemDetailsView extends StatelessWidget {
               slivers: [
                 _Gallery(
                   item: item,
+                  favorite: !item.isOwner && item.status == ItemStatus.active
+                      ? favoriteAction?.call(item)
+                      : null,
                   onShare: () => onShare(item),
                   onOpen: (i) => onOpenGallery(context, item.photos, i),
                 ),
@@ -77,6 +88,7 @@ class ItemDetailsView extends StatelessWidget {
                   padding: const EdgeInsets.all(AppSpacing.md),
                   sliver: SliverList.list(children: _content(context, item)),
                 ),
+                if (footer != null) SliverToBoxAdapter(child: footer),
               ],
             ),
           ),
@@ -257,9 +269,10 @@ extension on String {
 }
 
 class _Gallery extends StatefulWidget {
-  const _Gallery({required this.item, required this.onShare, required this.onOpen});
+  const _Gallery({required this.item, required this.onShare, required this.onOpen, this.favorite});
 
   final ItemDetails item;
+  final Widget? favorite;
   final VoidCallback onShare;
   final ValueChanged<int> onOpen;
 
@@ -278,6 +291,7 @@ class _GalleryState extends State<_Gallery> {
       pinned: true,
       expandedHeight: width * 1.1,
       actions: [
+        ?widget.favorite,
         if (widget.item.status == ItemStatus.active)
           IconButton(
             tooltip: context.l10n.share,

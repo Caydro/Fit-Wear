@@ -33,6 +33,17 @@ abstract final class MapConfig {
   static const defaultLatitude = 30.0444;
   static const defaultLongitude = 31.2357;
   static const pickerZoom = 15.0;
+
+  /// Starting zoom for the browse map: a few neighbourhoods.
+  static const browseZoom = 12.5;
+}
+
+abstract final class DiscoveryConfig {
+  /// "Nearby" on Home.
+  static const nearbyRadiusKm = 25.0;
+
+  /// Choices in the distance filter (km).
+  static const radiusOptions = [5, 10, 25, 50];
 }
 
 abstract final class StartupConfig {

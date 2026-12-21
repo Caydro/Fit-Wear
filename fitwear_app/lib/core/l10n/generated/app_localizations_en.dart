@@ -1158,4 +1158,238 @@ class AppLocalizationsEn extends AppLocalizations {
   String youWillReceive(String amount) {
     return 'You will receive $amount';
   }
+
+  @override
+  String get feedNearby => 'Nearby';
+
+  @override
+  String get feedNew => 'New';
+
+  @override
+  String get feedForYou => 'For you';
+
+  @override
+  String get areaNearYou => 'Near you';
+
+  @override
+  String areaNearCity(String city) {
+    return 'Near $city';
+  }
+
+  @override
+  String get areaEverywhere => 'Everywhere';
+
+  @override
+  String get feedEmptyTitle => 'Nothing here yet';
+
+  @override
+  String get feedEmptyBody =>
+      'New pieces are added every day. Try a wider area or check back soon.';
+
+  @override
+  String distanceKm(String km) {
+    return '$km km away';
+  }
+
+  @override
+  String get searchHint => 'Search clothes, brands, types';
+
+  @override
+  String get recentSearches => 'Recent searches';
+
+  @override
+  String get clearAll => 'Clear all';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get searchStartTitle => 'Find your next piece';
+
+  @override
+  String get searchStartBody => 'Search by brand, type or what you need.';
+
+  @override
+  String get browseAll => 'Browse all items';
+
+  @override
+  String get suggestionCategory => 'Type';
+
+  @override
+  String get suggestionBrand => 'Brand';
+
+  @override
+  String searchFor(String query) {
+    return 'Search for \"$query\"';
+  }
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String filtersCount(int count) {
+    return 'Filters ($count)';
+  }
+
+  @override
+  String get sortBy => 'Sort';
+
+  @override
+  String get sortNearest => 'Nearest';
+
+  @override
+  String get sortNewest => 'Newest';
+
+  @override
+  String get sortPriceAsc => 'Price: low to high';
+
+  @override
+  String get sortPriceDesc => 'Price: high to low';
+
+  @override
+  String get sortPopular => 'Most popular';
+
+  @override
+  String get noResultsTitle => 'No matches';
+
+  @override
+  String get noResultsBody => 'Try fewer filters or a different word.';
+
+  @override
+  String get clearFilters => 'Clear filters';
+
+  @override
+  String get saveSearch => 'Save search';
+
+  @override
+  String get saveSearchTitle => 'Save this search';
+
+  @override
+  String get saveSearchName => 'Name';
+
+  @override
+  String get saveSearchBody => 'We will tell you when new items match.';
+
+  @override
+  String get searchSaved => 'Search saved. We will tell you about new matches.';
+
+  @override
+  String get filterCategory => 'Type';
+
+  @override
+  String get filterAudience => 'For';
+
+  @override
+  String get filterSize => 'Size';
+
+  @override
+  String get filterMySizes => 'Only my sizes';
+
+  @override
+  String get filterCondition => 'Condition';
+
+  @override
+  String get filterDeal => 'Deal';
+
+  @override
+  String get filterPrice => 'Price';
+
+  @override
+  String get filterPriceMin => 'Min';
+
+  @override
+  String get filterPriceMax => 'Max';
+
+  @override
+  String get filterColor => 'Colour';
+
+  @override
+  String get filterMaterial => 'Material';
+
+  @override
+  String get filterBrand => 'Brand';
+
+  @override
+  String get filterLocalBrands => 'Local brands only';
+
+  @override
+  String get filterDistance => 'Distance';
+
+  @override
+  String distanceWithin(int km) {
+    return 'Within $km km';
+  }
+
+  @override
+  String get filterDelivery => 'Delivery';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String showResultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count items',
+      one: 'Show 1 item',
+      zero: 'No items',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showResults => 'Show results';
+
+  @override
+  String get filtersLoadFailed => 'Some filters could not load.';
+
+  @override
+  String get mapView => 'Map';
+
+  @override
+  String get mapEmptyHere => 'No items in this area. Zoom out or move the map.';
+
+  @override
+  String get mapLoadFailed => 'Could not load items here.';
+
+  @override
+  String get mapApproximate => 'Pins show an approximate area, never the exact address.';
+
+  @override
+  String get favorites => 'Saved items';
+
+  @override
+  String get favoritesEmptyTitle => 'No saved items yet';
+
+  @override
+  String get favoritesEmptyBody => 'Tap the heart on anything you like to find it here later.';
+
+  @override
+  String get addFavorite => 'Save';
+
+  @override
+  String get removeFavorite => 'Remove from saved';
+
+  @override
+  String get savedSearches => 'Saved searches';
+
+  @override
+  String get savedSearchesEmptyTitle => 'No saved searches';
+
+  @override
+  String get savedSearchesEmptyBody =>
+      'Save a search from the results to get alerts for new matches.';
+
+  @override
+  String get newItemAlerts => 'New-item alerts';
+
+  @override
+  String get savedSearchDeleted => 'Search deleted';
+
+  @override
+  String get similarItems => 'Similar items nearby';
+
+  @override
+  String get searchEverything => 'Everything';
 }

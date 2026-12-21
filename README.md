@@ -9,6 +9,6 @@ Marketplace app where people exchange, sell or give away clothes and shoes they 
 
 Setup: see `fitwear_app/README.md` and `fitwear_api/README.md`.
 
-Planning and design: `fitwear_app/docs/MILESTONE_1_PLAN.md`, `fitwear_app/docs/DESIGN.md`.
+Planning and design: `fitwear_app/docs/MILESTONE_1_PLAN.md`, `fitwear_app/docs/DESIGN.md`. Per-milestone assumptions and setup: `fitwear_app/docs/MILESTONE_*_NOTES.md`.
 
 CI (`.github/workflows/`): each project's checks run only when its folder changes.

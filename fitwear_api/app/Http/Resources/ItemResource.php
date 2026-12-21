@@ -85,6 +85,7 @@ class ItemResource extends JsonResource
             ],
             'photos' => ItemPhotoResource::collection($this->getMedia('photos'))->resolve($request),
             'seller' => UserSummaryResource::make($this->user)->resolve($request),
+            'is_favorite' => $request->user() !== null && $this->favoritedBy()->whereKey($request->user()->getAuthIdentifier())->exists(),
             'views_count' => $this->views_count,
             'favorites_count' => $this->favorites_count,
             'published_at' => $this->published_at?->toIso8601String(),

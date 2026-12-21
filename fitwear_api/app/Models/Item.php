@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
+use Laravel\Scout\Searchable;
 use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
@@ -32,7 +33,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 class Item extends Model implements HasMedia
 {
     /** @use HasFactory<ItemFactory> */
-    use HasFactory, InteractsWithMedia, SoftDeletes;
+    use HasFactory, InteractsWithMedia, Searchable, SoftDeletes;
 
     public const MAX_PHOTOS = 10;
 
@@ -130,6 +131,60 @@ class Item extends Model implements HasMedia
     public function scopePubliclyVisible(Builder $query): void
     {
         $query->whereIn('status', array_map(fn (ItemStatus $status): string => $status->value, ItemStatus::publiclyVisible()));
+    }
+
+    /**
+     * Members who saved this item.
+     *
+     * @return BelongsToMany<User, $this>
+     */
+    public function favoritedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'favorites')->withPivot('created_at');
+    }
+
+    public function searchableAs(): string
+    {
+        return 'items';
+    }
+
+    /**
+     * Only live listings are searchable.
+     */
+    public function shouldBeSearchable(): bool
+    {
+        return $this->status === ItemStatus::Active && ! $this->trashed();
+    }
+
+    /**
+     * Meilisearch gets brand and category names in both languages. The database engine can
+     * only search real columns, so it gets those.
+     *
+     * @return array<string, mixed>
+     */
+    public function toSearchableArray(): array
+    {
+        if (config('scout.driver') === 'database') {
+            return [
+                'title' => $this->title,
+                'description' => $this->description,
+                'brand_other' => $this->brand_other,
+            ];
+        }
+
+        $this->loadMissing(['brand', 'category.parent']);
+
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'description' => $this->description,
+            'brand' => $this->brand?->name ?? $this->brand_other,
+            'category_en' => $this->category?->name_en,
+            'category_ar' => $this->category?->name_ar,
+            'parent_en' => $this->category?->parent?->name_en,
+            'parent_ar' => $this->category?->parent?->name_ar,
+            'status' => $this->status->value,
+        ];
     }
 
     public function isOwnedBy(?User $user): bool

@@ -2276,6 +2276,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You will receive {amount}'**
   String youWillReceive(String amount);
+
+  /// No description provided for @feedNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get feedNearby;
+
+  /// No description provided for @feedNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get feedNew;
+
+  /// No description provided for @feedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'For you'**
+  String get feedForYou;
+
+  /// No description provided for @areaNearYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Near you'**
+  String get areaNearYou;
+
+  /// No description provided for @areaNearCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Near {city}'**
+  String areaNearCity(String city);
+
+  /// No description provided for @areaEverywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Everywhere'**
+  String get areaEverywhere;
+
+  /// No description provided for @feedEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get feedEmptyTitle;
+
+  /// No description provided for @feedEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New pieces are added every day. Try a wider area or check back soon.'**
+  String get feedEmptyBody;
+
+  /// No description provided for @distanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String distanceKm(String km);
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search clothes, brands, types'**
+  String get searchHint;
+
+  /// No description provided for @recentSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches'**
+  String get recentSearches;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get clearAll;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @searchStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your next piece'**
+  String get searchStartTitle;
+
+  /// No description provided for @searchStartBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by brand, type or what you need.'**
+  String get searchStartBody;
+
+  /// No description provided for @browseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse all items'**
+  String get browseAll;
+
+  /// No description provided for @suggestionCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get suggestionCategory;
+
+  /// No description provided for @suggestionBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get suggestionBrand;
+
+  /// No description provided for @searchFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for \"{query}\"'**
+  String searchFor(String query);
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @filtersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters ({count})'**
+  String filtersCount(int count);
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get sortBy;
+
+  /// No description provided for @sortNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest'**
+  String get sortNearest;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get sortNewest;
+
+  /// No description provided for @sortPriceAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: low to high'**
+  String get sortPriceAsc;
+
+  /// No description provided for @sortPriceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: high to low'**
+  String get sortPriceDesc;
+
+  /// No description provided for @sortPopular.
+  ///
+  /// In en, this message translates to:
+  /// **'Most popular'**
+  String get sortPopular;
+
+  /// No description provided for @noResultsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches'**
+  String get noResultsTitle;
+
+  /// No description provided for @noResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try fewer filters or a different word.'**
+  String get noResultsBody;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get clearFilters;
+
+  /// No description provided for @saveSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Save search'**
+  String get saveSearch;
+
+  /// No description provided for @saveSearchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this search'**
+  String get saveSearchTitle;
+
+  /// No description provided for @saveSearchName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get saveSearchName;
+
+  /// No description provided for @saveSearchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We will tell you when new items match.'**
+  String get saveSearchBody;
+
+  /// No description provided for @searchSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Search saved. We will tell you about new matches.'**
+  String get searchSaved;
+
+  /// No description provided for @filterCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get filterCategory;
+
+  /// No description provided for @filterAudience.
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get filterAudience;
+
+  /// No description provided for @filterSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get filterSize;
+
+  /// No description provided for @filterMySizes.
+  ///
+  /// In en, this message translates to:
+  /// **'Only my sizes'**
+  String get filterMySizes;
+
+  /// No description provided for @filterCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition'**
+  String get filterCondition;
+
+  /// No description provided for @filterDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal'**
+  String get filterDeal;
+
+  /// No description provided for @filterPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get filterPrice;
+
+  /// No description provided for @filterPriceMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get filterPriceMin;
+
+  /// No description provided for @filterPriceMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get filterPriceMax;
+
+  /// No description provided for @filterColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get filterColor;
+
+  /// No description provided for @filterMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Material'**
+  String get filterMaterial;
+
+  /// No description provided for @filterBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get filterBrand;
+
+  /// No description provided for @filterLocalBrands.
+  ///
+  /// In en, this message translates to:
+  /// **'Local brands only'**
+  String get filterLocalBrands;
+
+  /// No description provided for @filterDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get filterDistance;
+
+  /// No description provided for @distanceWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Within {km} km'**
+  String distanceWithin(int km);
+
+  /// No description provided for @filterDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get filterDelivery;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @showResultsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items} =1{Show 1 item} other{Show {count} items}}'**
+  String showResultsCount(int count);
+
+  /// No description provided for @showResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Show results'**
+  String get showResults;
+
+  /// No description provided for @filtersLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Some filters could not load.'**
+  String get filtersLoadFailed;
+
+  /// No description provided for @mapView.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get mapView;
+
+  /// No description provided for @mapEmptyHere.
+  ///
+  /// In en, this message translates to:
+  /// **'No items in this area. Zoom out or move the map.'**
+  String get mapEmptyHere;
+
+  /// No description provided for @mapLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load items here.'**
+  String get mapLoadFailed;
+
+  /// No description provided for @mapApproximate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pins show an approximate area, never the exact address.'**
+  String get mapApproximate;
+
+  /// No description provided for @favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved items'**
+  String get favorites;
+
+  /// No description provided for @favoritesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved items yet'**
+  String get favoritesEmptyTitle;
+
+  /// No description provided for @favoritesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart on anything you like to find it here later.'**
+  String get favoritesEmptyBody;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get removeFavorite;
+
+  /// No description provided for @savedSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved searches'**
+  String get savedSearches;
+
+  /// No description provided for @savedSearchesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved searches'**
+  String get savedSearchesEmptyTitle;
+
+  /// No description provided for @savedSearchesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a search from the results to get alerts for new matches.'**
+  String get savedSearchesEmptyBody;
+
+  /// No description provided for @newItemAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'New-item alerts'**
+  String get newItemAlerts;
+
+  /// No description provided for @savedSearchDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Search deleted'**
+  String get savedSearchDeleted;
+
+  /// No description provided for @similarItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar items nearby'**
+  String get similarItems;
+
+  /// No description provided for @searchEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get searchEverything;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

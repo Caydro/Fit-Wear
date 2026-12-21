@@ -548,5 +548,118 @@
         "type": "String"
       }
     }
-  }
+  },
+  "feedNearby": "Nearby",
+  "feedNew": "New",
+  "feedForYou": "For you",
+  "areaNearYou": "Near you",
+  "areaNearCity": "Near {city}",
+  "@areaNearCity": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "areaEverywhere": "Everywhere",
+  "feedEmptyTitle": "Nothing here yet",
+  "feedEmptyBody": "New pieces are added every day. Try a wider area or check back soon.",
+  "distanceKm": "{km} km away",
+  "@distanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHint": "Search clothes, brands, types",
+  "recentSearches": "Recent searches",
+  "clearAll": "Clear all",
+  "remove": "Remove",
+  "searchStartTitle": "Find your next piece",
+  "searchStartBody": "Search by brand, type or what you need.",
+  "browseAll": "Browse all items",
+  "suggestionCategory": "Type",
+  "suggestionBrand": "Brand",
+  "searchFor": "Search for \"{query}\"",
+  "@searchFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "filters": "Filters",
+  "filtersCount": "Filters ({count})",
+  "@filtersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sortBy": "Sort",
+  "sortNearest": "Nearest",
+  "sortNewest": "Newest",
+  "sortPriceAsc": "Price: low to high",
+  "sortPriceDesc": "Price: high to low",
+  "sortPopular": "Most popular",
+  "noResultsTitle": "No matches",
+  "noResultsBody": "Try fewer filters or a different word.",
+  "clearFilters": "Clear filters",
+  "saveSearch": "Save search",
+  "saveSearchTitle": "Save this search",
+  "saveSearchName": "Name",
+  "saveSearchBody": "We will tell you when new items match.",
+  "searchSaved": "Search saved. We will tell you about new matches.",
+  "filterCategory": "Type",
+  "filterAudience": "For",
+  "filterSize": "Size",
+  "filterMySizes": "Only my sizes",
+  "filterCondition": "Condition",
+  "filterDeal": "Deal",
+  "filterPrice": "Price",
+  "filterPriceMin": "Min",
+  "filterPriceMax": "Max",
+  "filterColor": "Colour",
+  "filterMaterial": "Material",
+  "filterBrand": "Brand",
+  "filterLocalBrands": "Local brands only",
+  "filterDistance": "Distance",
+  "distanceWithin": "Within {km} km",
+  "@distanceWithin": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "filterDelivery": "Delivery",
+  "reset": "Reset",
+  "showResultsCount": "{count, plural, =0{No items} =1{Show 1 item} other{Show {count} items}}",
+  "@showResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showResults": "Show results",
+  "filtersLoadFailed": "Some filters could not load.",
+  "mapView": "Map",
+  "mapEmptyHere": "No items in this area. Zoom out or move the map.",
+  "mapLoadFailed": "Could not load items here.",
+  "mapApproximate": "Pins show an approximate area, never the exact address.",
+  "favorites": "Saved items",
+  "favoritesEmptyTitle": "No saved items yet",
+  "favoritesEmptyBody": "Tap the heart on anything you like to find it here later.",
+  "addFavorite": "Save",
+  "removeFavorite": "Remove from saved",
+  "savedSearches": "Saved searches",
+  "savedSearchesEmptyTitle": "No saved searches",
+  "savedSearchesEmptyBody": "Save a search from the results to get alerts for new matches.",
+  "newItemAlerts": "New-item alerts",
+  "savedSearchDeleted": "Search deleted",
+  "similarItems": "Similar items nearby",
+  "searchEverything": "Everything"
 }

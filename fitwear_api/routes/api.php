@@ -7,6 +7,9 @@ use App\Http\Controllers\Api\V1\Auth\SessionController;
 use App\Http\Controllers\Api\V1\Auth\SocialAuthController;
 use App\Http\Controllers\Api\V1\Auth\TokenRefreshController;
 use App\Http\Controllers\Api\V1\ConfigController;
+use App\Http\Controllers\Api\V1\Discovery\FavoriteController;
+use App\Http\Controllers\Api\V1\Discovery\ItemSearchController;
+use App\Http\Controllers\Api\V1\Discovery\SavedSearchController;
 use App\Http\Controllers\Api\V1\FeePreviewController;
 use App\Http\Controllers\Api\V1\Items\ItemController;
 use App\Http\Controllers\Api\V1\Items\ItemPhotoController;
@@ -48,6 +51,15 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
         Route::get('users/{user}/items', [UserController::class, 'items'])->name('users.items');
     });
 
+    // Discovery is public; a token adds "my sizes", favourites and hides the member's own items.
+    Route::middleware(['auth.optional', 'throttle:search'])->group(function (): void {
+        Route::get('items', [ItemSearchController::class, 'index'])->name('items.index');
+        Route::get('items/count', [ItemSearchController::class, 'count'])->name('items.count');
+        Route::get('items/map', [ItemSearchController::class, 'map'])->name('items.map');
+        Route::get('items/{item}/similar', [ItemSearchController::class, 'similar'])->name('items.similar');
+        Route::get('search/suggestions', [ItemSearchController::class, 'suggestions'])->name('search.suggestions');
+    });
+
     // Item details are public; the owner (with a token) also sees drafts and the exact location.
     Route::get('items/{item}', [ItemController::class, 'show'])
         ->middleware(['auth.optional', 'throttle:api'])
@@ -87,6 +99,10 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
         Route::get('me/export', [AccountController::class, 'showExport'])->name('me.export.show');
 
         Route::get('me/items', [MyItemController::class, 'index'])->name('me.items.index');
+        Route::post('items/{item}/favorite', [FavoriteController::class, 'store'])->name('items.favorite.store');
+        Route::delete('items/{item}/favorite', [FavoriteController::class, 'destroy'])->name('items.favorite.destroy');
+        Route::get('me/favorites', [FavoriteController::class, 'index'])->name('me.favorites.index');
+        Route::apiResource('me/saved-searches', SavedSearchController::class)->except('show')->parameters(['saved-searches' => 'savedSearch'])->names('me.saved-searches');
         Route::get('fees/preview', FeePreviewController::class)->name('fees.preview');
         Route::post('items', [ItemController::class, 'store'])->middleware('idempotent')->name('items.store');
         Route::put('items/{item}', [ItemController::class, 'update'])->name('items.update');

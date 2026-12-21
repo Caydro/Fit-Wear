@@ -10,3 +10,5 @@ Schedule::call(function (): void {
     OtpChallenge::query()->where('created_at', '<', now()->subDay())->delete();
     RefreshToken::query()->where('expires_at', '<', now()->subDays(7))->delete();
 })->daily()->name('prune-auth-records')->withoutOverlapping();
+
+Schedule::command('saved-searches:alert')->hourly()->withoutOverlapping();

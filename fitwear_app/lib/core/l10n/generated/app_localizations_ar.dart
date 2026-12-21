@@ -1154,4 +1154,239 @@ class AppLocalizationsAr extends AppLocalizations {
   String youWillReceive(String amount) {
     return 'ستحصل على $amount';
   }
+
+  @override
+  String get feedNearby => 'بالقرب منك';
+
+  @override
+  String get feedNew => 'الجديد';
+
+  @override
+  String get feedForYou => 'مختار لك';
+
+  @override
+  String get areaNearYou => 'بالقرب منك';
+
+  @override
+  String areaNearCity(String city) {
+    return 'بالقرب من $city';
+  }
+
+  @override
+  String get areaEverywhere => 'في كل مكان';
+
+  @override
+  String get feedEmptyTitle => 'لا شيء هنا بعد';
+
+  @override
+  String get feedEmptyBody => 'تُضاف قطع جديدة كل يوم. جرّب نطاقًا أوسع أو عد قريبًا.';
+
+  @override
+  String distanceKm(String km) {
+    return 'على بعد $km كم';
+  }
+
+  @override
+  String get searchHint => 'ابحث عن ملابس، ماركات، أنواع';
+
+  @override
+  String get recentSearches => 'عمليات البحث الأخيرة';
+
+  @override
+  String get clearAll => 'مسح الكل';
+
+  @override
+  String get remove => 'إزالة';
+
+  @override
+  String get searchStartTitle => 'اعثر على قطعتك التالية';
+
+  @override
+  String get searchStartBody => 'ابحث بالماركة أو النوع أو ما تحتاجه.';
+
+  @override
+  String get browseAll => 'تصفّح كل القطع';
+
+  @override
+  String get suggestionCategory => 'نوع';
+
+  @override
+  String get suggestionBrand => 'ماركة';
+
+  @override
+  String searchFor(String query) {
+    return 'ابحث عن \"$query\"';
+  }
+
+  @override
+  String get filters => 'الفلاتر';
+
+  @override
+  String filtersCount(int count) {
+    return 'الفلاتر ($count)';
+  }
+
+  @override
+  String get sortBy => 'ترتيب';
+
+  @override
+  String get sortNearest => 'الأقرب';
+
+  @override
+  String get sortNewest => 'الأحدث';
+
+  @override
+  String get sortPriceAsc => 'السعر: من الأقل للأعلى';
+
+  @override
+  String get sortPriceDesc => 'السعر: من الأعلى للأقل';
+
+  @override
+  String get sortPopular => 'الأكثر رواجًا';
+
+  @override
+  String get noResultsTitle => 'لا توجد نتائج';
+
+  @override
+  String get noResultsBody => 'جرّب فلاتر أقل أو كلمة مختلفة.';
+
+  @override
+  String get clearFilters => 'مسح الفلاتر';
+
+  @override
+  String get saveSearch => 'حفظ البحث';
+
+  @override
+  String get saveSearchTitle => 'احفظ هذا البحث';
+
+  @override
+  String get saveSearchName => 'الاسم';
+
+  @override
+  String get saveSearchBody => 'سنخبرك عند وصول قطع جديدة مطابقة.';
+
+  @override
+  String get searchSaved => 'تم حفظ البحث. سنخبرك بالقطع الجديدة المطابقة.';
+
+  @override
+  String get filterCategory => 'النوع';
+
+  @override
+  String get filterAudience => 'لمن';
+
+  @override
+  String get filterSize => 'المقاس';
+
+  @override
+  String get filterMySizes => 'مقاساتي فقط';
+
+  @override
+  String get filterCondition => 'الحالة';
+
+  @override
+  String get filterDeal => 'نوع الصفقة';
+
+  @override
+  String get filterPrice => 'السعر';
+
+  @override
+  String get filterPriceMin => 'من';
+
+  @override
+  String get filterPriceMax => 'إلى';
+
+  @override
+  String get filterColor => 'اللون';
+
+  @override
+  String get filterMaterial => 'الخامة';
+
+  @override
+  String get filterBrand => 'الماركة';
+
+  @override
+  String get filterLocalBrands => 'الماركات المحلية فقط';
+
+  @override
+  String get filterDistance => 'المسافة';
+
+  @override
+  String distanceWithin(int km) {
+    return 'في نطاق $km كم';
+  }
+
+  @override
+  String get filterDelivery => 'التسليم';
+
+  @override
+  String get reset => 'إعادة ضبط';
+
+  @override
+  String showResultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'اعرض $count قطعة',
+      many: 'اعرض $count قطعة',
+      few: 'اعرض $count قطع',
+      two: 'اعرض قطعتين',
+      one: 'اعرض قطعة واحدة',
+      zero: 'لا توجد قطع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get showResults => 'اعرض النتائج';
+
+  @override
+  String get filtersLoadFailed => 'تعذّر تحميل بعض الفلاتر.';
+
+  @override
+  String get mapView => 'الخريطة';
+
+  @override
+  String get mapEmptyHere => 'لا توجد قطع في هذه المنطقة. صغّر الخريطة أو حرّكها.';
+
+  @override
+  String get mapLoadFailed => 'تعذّر تحميل القطع هنا.';
+
+  @override
+  String get mapApproximate => 'الدبابيس تُظهر منطقة تقريبية وليس العنوان الدقيق.';
+
+  @override
+  String get favorites => 'القطع المحفوظة';
+
+  @override
+  String get favoritesEmptyTitle => 'لا توجد قطع محفوظة بعد';
+
+  @override
+  String get favoritesEmptyBody => 'اضغط على القلب في أي قطعة تعجبك لتجدها هنا لاحقًا.';
+
+  @override
+  String get addFavorite => 'حفظ';
+
+  @override
+  String get removeFavorite => 'إزالة من المحفوظات';
+
+  @override
+  String get savedSearches => 'عمليات البحث المحفوظة';
+
+  @override
+  String get savedSearchesEmptyTitle => 'لا توجد عمليات بحث محفوظة';
+
+  @override
+  String get savedSearchesEmptyBody => 'احفظ بحثًا من النتائج لتصلك تنبيهات بالقطع الجديدة.';
+
+  @override
+  String get newItemAlerts => 'تنبيهات القطع الجديدة';
+
+  @override
+  String get savedSearchDeleted => 'تم حذف البحث';
+
+  @override
+  String get similarItems => 'قطع مشابهة بالقرب منك';
+
+  @override
+  String get searchEverything => 'كل شيء';
 }

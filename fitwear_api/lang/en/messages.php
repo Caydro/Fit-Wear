@@ -96,4 +96,16 @@ return [
         'delivery_required' => 'Choose meet-up, shipping, or both.',
         'shipping_payer_required' => 'Choose who pays for shipping.',
     ],
+
+    'discovery' => [
+        'bad_cursor' => 'This page link has expired. Please refresh.',
+        'not_available' => 'This item is no longer available.',
+        'own_item' => 'You cannot save your own item.',
+        'saved' => 'Saved to favourites.',
+        'removed' => 'Removed from favourites.',
+        'too_many_saved' => 'You can save up to :max searches.',
+        'search_saved' => 'Search saved. We will tell you about new matches.',
+        'search_updated' => 'Search updated.',
+        'search_deleted' => 'Search deleted.',
+    ],
 ];

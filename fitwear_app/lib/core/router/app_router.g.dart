@@ -18,6 +18,10 @@ List<RouteBase> get $appRoutes => [
   $itemDetailsRoute,
   $sellerRoute,
   $mainShellRoute,
+  $searchResultsRoute,
+  $mapRoute,
+  $favoritesRoute,
+  $savedSearchesRoute,
 ];
 
 RouteBase get $introRoute =>
@@ -913,6 +917,111 @@ mixin $DesignGalleryRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/profile/design-system');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $searchResultsRoute => GoRouteData.$route(
+  path: '/results',
+  hasOverriddenOnExit: false,
+  factory: $SearchResultsRoute._fromState,
+);
+
+mixin $SearchResultsRoute on GoRouteData {
+  static SearchResultsRoute _fromState(GoRouterState state) =>
+      SearchResultsRoute($extra: state.extra as SearchFilters?);
+
+  SearchResultsRoute get _self => this as SearchResultsRoute;
+
+  @override
+  String get location => GoRouteData.$location('/results');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) => context.replace(location, extra: _self.$extra);
+}
+
+RouteBase get $mapRoute =>
+    GoRouteData.$route(path: '/map', hasOverriddenOnExit: false, factory: $MapRoute._fromState);
+
+mixin $MapRoute on GoRouteData {
+  static MapRoute _fromState(GoRouterState state) =>
+      MapRoute($extra: state.extra as SearchFilters?);
+
+  MapRoute get _self => this as MapRoute;
+
+  @override
+  String get location => GoRouteData.$location('/map');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) => context.replace(location, extra: _self.$extra);
+}
+
+RouteBase get $favoritesRoute => GoRouteData.$route(
+  path: '/favorites',
+  hasOverriddenOnExit: false,
+  factory: $FavoritesRoute._fromState,
+);
+
+mixin $FavoritesRoute on GoRouteData {
+  static FavoritesRoute _fromState(GoRouterState state) => const FavoritesRoute();
+
+  @override
+  String get location => GoRouteData.$location('/favorites');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $savedSearchesRoute => GoRouteData.$route(
+  path: '/saved-searches',
+  hasOverriddenOnExit: false,
+  factory: $SavedSearchesRoute._fromState,
+);
+
+mixin $SavedSearchesRoute on GoRouteData {
+  static SavedSearchesRoute _fromState(GoRouterState state) => const SavedSearchesRoute();
+
+  @override
+  String get location => GoRouteData.$location('/saved-searches');
 
   @override
   void go(BuildContext context) => context.go(location);

@@ -31,6 +31,22 @@ import 'package:fit_wear/features/auth/ui/views/sign_in_hub_view.dart';
 import 'package:fit_wear/features/auth/ui/widgets/auth_navigation.dart';
 import 'package:fit_wear/features/catalog/domain/repositories/catalog_repository.dart';
 import 'package:fit_wear/features/dev_tools/ui/views/design_gallery_view.dart';
+import 'package:fit_wear/features/discovery/domain/models/discovery_models.dart';
+import 'package:fit_wear/features/discovery/domain/repositories/discovery_repository.dart';
+import 'package:fit_wear/features/discovery/domain/repositories/search_area_repository.dart';
+import 'package:fit_wear/features/discovery/ui/view_models/filter_sheet_view_model.dart';
+import 'package:fit_wear/features/discovery/ui/view_models/item_feed_view_model.dart';
+import 'package:fit_wear/features/discovery/ui/view_models/map_search_view_model.dart';
+import 'package:fit_wear/features/discovery/ui/view_models/saved_searches_view_model.dart';
+import 'package:fit_wear/features/discovery/ui/view_models/search_view_model.dart';
+import 'package:fit_wear/features/discovery/ui/view_models/similar_items_view_model.dart';
+import 'package:fit_wear/features/discovery/ui/views/favorites_view.dart';
+import 'package:fit_wear/features/discovery/ui/views/home_view.dart';
+import 'package:fit_wear/features/discovery/ui/views/map_search_view.dart';
+import 'package:fit_wear/features/discovery/ui/views/saved_searches_view.dart';
+import 'package:fit_wear/features/discovery/ui/views/search_view.dart';
+import 'package:fit_wear/features/discovery/ui/widgets/favorite_heart_button.dart';
+import 'package:fit_wear/features/discovery/ui/widgets/similar_items_section.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/listing/domain/repositories/listing_repository.dart';
 import 'package:fit_wear/features/listing/ui/view_models/item_details_view_model.dart';
@@ -101,6 +117,8 @@ String? authRedirect(String location, AppUser? user) {
     '/sell',
     '/profile/listings',
     '/auth/complete-profile',
+    '/favorites',
+    '/saved-searches',
   ];
   final needsMember = memberOnly.any(location.startsWith);
   final isSignInFlow =
@@ -429,6 +447,17 @@ class ItemDetailsRoute extends GoRouteData with $ItemDetailsRoute {
             .showSnackBar(SnackBar(content: Text(context.l10n.listingDeleted)));
         context.pop(true);
       },
+      favoriteAction: (item) => FavoriteHeartButton(itemId: item.id, serverValue: item.isFavorite),
+      footer: BlocProvider(
+        create: (_) {
+          final viewModel = SimilarItemsViewModel(getIt<DiscoveryRepository>(), id);
+          unawaited(viewModel.load());
+          return viewModel;
+        },
+        child: SimilarItemsSection(
+          onOpenItem: (context, item) => ItemDetailsRoute(id: item.id).push<void>(context),
+        ),
+      ),
     ),
   );
 }
@@ -577,16 +606,145 @@ class HomeRoute extends GoRouteData with $HomeRoute {
   const HomeRoute();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      UpcomingSectionView(title: context.l10n.navHome, icon: Icons.home_outlined);
+  Widget build(BuildContext context, GoRouterState state) => HomeView(
+    createFeed: (feed) {
+      final signedIn = getIt<AuthRepository>().currentUser != null;
+      return ItemFeedViewModel(
+        getIt<DiscoveryRepository>(),
+        getIt<SearchAreaRepository>(),
+        filters: switch (feed) {
+          HomeFeed.nearby => const SearchFilters(radiusKm: DiscoveryConfig.nearbyRadiusKm),
+          HomeFeed.newest => const SearchFilters(),
+          HomeFeed.forYou => SearchFilters(mySizes: signedIn),
+        },
+        sort: switch (feed) {
+          HomeFeed.nearby => ItemSort.nearest,
+          HomeFeed.newest => ItemSort.newest,
+          // Members get new items in their sizes; guests get what is popular.
+          HomeFeed.forYou => signedIn ? ItemSort.newest : ItemSort.popular,
+        },
+      );
+    },
+    onOpenItem: _openItem,
+    onOpenMap: (context) => const MapRoute().push<void>(context),
+    onOpenFavorites: (context) => const FavoritesRoute().push<void>(context),
+  );
 }
+
+void _openItem(BuildContext context, ItemCard item) =>
+    ItemDetailsRoute(id: item.id).push<void>(context);
 
 class SearchRoute extends GoRouteData with $SearchRoute {
   const SearchRoute();
 
   @override
+  Widget build(BuildContext context, GoRouterState state) => _search(null);
+}
+
+/// Search, either the tab (no filters) or a saved search opened from the list.
+Widget _search(SearchFilters? initial) {
+  final auth = getIt<AuthRepository>();
+  return BlocProvider(
+    create: (_) => SearchViewModel(
+      getIt<DiscoveryRepository>(),
+      getIt<RecentSearchesStore>(),
+      initialFilters: initial,
+    ),
+    child: SearchView(
+      createResults: (filters, sort) => ItemFeedViewModel(
+        getIt<DiscoveryRepository>(),
+        getIt<SearchAreaRepository>(),
+        filters: filters,
+        sort: sort,
+      ),
+      createFilters: (filters) => FilterSheetViewModel(
+        getIt<CatalogRepository>(),
+        getIt<DiscoveryRepository>(),
+        getIt<SearchAreaRepository>(),
+        filters,
+      ),
+      onOpenItem: _openItem,
+      onOpenMap: (context, filters) => MapRoute($extra: filters).push<void>(context),
+      isSignedIn: () => auth.currentUser != null,
+      onNeedsSignIn: (context) => const SignInRoute().push<void>(context),
+    ),
+  );
+}
+
+@TypedGoRoute<SearchResultsRoute>(path: '/results')
+class SearchResultsRoute extends GoRouteData with $SearchResultsRoute {
+  const SearchResultsRoute({this.$extra});
+
+  final SearchFilters? $extra;
+
+  @override
   Widget build(BuildContext context, GoRouterState state) =>
-      UpcomingSectionView(title: context.l10n.navSearch, icon: Icons.search_rounded);
+      _search($extra ?? const SearchFilters());
+}
+
+@TypedGoRoute<MapRoute>(path: '/map')
+class MapRoute extends GoRouteData with $MapRoute {
+  const MapRoute({this.$extra});
+
+  final SearchFilters? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    final home = getIt<OnboardingRepository>().homeCity;
+    return BlocProvider(
+      create: (_) {
+        final viewModel = MapSearchViewModel(
+          getIt<DiscoveryRepository>(),
+          getIt<SearchAreaRepository>(),
+          filters: $extra ?? const SearchFilters(),
+          fallbackCenter: GeoPoint(
+            home?.latitude ?? MapConfig.defaultLatitude,
+            home?.longitude ?? MapConfig.defaultLongitude,
+          ),
+        );
+        unawaited(viewModel.start());
+        return viewModel;
+      },
+      child: MapSearchView(
+        onOpenItem: (context, id) => ItemDetailsRoute(id: id).push<void>(context),
+      ),
+    );
+  }
+}
+
+@TypedGoRoute<FavoritesRoute>(path: '/favorites')
+class FavoritesRoute extends GoRouteData with $FavoritesRoute {
+  const FavoritesRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => BlocProvider(
+    create: (_) {
+      final viewModel = FavoritesViewModel(
+        getIt<DiscoveryRepository>(),
+        getIt<FavoritesRepository>(),
+      );
+      unawaited(viewModel.refresh());
+      return viewModel;
+    },
+    child: const FavoritesView(onOpenItem: _openItem),
+  );
+}
+
+@TypedGoRoute<SavedSearchesRoute>(path: '/saved-searches')
+class SavedSearchesRoute extends GoRouteData with $SavedSearchesRoute {
+  const SavedSearchesRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => BlocProvider(
+    create: (_) {
+      final viewModel = SavedSearchesViewModel(getIt<DiscoveryRepository>());
+      unawaited(viewModel.load());
+      return viewModel;
+    },
+    child: SavedSearchesView(
+      onOpen: (context, search) => SearchResultsRoute($extra: search.filters).push<void>(context),
+    ),
+  );
 }
 
 class DealsRoute extends GoRouteData with $DealsRoute {

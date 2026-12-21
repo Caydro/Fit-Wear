@@ -50,6 +50,18 @@ import 'package:fit_wear/features/catalog/data/services/catalog_api_service.dart
     as _i639;
 import 'package:fit_wear/features/catalog/domain/repositories/catalog_repository.dart'
     as _i640;
+import 'package:fit_wear/features/discovery/data/repositories/discovery_repository_impl.dart'
+    as _i1014;
+import 'package:fit_wear/features/discovery/data/repositories/search_area_repository_impl.dart'
+    as _i916;
+import 'package:fit_wear/features/discovery/data/services/discovery_api_service.dart'
+    as _i770;
+import 'package:fit_wear/features/discovery/domain/repositories/discovery_repository.dart'
+    as _i873;
+import 'package:fit_wear/features/discovery/domain/repositories/search_area_repository.dart'
+    as _i874;
+import 'package:fit_wear/features/discovery/ui/view_models/favorite_hearts_view_model.dart'
+    as _i317;
 import 'package:fit_wear/features/listing/data/repositories/listing_repository_impl.dart'
     as _i1016;
 import 'package:fit_wear/features/listing/data/services/listing_api_service.dart'
@@ -169,8 +181,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i36.OnboardingRepository>(
       () => _i793.OnboardingRepositoryImpl(gh<_i878.KeyValueStore>()),
     );
+    gh.lazySingleton<_i873.RecentSearchesStore>(
+      () => _i1014.RecentSearchesStoreImpl(gh<_i878.KeyValueStore>()),
+    );
     gh.lazySingleton<_i886.SettingsRepository>(
       () => _i625.SettingsRepositoryImpl(gh<_i878.KeyValueStore>()),
+    );
+    gh.lazySingleton<_i874.SearchAreaRepository>(
+      () => _i916.SearchAreaRepositoryImpl(
+        gh<_i374.DeviceLocationService>(),
+        gh<_i36.OnboardingRepository>(),
+      ),
     );
     gh.lazySingleton<_i361.Dio>(
       () => registerModule.dio(
@@ -198,6 +219,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i639.CatalogApiService>(
       () => _i639.CatalogApiService(gh<_i202.ApiClient>()),
+    );
+    gh.lazySingleton<_i770.DiscoveryApiService>(
+      () => _i770.DiscoveryApiService(gh<_i202.ApiClient>()),
     );
     gh.lazySingleton<_i544.ListingApiService>(
       () => _i544.ListingApiService(gh<_i202.ApiClient>()),
@@ -242,6 +266,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i145.ErrorMapper>(),
       ),
     );
+    gh.lazySingleton<_i873.FavoritesRepository>(
+      () => _i1014.FavoritesRepositoryImpl(
+        gh<_i770.DiscoveryApiService>(),
+        gh<_i145.ErrorMapper>(),
+        gh<_i106.AuthRepository>(),
+      ),
+    );
     gh.lazySingleton<_i147.LocationRepository>(
       () => _i593.LocationRepositoryImpl(
         gh<_i478.PlacesApiService>(),
@@ -282,12 +313,25 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i106.AuthRepository>(),
       ),
     );
+    gh.lazySingleton<_i317.FavoriteHeartsViewModel>(
+      () => _i317.FavoriteHeartsViewModel(
+        gh<_i873.FavoritesRepository>(),
+        gh<_i106.AuthRepository>(),
+      ),
+    );
     gh.factory<_i40.IntroViewModel>(
       () => _i40.IntroViewModel(
         gh<_i708.AppConfigRepository>(),
         gh<_i106.AuthRepository>(),
         gh<_i36.OnboardingRepository>(),
         gh<_i196.AppInfoService>(),
+      ),
+    );
+    gh.lazySingleton<_i873.DiscoveryRepository>(
+      () => _i1014.DiscoveryRepositoryImpl(
+        gh<_i770.DiscoveryApiService>(),
+        gh<_i873.FavoritesRepository>(),
+        gh<_i145.ErrorMapper>(),
       ),
     );
     gh.factory<_i516.MySizesViewModel>(

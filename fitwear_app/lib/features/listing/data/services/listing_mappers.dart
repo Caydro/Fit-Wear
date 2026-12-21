@@ -42,6 +42,8 @@ abstract final class ListingMappers {
     sizeLabel: json['size_label'] as String?,
     area: json['area'] as String?,
     city: json['city'] as String?,
+    distanceKm: (json['distance_km'] as num?)?.toDouble(),
+    isFavorite: json['is_favorite'] as bool?,
   );
 
   static List<NamedRef> refs(Object? json, {String nameKey = 'name'}) => [
@@ -112,6 +114,7 @@ abstract final class ListingMappers {
       publishedAt: json['published_at'] == null
           ? null
           : DateTime.parse(json['published_at'] as String),
+      isFavorite: json['is_favorite'] as bool? ?? false,
       missingFields: missing is Map
           ? {for (final e in missing.entries) '${e.key}': '${e.value}'}
           : const {},

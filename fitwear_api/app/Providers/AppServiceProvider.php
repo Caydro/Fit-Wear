@@ -68,6 +68,9 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('refresh', fn (Request $request) => Limit::perMinute(30)->by($request->ip()));
 
+        RateLimiter::for('search', fn (Request $request) => Limit::perMinute(90)
+            ->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
+
         RateLimiter::for('password-forgot', fn (Request $request) => [
             Limit::perHour(5)->by('forgot-email:'.Str::lower($request->string('email'))),
             Limit::perHour(20)->by('forgot-ip:'.$request->ip()),

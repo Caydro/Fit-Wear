@@ -13,6 +13,8 @@ trait ActsAsMember
     protected function actingAsMember(?User $user = null): User
     {
         $user ??= User::factory()->create();
+        // Switching members inside one test: drop the guard's remembered user.
+        $this->app['auth']->forgetGuards();
         $this->withToken(app(TokenService::class)->issue($user)->accessToken);
 
         return $user;

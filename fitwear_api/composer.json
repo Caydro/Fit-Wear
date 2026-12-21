@@ -10,7 +10,9 @@
         "firebase/php-jwt": "^7.3",
         "laravel/framework": "^13.17",
         "laravel/sanctum": "^4.0",
+        "laravel/scout": "^11.11",
         "laravel/tinker": "^3.0",
+        "meilisearch/meilisearch-php": "^1.17",
         "spatie/laravel-medialibrary": "^11.25"
     },
     "require-dev": {

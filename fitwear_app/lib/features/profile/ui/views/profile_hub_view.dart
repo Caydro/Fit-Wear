@@ -134,6 +134,16 @@ class _MemberBody extends StatelessWidget {
               onTap: () => const MyListingsRoute().push<void>(context),
             ),
             SectionTile(
+              icon: Icons.favorite_border_rounded,
+              title: l10n.favorites,
+              onTap: () => const FavoritesRoute().push<void>(context),
+            ),
+            SectionTile(
+              icon: Icons.bookmark_border_rounded,
+              title: l10n.savedSearches,
+              onTap: () => const SavedSearchesRoute().push<void>(context),
+            ),
+            SectionTile(
               icon: Icons.edit_outlined,
               title: l10n.editProfile,
               onTap: () => const EditProfileRoute().push<void>(context),

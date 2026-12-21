@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\Item;
+use App\Services\Discovery\ItemSearch;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -30,6 +31,8 @@ class ItemCardResource extends JsonResource
             'size_label' => $this->sizeValue?->localizedLabel(),
             'area' => $this->area,
             'city' => $this->city?->localizedName(),
+            'distance_km' => ItemSearch::displayDistance(isset($this->distance_km) ? (float) $this->distance_km : null),
+            'is_favorite' => $this->getAttribute('is_favorite'),
             'published_at' => $this->published_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),
         ];

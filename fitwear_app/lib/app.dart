@@ -1,6 +1,8 @@
+import 'package:fit_wear/core/di/injection.dart';
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/theme/app_theme.dart';
 import 'package:fit_wear/features/auth/ui/view_models/session_view_model.dart';
+import 'package:fit_wear/features/discovery/ui/view_models/favorite_hearts_view_model.dart';
 import 'package:fit_wear/features/settings/domain/models/app_preferences.dart';
 import 'package:fit_wear/features/settings/ui/view_models/app_preferences_view_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,6 +27,7 @@ class FitWearApp extends StatelessWidget {
       providers: [
         BlocProvider.value(value: preferences),
         BlocProvider.value(value: session),
+        BlocProvider(create: (_) => getIt<FavoriteHeartsViewModel>()),
       ],
       child: BlocBuilder<AppPreferencesViewModel, AppPreferences>(
         builder: (context, prefs) => MaterialApp.router(
