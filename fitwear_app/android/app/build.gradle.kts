@@ -14,6 +14,14 @@ val keystoreProperties = Properties().apply {
     if (keystorePropertiesFile.exists()) load(FileInputStream(keystorePropertiesFile))
 }
 
+// The Google Maps Android key lives in android/local.properties (not committed):
+//   MAPS_API_KEY=AIza...
+// Restrict it in Google Cloud to this app's package names and SHA-1 fingerprints.
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) load(FileInputStream(file))
+}
+
 android {
     namespace = "app.fitwear"
     compileSdk = flutter.compileSdkVersion
@@ -35,6 +43,7 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["mapsApiKey"] = localProperties.getProperty("MAPS_API_KEY") ?: ""
     }
 
     flavorDimensions += "env"

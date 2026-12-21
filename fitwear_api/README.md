@@ -24,6 +24,10 @@ Laravel 13 REST API for **FitWear, Clothes Exchange**. The Flutter app is in `..
 | `FITWEAR_OTP_COOLDOWN` | 60 | Seconds before another code can be requested |
 | `FITWEAR_SMS_DRIVER` | log | SMS provider (`log` is refused in production) |
 | `FITWEAR_LOOKUPS_CACHE_TTL` | 3600 | Lookup cache lifetime (seconds) |
+| `GOOGLE_CLIENT_IDS` | empty | Comma-separated Google OAuth client IDs accepted as token audience (Android, iOS, web) |
+| `APPLE_CLIENT_IDS` | app.fitwear | Apple bundle / Services IDs accepted as token audience |
+| `GOOGLE_PLACES_API_KEY` | empty | Server key for place search and reverse geocoding. Empty = city-list fallback |
+| `MAIL_MAILER` | log | Password reset codes go to `storage/logs/laravel.log` while this is `log` |
 
 All other tunables are in `config/fitwear.php`. Fees and feature flags live in the database (`fee_settings`, `app_settings`).
 
@@ -36,10 +40,15 @@ All other tunables are in `config/fitwear.php`. Fees and feature flags live in t
 - `429` responses carry `Retry-After`. Create endpoints accept an `Idempotency-Key` header.
 - Auth: Sanctum bearer access token (60 min) + rotating refresh token (`POST /auth/refresh`). Reusing an old refresh token revokes that device's session.
 
-## Endpoints (milestone 2)
+## Endpoints
 
-`GET /config`, `/categories`, `/size-systems`, `/materials`, `/colors`, `/tags`, `/cities`, `/brands?search=&local_only=&cursor=`
-`POST /auth/otp/send`, `/auth/otp/verify`, `/auth/register`, `/auth/login`, `/auth/refresh`, `/auth/logout`, `/auth/logout-all`, `GET /me`
+Public: `GET /config`, `/categories`, `/size-systems`, `/materials`, `/colors`, `/tags`, `/cities`, `/brands?search=&local_only=&cursor=`, `/legal/{terms|privacy|prohibited-items}`
+
+Auth: `POST /auth/otp/send`, `/auth/otp/verify`, `/auth/register`, `/auth/login`, `/auth/social`, `/auth/password/forgot`, `/auth/password/reset`, `/auth/refresh`, `/auth/logout`, `/auth/logout-all`
+
+Member: `GET|PUT|DELETE /me`, `POST|DELETE /me/avatar`, `GET|PUT /me/sizes`, `GET|POST /me/addresses`, `PUT|DELETE /me/addresses/{id}`, `POST /me/consents`, `POST /me/phone`, `POST /me/phone/verify`, `POST|GET /me/export`, `GET /places/autocomplete`, `GET /places/reverse-geocode`, `GET /places/{placeId}`
+
+Run `php artisan storage:link` once so profile photos are served from `public/storage`.
 
 ## Notes
 

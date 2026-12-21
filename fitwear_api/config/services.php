@@ -35,4 +35,25 @@ return [
         ],
     ],
 
+    /*
+    | Social sign-in. The app sends the provider's ID token; the API verifies its signature
+    | against the provider's public keys and checks that the audience is one of our client IDs.
+    */
+    'google' => [
+        'client_ids' => array_values(array_filter(explode(',', (string) env('GOOGLE_CLIENT_IDS', '')))),
+        'jwks_url' => 'https://www.googleapis.com/oauth2/v3/certs',
+        'issuers' => ['accounts.google.com', 'https://accounts.google.com'],
+    ],
+
+    'apple' => [
+        'client_ids' => array_values(array_filter(explode(',', (string) env('APPLE_CLIENT_IDS', 'app.fitwear')))),
+        'jwks_url' => 'https://appleid.apple.com/auth/keys',
+        'issuers' => ['https://appleid.apple.com'],
+    ],
+
+    'google_places' => [
+        // Server-side key only (restricted to the Places and Geocoding APIs). Never ship it in the app.
+        'key' => env('GOOGLE_PLACES_API_KEY'),
+    ],
+
 ];

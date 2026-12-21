@@ -17,8 +17,8 @@ class IntroView extends StatelessWidget {
       listenWhen: (previous, current) => previous != current,
       listener: (context, state) {
         switch (state) {
-          case IntroReady():
-            const HomeRoute().go(context);
+          case IntroReady(:final needsOnboarding):
+            needsOnboarding ? const OnboardingRoute().go(context) : const HomeRoute().go(context);
           case IntroForceUpdate(:final storeUrl):
             ForceUpdateRoute(storeUrl: storeUrl).go(context);
           case IntroMaintenance():

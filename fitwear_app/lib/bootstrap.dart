@@ -7,6 +7,8 @@ import 'package:fit_wear/core/observers/app_bloc_observer.dart';
 import 'package:fit_wear/core/router/app_router.dart';
 import 'package:fit_wear/core/services/crash_reporter.dart';
 import 'package:fit_wear/core/services/current_locale.dart';
+import 'package:fit_wear/features/auth/domain/repositories/auth_repository.dart';
+import 'package:fit_wear/features/auth/ui/view_models/session_view_model.dart';
 import 'package:fit_wear/features/settings/domain/repositories/settings_repository.dart';
 import 'package:fit_wear/features/settings/ui/view_models/app_preferences_view_model.dart';
 import 'package:flutter/foundation.dart';
@@ -46,7 +48,14 @@ Future<void> bootstrap(AppFlavor flavor) async {
       deviceLanguageCode: PlatformDispatcher.instance.locale.languageCode,
     );
 
-    runApp(FitWearApp(router: createAppRouter(), preferences: preferences));
+    final auth = getIt<AuthRepository>();
+    runApp(
+      FitWearApp(
+        router: createAppRouter(auth),
+        preferences: preferences,
+        session: SessionViewModel(auth),
+      ),
+    );
   }, (error, stack) => crashReporter.recordError(error, stack, fatal: true, context: 'zone'));
 }
 

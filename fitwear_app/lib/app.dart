@@ -1,5 +1,6 @@
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/theme/app_theme.dart';
+import 'package:fit_wear/features/auth/ui/view_models/session_view_model.dart';
 import 'package:fit_wear/features/settings/domain/models/app_preferences.dart';
 import 'package:fit_wear/features/settings/ui/view_models/app_preferences_view_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,15 +8,24 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FitWearApp extends StatelessWidget {
-  const FitWearApp({required this.router, required this.preferences, super.key});
+  const FitWearApp({
+    required this.router,
+    required this.preferences,
+    required this.session,
+    super.key,
+  });
 
   final GoRouter router;
   final AppPreferencesViewModel preferences;
+  final SessionViewModel session;
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: preferences,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: preferences),
+        BlocProvider.value(value: session),
+      ],
       child: BlocBuilder<AppPreferencesViewModel, AppPreferences>(
         builder: (context, prefs) => MaterialApp.router(
           onGenerateTitle: (context) => context.l10n.appName,

@@ -15,6 +15,12 @@ Versions are pinned by `pubspec.lock` (committed). Upgrade one package at a time
 | connectivity_plus | Offline detection (hint only) | `core/services/connectivity_service.dart` | One file |
 | package_info_plus | Installed version for the force-update check | `core/services/app_info_service.dart` | One file |
 | url_launcher | Store and legal links | `core/services/url_opener.dart` | One file |
+| google_maps_flutter | Location picker map | `features/location/ui/views/location_picker_view.dart` | Map widget only |
+| geolocator | "Use my location", permission | `features/location/data/services/device_location_service.dart` | One file |
+| google_sign_in | Google ID token | `features/auth/data/services/social_sign_in_service.dart` | One file |
+| sign_in_with_apple | Apple ID token (iOS) | `features/auth/data/services/social_sign_in_service.dart` | One file |
+| image_picker | Profile photo (downscaled on device) | `core/services/image_picker_service.dart` | One file |
+| crypto | SHA-256 of the Apple sign-in nonce | `social_sign_in_service.dart` | dart:convert + own hash (not advised) |
 | intl + flutter_localizations | Arabic/English, number and date formats | `core/l10n/` | n/a (SDK) |
 | json_annotation / json_serializable | DTO parsing | `features/*/data/models` | Hand-written `fromJson` |
 

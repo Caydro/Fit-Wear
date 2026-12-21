@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             SizeSystemSeeder::class,
             CatalogSeeder::class,
             ReferenceDataSeeder::class,
+            LegalDocumentSeeder::class,
         ]);
     }
 }

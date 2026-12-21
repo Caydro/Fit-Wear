@@ -6,7 +6,15 @@
 		<true/>
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
-		<key>CFBundleLocalizations</key>
+		<key>NSLocationWhenInUseUsageDescription</key>
+	<string>FitWear uses your location to show clothes near you. Other members never see your exact location.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>FitWear uses the camera to take photos of items and your profile picture.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>FitWear needs your photos to add pictures of items and your profile picture.</string>
+	<key>GMSApiKey</key>
+	<string>$(MAPS_API_KEY)</string>
+	<key>CFBundleLocalizations</key>
 		<array>
 			<string>en</string>
 			<string>ar</string>

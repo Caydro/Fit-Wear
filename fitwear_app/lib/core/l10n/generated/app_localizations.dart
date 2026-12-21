@@ -416,6 +416,900 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get themeDark;
+
+  /// No description provided for @aboutSection.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutSection;
+
+  /// No description provided for @acceptTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the Terms of use and the Privacy policy'**
+  String get acceptTerms;
+
+  /// No description provided for @acceptTermsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept to continue.'**
+  String get acceptTermsRequired;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get accountDeleted;
+
+  /// No description provided for @accountSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountSection;
+
+  /// No description provided for @addPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a place'**
+  String get addPlace;
+
+  /// No description provided for @addressDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details (optional)'**
+  String get addressDetails;
+
+  /// No description provided for @addressDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Building, floor, landmark'**
+  String get addressDetailsHint;
+
+  /// No description provided for @allowLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location'**
+  String get allowLocation;
+
+  /// No description provided for @appVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'App version'**
+  String get appVersion;
+
+  /// No description provided for @audienceBaby.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby'**
+  String get audienceBaby;
+
+  /// No description provided for @audienceBoys.
+  ///
+  /// In en, this message translates to:
+  /// **'Boys'**
+  String get audienceBoys;
+
+  /// No description provided for @audienceGirls.
+  ///
+  /// In en, this message translates to:
+  /// **'Girls'**
+  String get audienceGirls;
+
+  /// No description provided for @audienceMen.
+  ///
+  /// In en, this message translates to:
+  /// **'Men'**
+  String get audienceMen;
+
+  /// No description provided for @audienceUnisex.
+  ///
+  /// In en, this message translates to:
+  /// **'Unisex'**
+  String get audienceUnisex;
+
+  /// No description provided for @audienceWomen.
+  ///
+  /// In en, this message translates to:
+  /// **'Women'**
+  String get audienceWomen;
+
+  /// No description provided for @bioHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you like to wear and swap?'**
+  String get bioHint;
+
+  /// No description provided for @bioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get bioLabel;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @changeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Change number'**
+  String get changeNumber;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get changePhoto;
+
+  /// No description provided for @chooseCityInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose my city instead'**
+  String get chooseCityInstead;
+
+  /// No description provided for @chooseCityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your city'**
+  String get chooseCityTitle;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @chooseLanguageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this any time in Settings.'**
+  String get chooseLanguageBody;
+
+  /// No description provided for @chooseLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get chooseLanguageTitle;
+
+  /// No description provided for @cityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get cityLabel;
+
+  /// No description provided for @codeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get codeLabel;
+
+  /// No description provided for @completeProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell other members what to call you.'**
+  String get completeProfileSubtitle;
+
+  /// No description provided for @completeProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there'**
+  String get completeProfileTitle;
+
+  /// No description provided for @confirmLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm location'**
+  String get confirmLocation;
+
+  /// No description provided for @continueAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAction;
+
+  /// No description provided for @continueWithApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get continueWithApple;
+
+  /// No description provided for @continueWithEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with email'**
+  String get continueWithEmail;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @continueWithPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with phone'**
+  String get continueWithPhone;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @defaultPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get defaultPlace;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccountAction;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account removes your profile, sizes and saved places and signs you out on every device. This cannot be undone.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand this cannot be undone'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @deletePlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{label}\"?'**
+  String deletePlaceTitle(String label);
+
+  /// No description provided for @documentVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String documentVersion(int version);
+
+  /// No description provided for @downloadData.
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data'**
+  String get downloadData;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @editPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit place'**
+  String get editPlace;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get emailInvalid;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// No description provided for @exportPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your data… tap to check'**
+  String get exportPreparing;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get fieldRequired;
+
+  /// No description provided for @findingPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding this place…'**
+  String get findingPlace;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @forgotSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We will email you a 6-digit code.'**
+  String get forgotSubtitle;
+
+  /// No description provided for @forgotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get forgotTitle;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get getStarted;
+
+  /// No description provided for @guestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to list items, make offers and chat safely with other members.'**
+  String get guestBody;
+
+  /// No description provided for @guestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join FitWear'**
+  String get guestTitle;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @legalNoteAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and the '**
+  String get legalNoteAnd;
+
+  /// No description provided for @legalNotePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you agree to the '**
+  String get legalNotePrefix;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location access is off. You can still move the map yourself.'**
+  String get locationDenied;
+
+  /// No description provided for @locationExplainBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We use your location to show clothes near you and sort by distance. Other members never see your exact location.'**
+  String get locationExplainBody;
+
+  /// No description provided for @locationExplainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find clothes near you'**
+  String get locationExplainTitle;
+
+  /// No description provided for @locationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get locationLabel;
+
+  /// No description provided for @locationServiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is turned off on this phone.'**
+  String get locationServiceOff;
+
+  /// No description provided for @makeDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Make default'**
+  String get makeDefault;
+
+  /// No description provided for @moreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get moreActions;
+
+  /// No description provided for @moreSection.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreSection;
+
+  /// No description provided for @mySizes.
+  ///
+  /// In en, this message translates to:
+  /// **'My sizes'**
+  String get mySizes;
+
+  /// No description provided for @mySizesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the sizes you wear. Your feed and filters will show these first.'**
+  String get mySizesHelp;
+
+  /// No description provided for @mySizesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to show items that fit you'**
+  String get mySizesSubtitle;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameLabel;
+
+  /// No description provided for @nameTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least 2 characters.'**
+  String get nameTooShort;
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPasswordLabel;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @noCitiesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No cities match your search.'**
+  String get noCitiesFound;
+
+  /// No description provided for @noPlacesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Home or Work to list items and meet up faster.'**
+  String get noPlacesBody;
+
+  /// No description provided for @noPlacesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No places found.'**
+  String get noPlacesFound;
+
+  /// No description provided for @noPlacesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved places yet'**
+  String get noPlacesTitle;
+
+  /// No description provided for @notAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not added'**
+  String get notAdded;
+
+  /// No description provided for @onboardingExchangeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap for something you love, sell for cash, or give it away.'**
+  String get onboardingExchangeBody;
+
+  /// No description provided for @onboardingExchangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange, sell or give away'**
+  String get onboardingExchangeTitle;
+
+  /// No description provided for @onboardingListBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothes and shoes that no longer fit can find a new home in minutes.'**
+  String get onboardingListBody;
+
+  /// No description provided for @onboardingListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your clothes a second life'**
+  String get onboardingListTitle;
+
+  /// No description provided for @onboardingSafeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified members, ratings and protected in-app payments.'**
+  String get onboardingSafeBody;
+
+  /// No description provided for @onboardingSafeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal safely'**
+  String get onboardingSafeTitle;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @openSourceLicences.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licences'**
+  String get openSourceLicences;
+
+  /// No description provided for @otpFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get otpFieldLabel;
+
+  /// No description provided for @otpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code we sent to {phone}'**
+  String otpSubtitle(String phone);
+
+  /// No description provided for @otpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get otpTitle;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// No description provided for @passwordRules.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters with letters and numbers.'**
+  String get passwordRules;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'01X XXXX XXXX'**
+  String get phoneHint;
+
+  /// No description provided for @phoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid mobile number.'**
+  String get phoneInvalid;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get phoneLabel;
+
+  /// No description provided for @phoneSmsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send you a one-time code by SMS. Standard rates may apply.'**
+  String get phoneSmsNote;
+
+  /// No description provided for @phoneSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We will text you a code to sign in or create your account.'**
+  String get phoneSubtitle;
+
+  /// No description provided for @phoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number'**
+  String get phoneTitle;
+
+  /// No description provided for @phoneVerifiedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone verified'**
+  String get phoneVerifiedBadge;
+
+  /// No description provided for @phoneVerifiedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone number is verified.'**
+  String get phoneVerifiedMessage;
+
+  /// No description provided for @pickLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose location'**
+  String get pickLocationTitle;
+
+  /// No description provided for @pickOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick on the map'**
+  String get pickOnMap;
+
+  /// No description provided for @pickOnMapRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the location on the map.'**
+  String get pickOnMapRequired;
+
+  /// No description provided for @placeHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get placeHome;
+
+  /// No description provided for @placeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get placeName;
+
+  /// No description provided for @placePrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see this exact point. Other members see the area name only.'**
+  String get placePrivacyNote;
+
+  /// No description provided for @placeWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get placeWork;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved.'**
+  String get profileSaved;
+
+  /// No description provided for @prohibitedItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Prohibited items'**
+  String get prohibitedItems;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removePhoto;
+
+  /// No description provided for @requestDataCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a copy of my data'**
+  String get requestDataCopy;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resendCode;
+
+  /// No description provided for @resendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {seconds}s'**
+  String resendIn(int seconds);
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Set new password'**
+  String get resetPassword;
+
+  /// No description provided for @resetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code we emailed to {email} and choose a new password.'**
+  String resetSubtitle(String email);
+
+  /// No description provided for @resetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get resetTitle;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @savedPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved places'**
+  String get savedPlaces;
+
+  /// No description provided for @searchCities.
+  ///
+  /// In en, this message translates to:
+  /// **'Search cities'**
+  String get searchCities;
+
+  /// No description provided for @searchPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a place'**
+  String get searchPlaces;
+
+  /// No description provided for @selectedPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected point'**
+  String get selectedPoint;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @signInOrJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or create account'**
+  String get signInOrJoin;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange and sell clothes with people near you.'**
+  String get signInSubtitle;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to FitWear'**
+  String get signInTitle;
+
+  /// No description provided for @signInWithEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with email'**
+  String get signInWithEmail;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @signOutConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of FitWear?'**
+  String get signOutConfirmTitle;
+
+  /// No description provided for @sizesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sizes are saved.'**
+  String get sizesSaved;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get termsOfUse;
+
+  /// No description provided for @unnamedMember.
+  ///
+  /// In en, this message translates to:
+  /// **'FitWear member'**
+  String get unnamedMember;
+
+  /// No description provided for @useAnotherEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another email'**
+  String get useAnotherEmail;
+
+  /// No description provided for @useMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get useMyLocation;
+
+  /// No description provided for @verifyPhoneAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify phone'**
+  String get verifyPhoneAction;
+
+  /// No description provided for @verifyPhoneCalloutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A verified phone is needed to list items, chat and make offers.'**
+  String get verifyPhoneCalloutBody;
+
+  /// No description provided for @verifyPhoneCalloutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your phone'**
+  String get verifyPhoneCalloutTitle;
+
+  /// No description provided for @verifyPhoneSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We will text a code to confirm this number is yours.'**
+  String get verifyPhoneSubtitle;
+
+  /// No description provided for @verifyPhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your phone'**
+  String get verifyPhoneTitle;
+
+  /// No description provided for @yourData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get yourData;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

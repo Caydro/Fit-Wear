@@ -23,17 +23,70 @@ import 'package:fit_wear/core/services/app_info_service.dart' as _i196;
 import 'package:fit_wear/core/services/connectivity_service.dart' as _i355;
 import 'package:fit_wear/core/services/crash_reporter.dart' as _i598;
 import 'package:fit_wear/core/services/current_locale.dart' as _i257;
+import 'package:fit_wear/core/services/image_picker_service.dart' as _i125;
 import 'package:fit_wear/core/services/url_opener.dart' as _i995;
 import 'package:fit_wear/core/storage/key_value_store.dart' as _i878;
 import 'package:fit_wear/core/storage/secure_store.dart' as _i258;
+import 'package:fit_wear/features/auth/data/repositories/auth_repository_impl.dart'
+    as _i261;
+import 'package:fit_wear/features/auth/data/services/auth_api_service.dart'
+    as _i866;
+import 'package:fit_wear/features/auth/data/services/social_sign_in_service.dart'
+    as _i1027;
+import 'package:fit_wear/features/auth/domain/repositories/auth_repository.dart'
+    as _i106;
+import 'package:fit_wear/features/auth/ui/view_models/complete_profile_view_model.dart'
+    as _i630;
+import 'package:fit_wear/features/auth/ui/view_models/email_auth_view_model.dart'
+    as _i330;
+import 'package:fit_wear/features/auth/ui/view_models/forgot_password_view_model.dart'
+    as _i179;
+import 'package:fit_wear/features/auth/ui/view_models/sign_in_hub_view_model.dart'
+    as _i462;
+import 'package:fit_wear/features/catalog/data/repositories/catalog_repository_impl.dart'
+    as _i1004;
+import 'package:fit_wear/features/catalog/data/services/catalog_api_service.dart'
+    as _i639;
+import 'package:fit_wear/features/catalog/domain/repositories/catalog_repository.dart'
+    as _i640;
+import 'package:fit_wear/features/location/data/repositories/location_repository_impl.dart'
+    as _i593;
+import 'package:fit_wear/features/location/data/services/device_location_service.dart'
+    as _i374;
+import 'package:fit_wear/features/location/data/services/places_api_service.dart'
+    as _i478;
+import 'package:fit_wear/features/location/domain/repositories/location_repository.dart'
+    as _i147;
 import 'package:fit_wear/features/onboarding/data/repositories/app_config_repository_impl.dart'
     as _i409;
+import 'package:fit_wear/features/onboarding/data/repositories/onboarding_repository_impl.dart'
+    as _i793;
 import 'package:fit_wear/features/onboarding/data/services/config_api_service.dart'
     as _i1;
 import 'package:fit_wear/features/onboarding/domain/repositories/app_config_repository.dart'
     as _i708;
+import 'package:fit_wear/features/onboarding/domain/repositories/onboarding_repository.dart'
+    as _i36;
+import 'package:fit_wear/features/onboarding/ui/view_models/city_picker_view_model.dart'
+    as _i569;
 import 'package:fit_wear/features/onboarding/ui/view_models/intro_view_model.dart'
     as _i40;
+import 'package:fit_wear/features/onboarding/ui/view_models/location_permission_view_model.dart'
+    as _i842;
+import 'package:fit_wear/features/profile/data/repositories/profile_repository_impl.dart'
+    as _i64;
+import 'package:fit_wear/features/profile/data/services/profile_api_service.dart'
+    as _i482;
+import 'package:fit_wear/features/profile/domain/repositories/profile_repository.dart'
+    as _i124;
+import 'package:fit_wear/features/profile/ui/view_models/addresses_view_model.dart'
+    as _i172;
+import 'package:fit_wear/features/profile/ui/view_models/delete_account_view_model.dart'
+    as _i713;
+import 'package:fit_wear/features/profile/ui/view_models/edit_profile_view_model.dart'
+    as _i847;
+import 'package:fit_wear/features/profile/ui/view_models/my_sizes_view_model.dart'
+    as _i516;
 import 'package:fit_wear/features/settings/data/repositories/settings_repository_impl.dart'
     as _i625;
 import 'package:fit_wear/features/settings/domain/repositories/settings_repository.dart'
@@ -72,6 +125,15 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i258.FlutterSecureStore(gh<_i558.FlutterSecureStorage>()),
     );
     gh.lazySingleton<_i995.UrlOpener>(() => _i995.UrlLauncherOpener());
+    gh.lazySingleton<_i374.DeviceLocationService>(
+      () => _i374.GeolocatorLocationService(),
+    );
+    gh.lazySingleton<_i1027.SocialSignInService>(
+      () => _i1027.PlatformSocialSignInService(),
+    );
+    gh.lazySingleton<_i125.ImagePickerService>(
+      () => _i125.ImagePickerPackageService(),
+    );
     gh.lazySingleton<_i196.AppInfoService>(() => _i196.PackageInfoService());
     gh.lazySingleton<_i264.TokenStore>(
       () => _i264.TokenStore(gh<_i258.SecureStore>()),
@@ -93,6 +155,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i145.ErrorMapper>(
       () => _i145.ErrorMapper(gh<_i598.CrashReporter>()),
     );
+    gh.lazySingleton<_i36.OnboardingRepository>(
+      () => _i793.OnboardingRepositoryImpl(gh<_i878.KeyValueStore>()),
+    );
     gh.lazySingleton<_i886.SettingsRepository>(
       () => _i625.SettingsRepositoryImpl(gh<_i878.KeyValueStore>()),
     );
@@ -111,8 +176,44 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i355.ConnectivityService>(),
       ),
     );
+    gh.factory<_i842.LocationPermissionViewModel>(
+      () => _i842.LocationPermissionViewModel(
+        gh<_i374.DeviceLocationService>(),
+        gh<_i36.OnboardingRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i866.AuthApiService>(
+      () => _i866.AuthApiService(gh<_i202.ApiClient>()),
+    );
+    gh.lazySingleton<_i639.CatalogApiService>(
+      () => _i639.CatalogApiService(gh<_i202.ApiClient>()),
+    );
+    gh.lazySingleton<_i478.PlacesApiService>(
+      () => _i478.PlacesApiService(gh<_i202.ApiClient>()),
+    );
     gh.lazySingleton<_i1.ConfigApiService>(
       () => _i1.ConfigApiService(gh<_i202.ApiClient>()),
+    );
+    gh.lazySingleton<_i482.ProfileApiService>(
+      () => _i482.ProfileApiService(gh<_i202.ApiClient>()),
+    );
+    gh.lazySingleton<_i106.AuthRepository>(
+      () => _i261.AuthRepositoryImpl(
+        gh<_i866.AuthApiService>(),
+        gh<_i1027.SocialSignInService>(),
+        gh<_i264.TokenStore>(),
+        gh<_i258.SecureStore>(),
+        gh<_i145.ErrorMapper>(),
+      ),
+    );
+    gh.factory<_i330.EmailAuthViewModel>(
+      () => _i330.EmailAuthViewModel(gh<_i106.AuthRepository>()),
+    );
+    gh.factory<_i179.ForgotPasswordViewModel>(
+      () => _i179.ForgotPasswordViewModel(gh<_i106.AuthRepository>()),
+    );
+    gh.factory<_i462.SignInHubViewModel>(
+      () => _i462.SignInHubViewModel(gh<_i106.AuthRepository>()),
     );
     gh.lazySingleton<_i708.AppConfigRepository>(
       () => _i409.AppConfigRepositoryImpl(
@@ -121,11 +222,64 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i145.ErrorMapper>(),
       ),
     );
+    gh.lazySingleton<_i147.LocationRepository>(
+      () => _i593.LocationRepositoryImpl(
+        gh<_i478.PlacesApiService>(),
+        gh<_i145.ErrorMapper>(),
+      ),
+    );
+    gh.lazySingleton<_i640.CatalogRepository>(
+      () => _i1004.CatalogRepositoryImpl(
+        gh<_i639.CatalogApiService>(),
+        gh<_i257.CurrentLocale>(),
+        gh<_i145.ErrorMapper>(),
+      ),
+    );
+    gh.lazySingleton<_i124.ProfileRepository>(
+      () => _i64.ProfileRepositoryImpl(
+        gh<_i482.ProfileApiService>(),
+        gh<_i106.AuthRepository>(),
+        gh<_i145.ErrorMapper>(),
+      ),
+    );
+    gh.factory<_i569.CityPickerViewModel>(
+      () => _i569.CityPickerViewModel(
+        gh<_i640.CatalogRepository>(),
+        gh<_i36.OnboardingRepository>(),
+      ),
+    );
+    gh.factory<_i630.CompleteProfileViewModel>(
+      () => _i630.CompleteProfileViewModel(gh<_i124.ProfileRepository>()),
+    );
+    gh.factory<_i172.AddressesViewModel>(
+      () => _i172.AddressesViewModel(gh<_i124.ProfileRepository>()),
+    );
+    gh.factory<_i847.EditProfileViewModel>(
+      () => _i847.EditProfileViewModel(
+        gh<_i124.ProfileRepository>(),
+        gh<_i640.CatalogRepository>(),
+        gh<_i125.ImagePickerService>(),
+        gh<_i106.AuthRepository>(),
+      ),
+    );
     gh.factory<_i40.IntroViewModel>(
       () => _i40.IntroViewModel(
         gh<_i708.AppConfigRepository>(),
-        gh<_i264.TokenStore>(),
+        gh<_i106.AuthRepository>(),
+        gh<_i36.OnboardingRepository>(),
         gh<_i196.AppInfoService>(),
+      ),
+    );
+    gh.factory<_i516.MySizesViewModel>(
+      () => _i516.MySizesViewModel(
+        gh<_i640.CatalogRepository>(),
+        gh<_i124.ProfileRepository>(),
+      ),
+    );
+    gh.factory<_i713.DeleteAccountViewModel>(
+      () => _i713.DeleteAccountViewModel(
+        gh<_i124.ProfileRepository>(),
+        gh<_i106.AuthRepository>(),
       ),
     );
     return this;

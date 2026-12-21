@@ -32,6 +32,14 @@ Only the dev flavor allows plain HTTP. iOS flavors (Xcode schemes) are set up wh
 | `--dart-define` | Purpose |
 |---|---|
 | `API_BASE_URL` | Override the flavor's API base URL |
+| `GOOGLE_SERVER_CLIENT_ID` | Google "web" OAuth client ID. Without it the Google button is hidden |
+
+## Keys that stay on your machine
+
+- Android Maps key: add `MAPS_API_KEY=...` to `android/local.properties` (never committed).
+- iOS Maps key: create `ios/Flutter/Secrets.xcconfig` with `MAPS_API_KEY=...` (git-ignored).
+- Without a Maps key the location picker shows a blank map; search and "use my location" still work.
+- Sign in with Apple is shown on iOS only and needs the capability enabled in Xcode.
 
 No secrets go into the app. Release signing reads `android/key.properties` (not committed).
 

@@ -14,12 +14,15 @@ final class IntroLoading extends IntroState {
 
 /// Startup finished; the app can open.
 final class IntroReady extends IntroState {
-  const IntroReady({required this.hasSession});
+  const IntroReady({required this.hasSession, this.needsOnboarding = false});
 
   final bool hasSession;
 
+  /// First launch: show language, intro pages and location before the app.
+  final bool needsOnboarding;
+
   @override
-  List<Object?> get props => [hasSession];
+  List<Object?> get props => [hasSession, needsOnboarding];
 }
 
 final class IntroForceUpdate extends IntroState {

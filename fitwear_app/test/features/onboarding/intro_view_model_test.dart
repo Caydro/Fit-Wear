@@ -1,11 +1,12 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:fit_wear/core/auth/auth_tokens.dart';
-import 'package:fit_wear/core/auth/token_store.dart';
 import 'package:fit_wear/core/error/failure.dart';
 import 'package:fit_wear/core/error/result.dart';
 import 'package:fit_wear/core/services/app_info_service.dart';
+import 'package:fit_wear/features/auth/domain/models/app_user.dart';
+import 'package:fit_wear/features/auth/domain/repositories/auth_repository.dart';
 import 'package:fit_wear/features/onboarding/domain/models/app_config.dart';
 import 'package:fit_wear/features/onboarding/domain/repositories/app_config_repository.dart';
+import 'package:fit_wear/features/onboarding/domain/repositories/onboarding_repository.dart';
 import 'package:fit_wear/features/onboarding/ui/view_models/intro_state.dart';
 import 'package:fit_wear/features/onboarding/ui/view_models/intro_view_model.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,7 +14,9 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockConfigRepository extends Mock implements AppConfigRepository;
 
-class _MockTokenStore extends Mock implements TokenStore;
+class _MockAuth extends Mock implements AuthRepository;
+
+class _MockOnboarding extends Mock implements OnboardingRepository;
 
 class _MockAppInfo extends Mock implements AppInfoService;
 
@@ -39,19 +42,22 @@ AppConfig config({String minimum = '1.0.0', bool maintenance = false}) => AppCon
 
 void main() {
   late _MockConfigRepository configRepository;
-  late _MockTokenStore tokenStore;
+  late _MockAuth auth;
+  late _MockOnboarding onboarding;
   late _MockAppInfo appInfo;
 
   setUp(() {
     configRepository = _MockConfigRepository();
-    tokenStore = _MockTokenStore();
+    auth = _MockAuth();
+    onboarding = _MockOnboarding();
     appInfo = _MockAppInfo();
     when(() => appInfo.version()).thenAnswer((_) async => '1.0.0');
     when(() => appInfo.platformKey).thenReturn('android');
-    when(() => tokenStore.read()).thenAnswer((_) async => null);
+    when(() => auth.restoreSession()).thenAnswer((_) async => const Ok(null));
+    when(() => onboarding.isCompleted).thenReturn(true);
   });
 
-  IntroViewModel build() => IntroViewModel(configRepository, tokenStore, appInfo);
+  IntroViewModel build() => IntroViewModel(configRepository, auth, onboarding, appInfo);
 
   blocTest<IntroViewModel, IntroState>(
     'opens the app when config loads and the version is supported',
@@ -65,9 +71,18 @@ void main() {
     'reports a restored session',
     setUp: () {
       when(() => configRepository.load()).thenAnswer((_) async => Ok(config()));
-      when(() => tokenStore.read()).thenAnswer(
-        (_) async =>
-            AuthTokens(accessToken: 'a', accessTokenExpiresAt: DateTime(2030), refreshToken: 'r'),
+      when(() => auth.restoreSession()).thenAnswer(
+        (_) async => const Ok(
+          AppUser(
+            id: 'u1',
+            isPhoneVerified: true,
+            isEmailVerified: false,
+            hasPassword: false,
+            hasAcceptedTerms: true,
+            isProfileComplete: true,
+            locale: 'ar',
+          ),
+        ),
       );
     },
     build: build,
@@ -124,5 +139,16 @@ void main() {
     act: (vm) => Future.wait([vm.start(), vm.start()]),
     expect: () => [const IntroReady(hasSession: false)],
     verify: (_) => verify(() => configRepository.load()).called(1),
+  );
+
+  blocTest<IntroViewModel, IntroState>(
+    'sends first-time users to onboarding',
+    setUp: () {
+      when(() => configRepository.load()).thenAnswer((_) async => Ok(config()));
+      when(() => onboarding.isCompleted).thenReturn(false);
+    },
+    build: build,
+    act: (vm) => vm.start(),
+    expect: () => [const IntroReady(hasSession: false, needsOnboarding: true)],
   );
 }

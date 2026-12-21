@@ -67,5 +67,20 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('register', fn (Request $request) => Limit::perHour(10)->by($request->ip()));
 
         RateLimiter::for('refresh', fn (Request $request) => Limit::perMinute(30)->by($request->ip()));
+
+        RateLimiter::for('password-forgot', fn (Request $request) => [
+            Limit::perHour(5)->by('forgot-email:'.Str::lower($request->string('email'))),
+            Limit::perHour(20)->by('forgot-ip:'.$request->ip()),
+        ]);
+
+        RateLimiter::for('password-reset', fn (Request $request) => Limit::perMinutes(10, 10)
+            ->by('reset:'.Str::lower($request->string('email')).'|'.$request->ip()));
+
+        RateLimiter::for('uploads', fn (Request $request) => Limit::perMinute(10)
+            ->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
+
+        // Each call may cost money at Google, so keep it tight per member.
+        RateLimiter::for('places', fn (Request $request) => Limit::perMinute(30)
+            ->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
     }
 }

@@ -22,7 +22,17 @@ abstract final class NetworkConfig {
 
 abstract final class UiConfig {
   static const searchDebounce = Duration(milliseconds: 400);
+
+  /// Wait after the map stops before asking the server what's under the pin.
+  static const mapIdleDebounce = Duration(milliseconds: 500);
   static const pageSize = 20;
+}
+
+abstract final class MapConfig {
+  /// Fallback map centre (Downtown Cairo) when nothing better is known.
+  static const defaultLatitude = 30.0444;
+  static const defaultLongitude = 31.2357;
+  static const pickerZoom = 15.0;
 }
 
 abstract final class StartupConfig {

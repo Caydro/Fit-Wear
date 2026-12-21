@@ -15,7 +15,13 @@
 ## Resilience settings (`core/config/app_constants.dart`)
 Timeouts 10/20/20 s; retries 3 (300 ms, 600 ms, 1.2 s + up to 20% jitter, idempotent only); max 5 parallel requests; circuit opens after 5 server-side failures for 30 s; config cache valid 7 days.
 
+## Session and routing
+- `AuthRepository` is the source of truth for the signed-in member (`userChanges` stream, cached in secure storage for offline start). `SessionViewModel` mirrors it app-wide; the router's `authRedirect` protects member pages and forces "complete profile" (name + current terms) before them.
+- Guests can browse; sign-in is offered from the Profile tab and, later, from member-only actions.
+
 ## Decisions
 - Brand mark cut from the supplied logo JPG for development; replace `assets/brand/*` with the designer's transparent PNG/SVG before release, then rerun `dart run flutter_launcher_icons` and `dart run flutter_native_splash:create`.
 - Dark splash uses a cream silhouette of the mark on wine, because the crimson mark disappears on wine.
 - Firebase (Crashlytics, Analytics, FCM) is added when the three Firebase projects exist; `CrashReporter` currently logs in debug.
+- Social sign-in links to an existing email account only if that email was verified, to prevent account pre-hijacking; otherwise the API answers 409.
+- Places (search, reverse geocoding) go through the API so the Google key never ships in the app; without a key the API falls back to the seeded city list.
