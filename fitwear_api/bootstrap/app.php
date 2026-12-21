@@ -1,7 +1,9 @@
 <?php
 
+use App\Exceptions\ApiException;
 use App\Http\Middleware\EnsureAccountActive;
 use App\Http\Middleware\EnsureIdempotency;
+use App\Http\Middleware\OptionalSanctumAuth;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocaleFromHeader;
 use App\Support\Http\ApiResponse;
@@ -31,6 +33,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'idempotent' => EnsureIdempotency::class,
             'active' => EnsureAccountActive::class,
+            'auth.optional' => OptionalSanctumAuth::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -45,6 +48,7 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             return match (true) {
+                $e instanceof ApiException => ApiResponse::error($e->getMessage(), $e->status, code: $e->errorCode),
                 $e instanceof ValidationException => ApiResponse::error(
                     __('messages.validation_failed'), 422, $e->errors(), code: 'validation_failed',
                 ),

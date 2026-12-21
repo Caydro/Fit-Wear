@@ -68,6 +68,27 @@ class ApiClient {
     ),
   );
 
+  /// Multipart upload with progress (0..1). Never retried automatically: the
+  /// caller shows a retry button instead.
+  Future<ApiResponse> upload(
+    String path, {
+    required FormData data,
+    void Function(double progress)? onProgress,
+    CancelToken? cancelToken,
+  }) => _send(
+    () => _dio.post<Object?>(
+      path,
+      data: data,
+      cancelToken: cancelToken,
+      options: _options(),
+      onSendProgress: onProgress == null
+          ? null
+          : (sent, total) {
+              if (total > 0) onProgress(sent / total);
+            },
+    ),
+  );
+
   Future<ApiResponse> put(String path, {Object? data, CancelToken? cancelToken}) => _send(
     () => _dio.put<Object?>(path, data: data, cancelToken: cancelToken, options: _options()),
   );

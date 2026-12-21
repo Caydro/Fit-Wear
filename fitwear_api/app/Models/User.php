@@ -84,6 +84,14 @@ class User extends Authenticatable implements HasMedia
     }
 
     /**
+     * @return HasMany<Item, $this>
+     */
+    public function items(): HasMany
+    {
+        return $this->hasMany(Item::class);
+    }
+
+    /**
      * @return HasMany<Address, $this>
      */
     public function addresses(): HasMany

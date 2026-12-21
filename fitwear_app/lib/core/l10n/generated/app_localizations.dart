@@ -1310,6 +1310,972 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your data'**
   String get yourData;
+
+  /// No description provided for @addItemTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an item'**
+  String get addItemTitle;
+
+  /// No description provided for @addPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get addPhotos;
+
+  /// No description provided for @allowCashMeetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept cash on meet-up'**
+  String get allowCashMeetup;
+
+  /// No description provided for @allowCashMeetupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash payments are not protected by FitWear.'**
+  String get allowCashMeetupHelp;
+
+  /// No description provided for @approximateArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate area. The exact place is shared only after a deal is agreed.'**
+  String get approximateArea;
+
+  /// No description provided for @askForIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for it'**
+  String get askForIt;
+
+  /// No description provided for @audienceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is it for?'**
+  String get audienceTitle;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @brandHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search brands (optional)'**
+  String get brandHint;
+
+  /// No description provided for @brandSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand selected from the list.'**
+  String get brandSelected;
+
+  /// No description provided for @brandTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get brandTitle;
+
+  /// No description provided for @buyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get buyNow;
+
+  /// No description provided for @categoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get categoryTitle;
+
+  /// No description provided for @centimetres.
+  ///
+  /// In en, this message translates to:
+  /// **'cm'**
+  String get centimetres;
+
+  /// No description provided for @changesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved.'**
+  String get changesSaved;
+
+  /// No description provided for @chooseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose category and type'**
+  String get chooseCategory;
+
+  /// No description provided for @chooseCategoryFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the category first, then the size.'**
+  String get chooseCategoryFirst;
+
+  /// No description provided for @chooseUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose up to {count}'**
+  String chooseUpTo(int count);
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @clothes.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothes'**
+  String get clothes;
+
+  /// No description provided for @cmValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} cm'**
+  String cmValue(String value);
+
+  /// No description provided for @colourTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get colourTitle;
+
+  /// No description provided for @completedDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed deals'**
+  String get completedDeals;
+
+  /// No description provided for @conditionFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get conditionFair;
+
+  /// No description provided for @conditionFairHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible wear or small flaws, all described in the photos.'**
+  String get conditionFairHelp;
+
+  /// No description provided for @conditionGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get conditionGood;
+
+  /// No description provided for @conditionGoodHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Worn, with light signs of use. No holes or stains.'**
+  String get conditionGoodHelp;
+
+  /// No description provided for @conditionLikeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Like new'**
+  String get conditionLikeNew;
+
+  /// No description provided for @conditionLikeNewHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Worn once or twice, no signs of wear.'**
+  String get conditionLikeNewHelp;
+
+  /// No description provided for @conditionNewWithTags.
+  ///
+  /// In en, this message translates to:
+  /// **'New with tags'**
+  String get conditionNewWithTags;
+
+  /// No description provided for @conditionNewWithTagsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Never worn, original tags still attached.'**
+  String get conditionNewWithTagsHelp;
+
+  /// No description provided for @conditionNewWithoutTags.
+  ///
+  /// In en, this message translates to:
+  /// **'New without tags'**
+  String get conditionNewWithoutTags;
+
+  /// No description provided for @conditionNewWithoutTagsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Never worn, tags removed.'**
+  String get conditionNewWithoutTagsHelp;
+
+  /// No description provided for @conditionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Condition'**
+  String get conditionTitle;
+
+  /// No description provided for @continueEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue editing'**
+  String get continueEditing;
+
+  /// No description provided for @coverPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover'**
+  String get coverPhoto;
+
+  /// No description provided for @dealExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange'**
+  String get dealExchange;
+
+  /// No description provided for @dealExchangeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap it for something you want.'**
+  String get dealExchangeHelp;
+
+  /// No description provided for @dealExchangeOrSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange or sell'**
+  String get dealExchangeOrSell;
+
+  /// No description provided for @dealExchangeOrSellHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to both: set a price and accept swaps.'**
+  String get dealExchangeOrSellHelp;
+
+  /// No description provided for @dealGiveAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Give away'**
+  String get dealGiveAway;
+
+  /// No description provided for @dealGiveAwayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Free, for someone who will wear it.'**
+  String get dealGiveAwayHelp;
+
+  /// No description provided for @dealSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get dealSell;
+
+  /// No description provided for @dealSellHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed price, optionally negotiable.'**
+  String get dealSellHelp;
+
+  /// No description provided for @dealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal'**
+  String get dealTitle;
+
+  /// No description provided for @dealsComingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers, exchanges and in-app payments open in the next update. You can already save and share items you like.'**
+  String get dealsComingBody;
+
+  /// No description provided for @dealsComingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deals are almost here'**
+  String get dealsComingTitle;
+
+  /// No description provided for @deleteListingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The listing and its photos will be removed. This cannot be undone.'**
+  String get deleteListingBody;
+
+  /// No description provided for @deleteListingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this listing?'**
+  String get deleteListingTitle;
+
+  /// No description provided for @deliveryMeetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet in person'**
+  String get deliveryMeetup;
+
+  /// No description provided for @deliveryMeetupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet in a public place nearby.'**
+  String get deliveryMeetupHelp;
+
+  /// No description provided for @deliveryShipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping'**
+  String get deliveryShipping;
+
+  /// No description provided for @deliveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How can it be handed over?'**
+  String get deliveryTitle;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @discardDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard draft'**
+  String get discardDraft;
+
+  /// No description provided for @discardDraftBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft and its photos will be deleted.'**
+  String get discardDraftBody;
+
+  /// No description provided for @discardDraftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this draft?'**
+  String get discardDraftTitle;
+
+  /// No description provided for @draftBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a draft. Only you can see it.'**
+  String get draftBanner;
+
+  /// No description provided for @editItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get editItem;
+
+  /// No description provided for @euSize.
+  ///
+  /// In en, this message translates to:
+  /// **'EU'**
+  String get euSize;
+
+  /// No description provided for @feeBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'FitWear fee {fee} + VAT {vat}, paid only when it sells.'**
+  String feeBreakdown(String fee, String vat);
+
+  /// No description provided for @finishBeforePublishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the highlighted sections to publish.'**
+  String get finishBeforePublishing;
+
+  /// No description provided for @hiddenBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'This listing was hidden by our team. Check your notifications.'**
+  String get hiddenBanner;
+
+  /// No description provided for @itemDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit, flaws, why you are letting it go…'**
+  String get itemDescriptionHint;
+
+  /// No description provided for @itemDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get itemDescriptionLabel;
+
+  /// No description provided for @itemLocationPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Others only see the area name and an approximate point.'**
+  String get itemLocationPrivacy;
+
+  /// No description provided for @itemLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is it?'**
+  String get itemLocationTitle;
+
+  /// No description provided for @itemPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Your item is live.'**
+  String get itemPublished;
+
+  /// No description provided for @itemTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Blue denim jacket'**
+  String get itemTitleHint;
+
+  /// No description provided for @itemTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get itemTitleLabel;
+
+  /// No description provided for @length.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get length;
+
+  /// No description provided for @letterSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter'**
+  String get letterSize;
+
+  /// No description provided for @listingAudienceMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'This type is not available for the chosen audience.'**
+  String get listingAudienceMismatch;
+
+  /// No description provided for @listingDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing deleted.'**
+  String get listingDeleted;
+
+  /// No description provided for @listingPhotoRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one photo.'**
+  String get listingPhotoRequired;
+
+  /// No description provided for @listingPhotosUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the photos to finish uploading.'**
+  String get listingPhotosUploading;
+
+  /// No description provided for @listingTitleLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 5 to 80 characters.'**
+  String get listingTitleLength;
+
+  /// No description provided for @liveListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Live listings'**
+  String get liveListings;
+
+  /// No description provided for @localBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Local brand'**
+  String get localBrand;
+
+  /// No description provided for @lookingForHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. size M jacket, sneakers size 42'**
+  String get lookingForHint;
+
+  /// No description provided for @lookingForLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like in return?'**
+  String get lookingForLabel;
+
+  /// No description provided for @lookingForTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for'**
+  String get lookingForTitle;
+
+  /// No description provided for @makeOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Make an offer'**
+  String get makeOffer;
+
+  /// No description provided for @materialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Material'**
+  String get materialTitle;
+
+  /// No description provided for @measureChest.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest'**
+  String get measureChest;
+
+  /// No description provided for @measureFootLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Foot length'**
+  String get measureFootLength;
+
+  /// No description provided for @measureInseam.
+  ///
+  /// In en, this message translates to:
+  /// **'Inseam'**
+  String get measureInseam;
+
+  /// No description provided for @measureLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get measureLength;
+
+  /// No description provided for @measureSleeve.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleeve'**
+  String get measureSleeve;
+
+  /// No description provided for @measureWaist.
+  ///
+  /// In en, this message translates to:
+  /// **'Waist'**
+  String get measureWaist;
+
+  /// No description provided for @measurementsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Helps buyers check the fit.'**
+  String get measurementsHint;
+
+  /// No description provided for @measurementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurements'**
+  String get measurementsTitle;
+
+  /// No description provided for @memberSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since'**
+  String get memberSince;
+
+  /// No description provided for @memberSinceYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since {year}'**
+  String memberSinceYear(int year);
+
+  /// No description provided for @myListings.
+  ///
+  /// In en, this message translates to:
+  /// **'My listings'**
+  String get myListings;
+
+  /// No description provided for @needsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get needsAttention;
+
+  /// No description provided for @negotiable.
+  ///
+  /// In en, this message translates to:
+  /// **'Price negotiable'**
+  String get negotiable;
+
+  /// No description provided for @noClosedListings.
+  ///
+  /// In en, this message translates to:
+  /// **'No finished deals yet'**
+  String get noClosedListings;
+
+  /// No description provided for @noDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'No drafts'**
+  String get noDrafts;
+
+  /// No description provided for @noLiveListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing listed yet'**
+  String get noLiveListings;
+
+  /// No description provided for @noLiveListingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothes you no longer wear can find a new home today.'**
+  String get noLiveListingsBody;
+
+  /// No description provided for @noPausedListings.
+  ///
+  /// In en, this message translates to:
+  /// **'No paused listings'**
+  String get noPausedListings;
+
+  /// No description provided for @noRatingsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No ratings yet'**
+  String get noRatingsYet;
+
+  /// No description provided for @noSizeNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'This type has no size. You can continue.'**
+  String get noSizeNeeded;
+
+  /// No description provided for @notSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// No description provided for @openToOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to offers'**
+  String get openToOffers;
+
+  /// No description provided for @optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get optional;
+
+  /// No description provided for @otherMaterialLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Other material'**
+  String get otherMaterialLabel;
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @pausedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused. Hidden from search until you resume it.'**
+  String get pausedBanner;
+
+  /// No description provided for @pendingReviewBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Being checked by our team. It will go live shortly.'**
+  String get pendingReviewBanner;
+
+  /// No description provided for @photoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} photos'**
+  String photoCount(int count);
+
+  /// No description provided for @photoPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String photoPosition(int current, int total);
+
+  /// No description provided for @photoTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: daylight, a plain background, and close-ups of labels and any flaws help it go faster.'**
+  String get photoTips;
+
+  /// No description provided for @photosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {max}. Long-press and drag to reorder; the first is the cover.'**
+  String photosHint(int max);
+
+  /// No description provided for @photosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get photosTitle;
+
+  /// No description provided for @priceFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get priceFree;
+
+  /// No description provided for @priceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price ({currency})'**
+  String priceLabel(String currency);
+
+  /// No description provided for @priceOrExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · or exchange'**
+  String priceOrExchange(String amount);
+
+  /// No description provided for @proposeExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Propose exchange'**
+  String get proposeExchange;
+
+  /// No description provided for @publish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get publish;
+
+  /// No description provided for @ratingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'★ {rating} ({count})'**
+  String ratingSummary(String rating, int count);
+
+  /// No description provided for @ratingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ratings'**
+  String ratingsCount(int count);
+
+  /// No description provided for @resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resume;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
+
+  /// No description provided for @sellerNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No live listings right now'**
+  String get sellerNoItems;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @shippingBuyerPays.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer pays'**
+  String get shippingBuyerPays;
+
+  /// No description provided for @shippingPaidByTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who pays for shipping?'**
+  String get shippingPaidByTitle;
+
+  /// No description provided for @shippingSellerPays.
+  ///
+  /// In en, this message translates to:
+  /// **'I pay'**
+  String get shippingSellerPays;
+
+  /// No description provided for @shoeConversions.
+  ///
+  /// In en, this message translates to:
+  /// **'Approx. UK {uk} · US men {usMen} · US women {usWomen}'**
+  String shoeConversions(String uk, String usMen, String usWomen);
+
+  /// No description provided for @shoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoes'**
+  String get shoes;
+
+  /// No description provided for @sizeGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Size guide'**
+  String get sizeGuide;
+
+  /// No description provided for @sizeGuideNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A general guide. Brands differ, so add measurements when you can.'**
+  String get sizeGuideNote;
+
+  /// No description provided for @sizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get sizeTitle;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get statusActive;
+
+  /// No description provided for @statusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get statusDraft;
+
+  /// No description provided for @statusExchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchanged'**
+  String get statusExchanged;
+
+  /// No description provided for @statusGivenAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Given away'**
+  String get statusGivenAway;
+
+  /// No description provided for @statusHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get statusHidden;
+
+  /// No description provided for @statusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get statusPaused;
+
+  /// No description provided for @statusPendingReview.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get statusPendingReview;
+
+  /// No description provided for @statusReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get statusReserved;
+
+  /// No description provided for @statusSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get statusSold;
+
+  /// No description provided for @stepDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get stepDetails;
+
+  /// No description provided for @stepLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get stepLocation;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total} · {name}'**
+  String stepOf(int current, int total, String name);
+
+  /// No description provided for @stepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get stepReview;
+
+  /// No description provided for @styleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Season and style'**
+  String get styleTitle;
+
+  /// No description provided for @tabClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get tabClosed;
+
+  /// No description provided for @tabDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get tabDrafts;
+
+  /// No description provided for @tabLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get tabLive;
+
+  /// No description provided for @tabPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get tabPaused;
+
+  /// No description provided for @untitledItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled item'**
+  String get untitledItem;
+
+  /// No description provided for @uploadingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading photo'**
+  String get uploadingPhoto;
+
+  /// No description provided for @usMen.
+  ///
+  /// In en, this message translates to:
+  /// **'US men'**
+  String get usMen;
+
+  /// No description provided for @usWomen.
+  ///
+  /// In en, this message translates to:
+  /// **'US women'**
+  String get usWomen;
+
+  /// No description provided for @useBrandAsTyped.
+  ///
+  /// In en, this message translates to:
+  /// **'Use \"{brand}\"'**
+  String useBrandAsTyped(String brand);
+
+  /// No description provided for @viewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} views'**
+  String viewCount(int count);
+
+  /// No description provided for @waist.
+  ///
+  /// In en, this message translates to:
+  /// **'Waist'**
+  String get waist;
+
+  /// No description provided for @youWillReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'You will receive {amount}'**
+  String youWillReceive(String amount);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

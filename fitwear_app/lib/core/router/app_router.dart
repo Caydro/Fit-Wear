@@ -8,7 +8,11 @@ import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/router/app_shell.dart';
 import 'package:fit_wear/core/services/app_info_service.dart';
 import 'package:fit_wear/core/services/connectivity_service.dart';
+import 'package:fit_wear/core/services/image_picker_service.dart';
+import 'package:fit_wear/core/services/share_service.dart';
 import 'package:fit_wear/core/services/url_opener.dart';
+import 'package:fit_wear/core/theme/app_tokens.dart';
+import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/upcoming_section_view.dart';
 import 'package:fit_wear/features/auth/domain/models/app_user.dart';
 import 'package:fit_wear/features/auth/domain/repositories/auth_repository.dart';
@@ -25,12 +29,25 @@ import 'package:fit_wear/features/auth/ui/views/otp_view.dart';
 import 'package:fit_wear/features/auth/ui/views/phone_entry_view.dart';
 import 'package:fit_wear/features/auth/ui/views/sign_in_hub_view.dart';
 import 'package:fit_wear/features/auth/ui/widgets/auth_navigation.dart';
+import 'package:fit_wear/features/catalog/domain/repositories/catalog_repository.dart';
 import 'package:fit_wear/features/dev_tools/ui/views/design_gallery_view.dart';
+import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
+import 'package:fit_wear/features/listing/domain/repositories/listing_repository.dart';
+import 'package:fit_wear/features/listing/ui/view_models/item_details_view_model.dart';
+import 'package:fit_wear/features/listing/ui/view_models/listing_editor_view_model.dart';
+import 'package:fit_wear/features/listing/ui/view_models/my_listings_view_model.dart';
+import 'package:fit_wear/features/listing/ui/view_models/seller_profile_view_model.dart';
+import 'package:fit_wear/features/listing/ui/views/item_details_view.dart';
+import 'package:fit_wear/features/listing/ui/views/listing_editor_view.dart';
+import 'package:fit_wear/features/listing/ui/views/my_listings_view.dart';
+import 'package:fit_wear/features/listing/ui/views/photo_gallery_view.dart';
+import 'package:fit_wear/features/listing/ui/views/seller_profile_view.dart';
 import 'package:fit_wear/features/location/data/services/device_location_service.dart';
 import 'package:fit_wear/features/location/domain/models/location_models.dart';
 import 'package:fit_wear/features/location/domain/repositories/location_repository.dart';
 import 'package:fit_wear/features/location/ui/view_models/location_picker_view_model.dart';
 import 'package:fit_wear/features/location/ui/views/location_picker_view.dart';
+import 'package:fit_wear/features/onboarding/domain/repositories/app_config_repository.dart';
 import 'package:fit_wear/features/onboarding/domain/repositories/onboarding_repository.dart';
 import 'package:fit_wear/features/onboarding/ui/view_models/city_picker_view_model.dart';
 import 'package:fit_wear/features/onboarding/ui/view_models/intro_view_model.dart';
@@ -81,13 +98,16 @@ String? authRedirect(String location, AppUser? user) {
     '/profile/verify-phone',
     '/profile/settings/delete-account',
     '/location-picker',
+    '/sell',
+    '/profile/listings',
     '/auth/complete-profile',
   ];
   final needsMember = memberOnly.any(location.startsWith);
   final isSignInFlow =
       location.startsWith('/auth') && !location.startsWith('/auth/complete-profile');
 
-  if (user == null) return needsMember ? const SignInRoute().location : null;
+  final isItemEdit = RegExp('^/items/[^/]+/edit').hasMatch(location);
+  if (user == null) return needsMember || isItemEdit ? const SignInRoute().location : null;
   if (isSignInFlow) {
     return user.isProfileComplete
         ? const ProfileRoute().location
@@ -324,8 +344,172 @@ class SellRoute extends GoRouteData with $SellRoute {
   const SellRoute();
 
   @override
+  Widget build(BuildContext context, GoRouterState state) => _editor(context, null);
+}
+
+/// Shared builder for "add item" and "edit item".
+Widget _editor(BuildContext context, String? itemId) {
+  final currency = getIt<AppConfigRepository>().current?.currencyCode ?? 'EGP';
+  return BlocProvider(
+    create: (_) {
+      final viewModel = ListingEditorViewModel(
+        getIt<ListingRepository>(),
+        getIt<CatalogRepository>(),
+        getIt<ListingDraftStore>(),
+      );
+      unawaited(viewModel.start(itemId: itemId));
+      return viewModel;
+    },
+    child: ListingEditorView(
+      picker: getIt<ImagePickerService>(),
+      currency: currency,
+      savedPlaces: getIt<ProfileRepository>().addresses().then(
+        (result) => result.valueOrNull ?? const <Address>[],
+      ),
+      pickOnMap: (context, near) => LocationPickerRoute(
+        lat: near?.latitude,
+        lng: near?.longitude,
+      ).push<PickedLocation>(context),
+      onPublished: (context, item) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.l10n.itemPublished)));
+        ItemDetailsRoute(id: item.id).pushReplacement(context);
+      },
+      onSavedChanges: (context) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.l10n.changesSaved)));
+        context.pop(true);
+      },
+      onBlocked: (context, blocker) => switch (blocker) {
+        PublishBlocker.phoneUnverified => const VerifyPhoneRoute().push<void>(context),
+        PublishBlocker.termsRequired => const CompleteProfileRoute().push<void>(context),
+      },
+    ),
+  );
+}
+
+// ---------------------------------------------------------------- items
+
+@TypedGoRoute<ItemDetailsRoute>(
+  path: '/items/:id',
+  routes: [
+    TypedGoRoute<ItemEditRoute>(path: 'edit'),
+    TypedGoRoute<ItemPhotosRoute>(path: 'photos'),
+  ],
+)
+class ItemDetailsRoute extends GoRouteData with $ItemDetailsRoute {
+  const ItemDetailsRoute({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => BlocProvider(
+    create: (_) {
+      final viewModel = ItemDetailsViewModel(getIt<ListingRepository>(), id);
+      unawaited(viewModel.load());
+      return viewModel;
+    },
+    child: ItemDetailsView(
+      onOpenGallery: (context, photos, index) =>
+          ItemPhotosRoute(id: id, index: index, $extra: photos).push<void>(context),
+      onOpenSeller: (context, seller) => SellerRoute(id: seller.id).push<void>(context),
+      onEdit: (context, item) async {
+        final changed = await ItemEditRoute(id: item.id).push<bool>(context);
+        if (context.mounted && (changed ?? false)) {
+          await context.read<ItemDetailsViewModel>().load();
+        }
+      },
+      onShare: (item) => getIt<ShareService>().shareLink(
+        item.title ?? '',
+        Uri.parse('${LinkConfig.webBase}/item/${item.id}'),
+      ),
+      onDealIntent: (context, item, intent) => _dealIntent(context),
+      onDeleted: (context) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.l10n.listingDeleted)));
+        context.pop(true);
+      },
+    ),
+  );
+}
+
+/// Offers and exchanges ship in milestone 6; until then say so plainly.
+Future<void> _dealIntent(BuildContext context) async {
+  if (getIt<AuthRepository>().currentUser == null) {
+    await const SignInRoute().push<void>(context);
+    return;
+  }
+  if (!context.mounted) return;
+  await showModalBottomSheet<void>(
+    context: context,
+    builder: (sheet) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(sheet.l10n.dealsComingTitle, style: sheet.textStyles.titleLarge),
+            const SizedBox(height: AppSpacing.xs),
+            Text(sheet.l10n.dealsComingBody),
+            const SizedBox(height: AppSpacing.lg),
+            AppButton(label: sheet.l10n.close, onPressed: () => Navigator.pop(sheet)),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class ItemEditRoute extends GoRouteData with $ItemEditRoute {
+  const ItemEditRoute({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => _editor(context, id);
+}
+
+class ItemPhotosRoute extends GoRouteData with $ItemPhotosRoute {
+  const ItemPhotosRoute({required this.id, this.index = 0, this.$extra});
+
+  final String id;
+  final int index;
+  final List<ItemPhoto>? $extra;
+
+  @override
   Widget build(BuildContext context, GoRouterState state) =>
-      UpcomingSectionView(title: context.l10n.navSell, icon: Icons.add_a_photo_outlined);
+      PhotoGalleryView(photos: $extra ?? const [], initialIndex: index);
+}
+
+@TypedGoRoute<SellerRoute>(path: '/users/:id')
+class SellerRoute extends GoRouteData with $SellerRoute {
+  const SellerRoute({required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (_) {
+          final viewModel = SellerProfileViewModel(getIt<ListingRepository>(), id);
+          unawaited(viewModel.load());
+          return viewModel;
+        },
+      ),
+      BlocProvider(
+        create: (_) {
+          final viewModel = SellerItemsViewModel(getIt<ListingRepository>(), id);
+          unawaited(viewModel.refresh());
+          return viewModel;
+        },
+      ),
+    ],
+    child: SellerProfileView(
+      onOpenItem: (context, item) => ItemDetailsRoute(id: item.id).push<void>(context),
+    ),
+  );
 }
 
 // ---------------------------------------------------------------- tabs
@@ -341,6 +525,7 @@ class SellRoute extends GoRouteData with $SellRoute {
           path: '/profile',
           routes: [
             TypedGoRoute<EditProfileRoute>(path: 'edit'),
+            TypedGoRoute<MyListingsRoute>(path: 'listings'),
             TypedGoRoute<MySizesRoute>(path: 'sizes'),
             TypedGoRoute<AddressesRoute>(
               path: 'places',
@@ -418,6 +603,23 @@ class ProfileRoute extends GoRouteData with $ProfileRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       ProfileHubView(flavor: getIt<AppEnvironment>().flavor);
+}
+
+class MyListingsRoute extends GoRouteData with $MyListingsRoute {
+  const MyListingsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => MyListingsView(
+    createViewModel: (tab) => MyListingsViewModel(getIt<ListingRepository>(), tab),
+    onAdd: () => const SellRoute().push<void>(context),
+    onOpen: (context, item) async {
+      if (item.status == ItemStatus.draft) {
+        await ItemEditRoute(id: item.id).push<bool>(context);
+      } else {
+        await ItemDetailsRoute(id: item.id).push<bool>(context);
+      }
+    },
+  );
 }
 
 class EditProfileRoute extends GoRouteData with $EditProfileRoute {

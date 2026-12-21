@@ -7,6 +7,9 @@ enum ImageSourceKind { camera, gallery }
 abstract interface class ImagePickerService {
   /// Path of the picked file, or null if the member cancelled.
   Future<String?> pick(ImageSourceKind source, {double maxSize = 1600, int quality = 85});
+
+  /// Several photos from the gallery, downscaled to [maxSize] px on the device.
+  Future<List<String>> pickMany({required int limit, double maxSize = 1600, int quality = 85});
 }
 
 @LazySingleton(as: ImagePickerService)
@@ -22,5 +25,21 @@ class ImagePickerPackageService implements ImagePickerService {
       imageQuality: quality,
     );
     return file?.path;
+  }
+
+  @override
+  Future<List<String>> pickMany({
+    required int limit,
+    double maxSize = 1600,
+    int quality = 85,
+  }) async {
+    if (limit < 1) return const [];
+    final files = await _picker.pickMultiImage(
+      maxWidth: maxSize,
+      maxHeight: maxSize,
+      imageQuality: quality,
+      limit: limit < 2 ? null : limit,
+    );
+    return files.take(limit).map((file) => file.path).toList();
   }
 }

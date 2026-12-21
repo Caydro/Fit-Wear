@@ -7,6 +7,11 @@ use App\Http\Controllers\Api\V1\Auth\SessionController;
 use App\Http\Controllers\Api\V1\Auth\SocialAuthController;
 use App\Http\Controllers\Api\V1\Auth\TokenRefreshController;
 use App\Http\Controllers\Api\V1\ConfigController;
+use App\Http\Controllers\Api\V1\FeePreviewController;
+use App\Http\Controllers\Api\V1\Items\ItemController;
+use App\Http\Controllers\Api\V1\Items\ItemPhotoController;
+use App\Http\Controllers\Api\V1\Items\ItemPublicationController;
+use App\Http\Controllers\Api\V1\Items\MyItemController;
 use App\Http\Controllers\Api\V1\LegalDocumentController;
 use App\Http\Controllers\Api\V1\Lookups\BrandController;
 use App\Http\Controllers\Api\V1\Lookups\CategoryController;
@@ -24,6 +29,7 @@ use App\Http\Controllers\Api\V1\Me\ProfileController;
 use App\Http\Controllers\Api\V1\Me\SizeController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\Places\PlaceController;
+use App\Http\Controllers\Api\V1\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->name('v1.')->group(function (): void {
@@ -38,7 +44,14 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
         Route::get('cities', [CityController::class, 'index'])->name('cities.index');
         Route::get('brands', [BrandController::class, 'index'])->name('brands.index');
         Route::get('legal/{slug}', [LegalDocumentController::class, 'show'])->name('legal.show');
+        Route::get('users/{user}', [UserController::class, 'show'])->name('users.show');
+        Route::get('users/{user}/items', [UserController::class, 'items'])->name('users.items');
     });
+
+    // Item details are public; the owner (with a token) also sees drafts and the exact location.
+    Route::get('items/{item}', [ItemController::class, 'show'])
+        ->middleware(['auth.optional', 'throttle:api'])
+        ->name('items.show');
 
     // Authentication.
     Route::prefix('auth')->name('auth.')->group(function (): void {
@@ -72,6 +85,17 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
         Route::post('me/phone/verify', [PhoneController::class, 'verify'])->middleware('throttle:otp-verify')->name('me.phone.verify');
         Route::post('me/export', [AccountController::class, 'requestExport'])->name('me.export.store');
         Route::get('me/export', [AccountController::class, 'showExport'])->name('me.export.show');
+
+        Route::get('me/items', [MyItemController::class, 'index'])->name('me.items.index');
+        Route::get('fees/preview', FeePreviewController::class)->name('fees.preview');
+        Route::post('items', [ItemController::class, 'store'])->middleware('idempotent')->name('items.store');
+        Route::put('items/{item}', [ItemController::class, 'update'])->name('items.update');
+        Route::delete('items/{item}', [ItemController::class, 'destroy'])->name('items.destroy');
+        Route::post('items/{item}/publish', [ItemPublicationController::class, 'store'])->name('items.publish');
+        Route::patch('items/{item}/status', [ItemPublicationController::class, 'update'])->name('items.status');
+        Route::post('items/{item}/photos', [ItemPhotoController::class, 'store'])->middleware('throttle:uploads')->name('items.photos.store');
+        Route::put('items/{item}/photos/order', [ItemPhotoController::class, 'order'])->name('items.photos.order');
+        Route::delete('items/{item}/photos/{media}', [ItemPhotoController::class, 'destroy'])->name('items.photos.destroy');
 
         Route::middleware('throttle:places')->prefix('places')->name('places.')->group(function (): void {
             Route::get('autocomplete', [PlaceController::class, 'autocomplete'])->name('autocomplete');

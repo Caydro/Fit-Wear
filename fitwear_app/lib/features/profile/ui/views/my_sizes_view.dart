@@ -1,4 +1,5 @@
 import 'package:fit_wear/core/l10n/l10n.dart';
+import 'package:fit_wear/core/l10n/label_helpers.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
@@ -10,16 +11,6 @@ import 'package:fit_wear/features/profile/domain/models/profile_models.dart';
 import 'package:fit_wear/features/profile/ui/view_models/my_sizes_view_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-
-String audienceLabel(AppLocalizations l10n, String audience) => switch (audience) {
-  'women' => l10n.audienceWomen,
-  'men' => l10n.audienceMen,
-  'unisex' => l10n.audienceUnisex,
-  'girls' => l10n.audienceGirls,
-  'boys' => l10n.audienceBoys,
-  'baby' => l10n.audienceBaby,
-  _ => audience,
-};
 
 /// "My sizes": tap the sizes you wear; the feed and filters default to them.
 class MySizesView extends StatelessWidget {

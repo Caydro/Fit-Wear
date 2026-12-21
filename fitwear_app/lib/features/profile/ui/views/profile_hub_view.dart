@@ -129,6 +129,11 @@ class _MemberBody extends StatelessWidget {
           title: l10n.accountSection,
           children: [
             SectionTile(
+              icon: Icons.checkroom_outlined,
+              title: l10n.myListings,
+              onTap: () => const MyListingsRoute().push<void>(context),
+            ),
+            SectionTile(
               icon: Icons.edit_outlined,
               title: l10n.editProfile,
               onTap: () => const EditProfileRoute().push<void>(context),

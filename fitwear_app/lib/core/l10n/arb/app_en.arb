@@ -254,5 +254,299 @@
   "verifyPhoneCalloutTitle": "Verify your phone",
   "verifyPhoneSubtitle": "We will text a code to confirm this number is yours.",
   "verifyPhoneTitle": "Verify your phone",
-  "yourData": "Your data"
+  "yourData": "Your data",
+  "addItemTitle": "Add an item",
+  "addPhotos": "Add photos",
+  "allowCashMeetup": "Accept cash on meet-up",
+  "allowCashMeetupHelp": "Cash payments are not protected by FitWear.",
+  "approximateArea": "Approximate area. The exact place is shared only after a deal is agreed.",
+  "askForIt": "Ask for it",
+  "audienceTitle": "Who is it for?",
+  "back": "Back",
+  "brandHint": "Search brands (optional)",
+  "brandSelected": "Brand selected from the list.",
+  "brandTitle": "Brand",
+  "buyNow": "Buy",
+  "categoryTitle": "Category",
+  "centimetres": "cm",
+  "changesSaved": "Changes saved.",
+  "chooseCategory": "Choose category and type",
+  "chooseCategoryFirst": "Choose the category first, then the size.",
+  "chooseUpTo": "Choose up to {count}",
+  "@chooseUpTo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clear": "Clear",
+  "clothes": "Clothes",
+  "cmValue": "{value} cm",
+  "@cmValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "colourTitle": "Colour",
+  "completedDeals": "Completed deals",
+  "conditionFair": "Fair",
+  "conditionFairHelp": "Visible wear or small flaws, all described in the photos.",
+  "conditionGood": "Good",
+  "conditionGoodHelp": "Worn, with light signs of use. No holes or stains.",
+  "conditionLikeNew": "Like new",
+  "conditionLikeNewHelp": "Worn once or twice, no signs of wear.",
+  "conditionNewWithTags": "New with tags",
+  "conditionNewWithTagsHelp": "Never worn, original tags still attached.",
+  "conditionNewWithoutTags": "New without tags",
+  "conditionNewWithoutTagsHelp": "Never worn, tags removed.",
+  "conditionTitle": "Condition",
+  "continueEditing": "Continue editing",
+  "coverPhoto": "Cover",
+  "dealExchange": "Exchange",
+  "dealExchangeHelp": "Swap it for something you want.",
+  "dealExchangeOrSell": "Exchange or sell",
+  "dealExchangeOrSellHelp": "Open to both: set a price and accept swaps.",
+  "dealGiveAway": "Give away",
+  "dealGiveAwayHelp": "Free, for someone who will wear it.",
+  "dealSell": "Sell",
+  "dealSellHelp": "Fixed price, optionally negotiable.",
+  "dealTitle": "Deal",
+  "dealsComingBody": "Offers, exchanges and in-app payments open in the next update. You can already save and share items you like.",
+  "dealsComingTitle": "Deals are almost here",
+  "deleteListingBody": "The listing and its photos will be removed. This cannot be undone.",
+  "deleteListingTitle": "Delete this listing?",
+  "deliveryMeetup": "Meet in person",
+  "deliveryMeetupHelp": "Meet in a public place nearby.",
+  "deliveryShipping": "Shipping",
+  "deliveryTitle": "How can it be handed over?",
+  "discard": "Discard",
+  "discardDraft": "Discard draft",
+  "discardDraftBody": "The draft and its photos will be deleted.",
+  "discardDraftTitle": "Discard this draft?",
+  "draftBanner": "This is a draft. Only you can see it.",
+  "editItem": "Edit item",
+  "euSize": "EU",
+  "feeBreakdown": "FitWear fee {fee} + VAT {vat}, paid only when it sells.",
+  "@feeBreakdown": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "vat": {
+        "type": "String"
+      }
+    }
+  },
+  "finishBeforePublishing": "Finish the highlighted sections to publish.",
+  "hiddenBanner": "This listing was hidden by our team. Check your notifications.",
+  "itemDescriptionHint": "Fit, flaws, why you are letting it go…",
+  "itemDescriptionLabel": "Description (optional)",
+  "itemLocationPrivacy": "Others only see the area name and an approximate point.",
+  "itemLocationTitle": "Where is it?",
+  "itemPublished": "Your item is live.",
+  "itemTitleHint": "e.g. Blue denim jacket",
+  "itemTitleLabel": "Title",
+  "length": "Length",
+  "letterSize": "Letter",
+  "listingAudienceMismatch": "This type is not available for the chosen audience.",
+  "listingDeleted": "Listing deleted.",
+  "listingPhotoRequired": "Add at least one photo.",
+  "listingPhotosUploading": "Wait for the photos to finish uploading.",
+  "listingTitleLength": "Use 5 to 80 characters.",
+  "liveListings": "Live listings",
+  "localBrand": "Local brand",
+  "lookingForHint": "e.g. size M jacket, sneakers size 42",
+  "lookingForLabel": "What would you like in return?",
+  "lookingForTitle": "Looking for",
+  "makeOffer": "Make an offer",
+  "materialTitle": "Material",
+  "measureChest": "Chest",
+  "measureFootLength": "Foot length",
+  "measureInseam": "Inseam",
+  "measureLength": "Length",
+  "measureSleeve": "Sleeve",
+  "measureWaist": "Waist",
+  "measurementsHint": "Optional. Helps buyers check the fit.",
+  "measurementsTitle": "Measurements",
+  "memberSince": "Member since",
+  "memberSinceYear": "Member since {year}",
+  "@memberSinceYear": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "myListings": "My listings",
+  "needsAttention": "Needs attention",
+  "negotiable": "Price negotiable",
+  "noClosedListings": "No finished deals yet",
+  "noDrafts": "No drafts",
+  "noLiveListings": "Nothing listed yet",
+  "noLiveListingsBody": "Clothes you no longer wear can find a new home today.",
+  "noPausedListings": "No paused listings",
+  "noRatingsYet": "No ratings yet",
+  "noSizeNeeded": "This type has no size. You can continue.",
+  "notSet": "Not set",
+  "openToOffers": "Open to offers",
+  "optional": "Optional",
+  "otherMaterialLabel": "Other material",
+  "pause": "Pause",
+  "pausedBanner": "Paused. Hidden from search until you resume it.",
+  "pendingReviewBanner": "Being checked by our team. It will go live shortly.",
+  "photoCount": "{count} photos",
+  "@photoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoPosition": "{current} of {total}",
+  "@photoPosition": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "photoTips": "Tip: daylight, a plain background, and close-ups of labels and any flaws help it go faster.",
+  "photosHint": "Up to {max}. Long-press and drag to reorder; the first is the cover.",
+  "@photosHint": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "photosTitle": "Photos",
+  "priceFree": "Free",
+  "priceLabel": "Price ({currency})",
+  "@priceLabel": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "priceOrExchange": "{amount} · or exchange",
+  "@priceOrExchange": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "proposeExchange": "Propose exchange",
+  "publish": "Publish",
+  "ratingSummary": "★ {rating} ({count})",
+  "@ratingSummary": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ratingsCount": "{count} ratings",
+  "@ratingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resume": "Resume",
+  "saveChanges": "Save changes",
+  "sellerNoItems": "No live listings right now",
+  "share": "Share",
+  "shippingBuyerPays": "Buyer pays",
+  "shippingPaidByTitle": "Who pays for shipping?",
+  "shippingSellerPays": "I pay",
+  "shoeConversions": "Approx. UK {uk} · US men {usMen} · US women {usWomen}",
+  "@shoeConversions": {
+    "placeholders": {
+      "uk": {
+        "type": "String"
+      },
+      "usMen": {
+        "type": "String"
+      },
+      "usWomen": {
+        "type": "String"
+      }
+    }
+  },
+  "shoes": "Shoes",
+  "sizeGuide": "Size guide",
+  "sizeGuideNote": "A general guide. Brands differ, so add measurements when you can.",
+  "sizeTitle": "Size",
+  "statusActive": "Live",
+  "statusDraft": "Draft",
+  "statusExchanged": "Exchanged",
+  "statusGivenAway": "Given away",
+  "statusHidden": "Hidden",
+  "statusPaused": "Paused",
+  "statusPendingReview": "In review",
+  "statusReserved": "Reserved",
+  "statusSold": "Sold",
+  "stepDetails": "Details",
+  "stepLocation": "Location",
+  "stepOf": "Step {current} of {total} · {name}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stepReview": "Review",
+  "styleTitle": "Season and style",
+  "tabClosed": "Closed",
+  "tabDrafts": "Drafts",
+  "tabLive": "Live",
+  "tabPaused": "Paused",
+  "untitledItem": "Untitled item",
+  "uploadingPhoto": "Uploading photo",
+  "usMen": "US men",
+  "usWomen": "US women",
+  "useBrandAsTyped": "Use \"{brand}\"",
+  "@useBrandAsTyped": {
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "viewCount": "{count} views",
+  "@viewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "waist": "Waist",
+  "youWillReceive": "You will receive {amount}",
+  "@youWillReceive": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

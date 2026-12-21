@@ -639,4 +639,523 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yourData => 'Your data';
+
+  @override
+  String get addItemTitle => 'Add an item';
+
+  @override
+  String get addPhotos => 'Add photos';
+
+  @override
+  String get allowCashMeetup => 'Accept cash on meet-up';
+
+  @override
+  String get allowCashMeetupHelp => 'Cash payments are not protected by FitWear.';
+
+  @override
+  String get approximateArea =>
+      'Approximate area. The exact place is shared only after a deal is agreed.';
+
+  @override
+  String get askForIt => 'Ask for it';
+
+  @override
+  String get audienceTitle => 'Who is it for?';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get brandHint => 'Search brands (optional)';
+
+  @override
+  String get brandSelected => 'Brand selected from the list.';
+
+  @override
+  String get brandTitle => 'Brand';
+
+  @override
+  String get buyNow => 'Buy';
+
+  @override
+  String get categoryTitle => 'Category';
+
+  @override
+  String get centimetres => 'cm';
+
+  @override
+  String get changesSaved => 'Changes saved.';
+
+  @override
+  String get chooseCategory => 'Choose category and type';
+
+  @override
+  String get chooseCategoryFirst => 'Choose the category first, then the size.';
+
+  @override
+  String chooseUpTo(int count) {
+    return 'Choose up to $count';
+  }
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get clothes => 'Clothes';
+
+  @override
+  String cmValue(String value) {
+    return '$value cm';
+  }
+
+  @override
+  String get colourTitle => 'Colour';
+
+  @override
+  String get completedDeals => 'Completed deals';
+
+  @override
+  String get conditionFair => 'Fair';
+
+  @override
+  String get conditionFairHelp => 'Visible wear or small flaws, all described in the photos.';
+
+  @override
+  String get conditionGood => 'Good';
+
+  @override
+  String get conditionGoodHelp => 'Worn, with light signs of use. No holes or stains.';
+
+  @override
+  String get conditionLikeNew => 'Like new';
+
+  @override
+  String get conditionLikeNewHelp => 'Worn once or twice, no signs of wear.';
+
+  @override
+  String get conditionNewWithTags => 'New with tags';
+
+  @override
+  String get conditionNewWithTagsHelp => 'Never worn, original tags still attached.';
+
+  @override
+  String get conditionNewWithoutTags => 'New without tags';
+
+  @override
+  String get conditionNewWithoutTagsHelp => 'Never worn, tags removed.';
+
+  @override
+  String get conditionTitle => 'Condition';
+
+  @override
+  String get continueEditing => 'Continue editing';
+
+  @override
+  String get coverPhoto => 'Cover';
+
+  @override
+  String get dealExchange => 'Exchange';
+
+  @override
+  String get dealExchangeHelp => 'Swap it for something you want.';
+
+  @override
+  String get dealExchangeOrSell => 'Exchange or sell';
+
+  @override
+  String get dealExchangeOrSellHelp => 'Open to both: set a price and accept swaps.';
+
+  @override
+  String get dealGiveAway => 'Give away';
+
+  @override
+  String get dealGiveAwayHelp => 'Free, for someone who will wear it.';
+
+  @override
+  String get dealSell => 'Sell';
+
+  @override
+  String get dealSellHelp => 'Fixed price, optionally negotiable.';
+
+  @override
+  String get dealTitle => 'Deal';
+
+  @override
+  String get dealsComingBody =>
+      'Offers, exchanges and in-app payments open in the next update. You can already save and share items you like.';
+
+  @override
+  String get dealsComingTitle => 'Deals are almost here';
+
+  @override
+  String get deleteListingBody =>
+      'The listing and its photos will be removed. This cannot be undone.';
+
+  @override
+  String get deleteListingTitle => 'Delete this listing?';
+
+  @override
+  String get deliveryMeetup => 'Meet in person';
+
+  @override
+  String get deliveryMeetupHelp => 'Meet in a public place nearby.';
+
+  @override
+  String get deliveryShipping => 'Shipping';
+
+  @override
+  String get deliveryTitle => 'How can it be handed over?';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get discardDraft => 'Discard draft';
+
+  @override
+  String get discardDraftBody => 'The draft and its photos will be deleted.';
+
+  @override
+  String get discardDraftTitle => 'Discard this draft?';
+
+  @override
+  String get draftBanner => 'This is a draft. Only you can see it.';
+
+  @override
+  String get editItem => 'Edit item';
+
+  @override
+  String get euSize => 'EU';
+
+  @override
+  String feeBreakdown(String fee, String vat) {
+    return 'FitWear fee $fee + VAT $vat, paid only when it sells.';
+  }
+
+  @override
+  String get finishBeforePublishing => 'Finish the highlighted sections to publish.';
+
+  @override
+  String get hiddenBanner => 'This listing was hidden by our team. Check your notifications.';
+
+  @override
+  String get itemDescriptionHint => 'Fit, flaws, why you are letting it go…';
+
+  @override
+  String get itemDescriptionLabel => 'Description (optional)';
+
+  @override
+  String get itemLocationPrivacy => 'Others only see the area name and an approximate point.';
+
+  @override
+  String get itemLocationTitle => 'Where is it?';
+
+  @override
+  String get itemPublished => 'Your item is live.';
+
+  @override
+  String get itemTitleHint => 'e.g. Blue denim jacket';
+
+  @override
+  String get itemTitleLabel => 'Title';
+
+  @override
+  String get length => 'Length';
+
+  @override
+  String get letterSize => 'Letter';
+
+  @override
+  String get listingAudienceMismatch => 'This type is not available for the chosen audience.';
+
+  @override
+  String get listingDeleted => 'Listing deleted.';
+
+  @override
+  String get listingPhotoRequired => 'Add at least one photo.';
+
+  @override
+  String get listingPhotosUploading => 'Wait for the photos to finish uploading.';
+
+  @override
+  String get listingTitleLength => 'Use 5 to 80 characters.';
+
+  @override
+  String get liveListings => 'Live listings';
+
+  @override
+  String get localBrand => 'Local brand';
+
+  @override
+  String get lookingForHint => 'e.g. size M jacket, sneakers size 42';
+
+  @override
+  String get lookingForLabel => 'What would you like in return?';
+
+  @override
+  String get lookingForTitle => 'Looking for';
+
+  @override
+  String get makeOffer => 'Make an offer';
+
+  @override
+  String get materialTitle => 'Material';
+
+  @override
+  String get measureChest => 'Chest';
+
+  @override
+  String get measureFootLength => 'Foot length';
+
+  @override
+  String get measureInseam => 'Inseam';
+
+  @override
+  String get measureLength => 'Length';
+
+  @override
+  String get measureSleeve => 'Sleeve';
+
+  @override
+  String get measureWaist => 'Waist';
+
+  @override
+  String get measurementsHint => 'Optional. Helps buyers check the fit.';
+
+  @override
+  String get measurementsTitle => 'Measurements';
+
+  @override
+  String get memberSince => 'Member since';
+
+  @override
+  String memberSinceYear(int year) {
+    return 'Member since $year';
+  }
+
+  @override
+  String get myListings => 'My listings';
+
+  @override
+  String get needsAttention => 'Needs attention';
+
+  @override
+  String get negotiable => 'Price negotiable';
+
+  @override
+  String get noClosedListings => 'No finished deals yet';
+
+  @override
+  String get noDrafts => 'No drafts';
+
+  @override
+  String get noLiveListings => 'Nothing listed yet';
+
+  @override
+  String get noLiveListingsBody => 'Clothes you no longer wear can find a new home today.';
+
+  @override
+  String get noPausedListings => 'No paused listings';
+
+  @override
+  String get noRatingsYet => 'No ratings yet';
+
+  @override
+  String get noSizeNeeded => 'This type has no size. You can continue.';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get openToOffers => 'Open to offers';
+
+  @override
+  String get optional => 'Optional';
+
+  @override
+  String get otherMaterialLabel => 'Other material';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get pausedBanner => 'Paused. Hidden from search until you resume it.';
+
+  @override
+  String get pendingReviewBanner => 'Being checked by our team. It will go live shortly.';
+
+  @override
+  String photoCount(int count) {
+    return '$count photos';
+  }
+
+  @override
+  String photoPosition(int current, int total) {
+    return '$current of $total';
+  }
+
+  @override
+  String get photoTips =>
+      'Tip: daylight, a plain background, and close-ups of labels and any flaws help it go faster.';
+
+  @override
+  String photosHint(int max) {
+    return 'Up to $max. Long-press and drag to reorder; the first is the cover.';
+  }
+
+  @override
+  String get photosTitle => 'Photos';
+
+  @override
+  String get priceFree => 'Free';
+
+  @override
+  String priceLabel(String currency) {
+    return 'Price ($currency)';
+  }
+
+  @override
+  String priceOrExchange(String amount) {
+    return '$amount · or exchange';
+  }
+
+  @override
+  String get proposeExchange => 'Propose exchange';
+
+  @override
+  String get publish => 'Publish';
+
+  @override
+  String ratingSummary(String rating, int count) {
+    return '★ $rating ($count)';
+  }
+
+  @override
+  String ratingsCount(int count) {
+    return '$count ratings';
+  }
+
+  @override
+  String get resume => 'Resume';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get sellerNoItems => 'No live listings right now';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get shippingBuyerPays => 'Buyer pays';
+
+  @override
+  String get shippingPaidByTitle => 'Who pays for shipping?';
+
+  @override
+  String get shippingSellerPays => 'I pay';
+
+  @override
+  String shoeConversions(String uk, String usMen, String usWomen) {
+    return 'Approx. UK $uk · US men $usMen · US women $usWomen';
+  }
+
+  @override
+  String get shoes => 'Shoes';
+
+  @override
+  String get sizeGuide => 'Size guide';
+
+  @override
+  String get sizeGuideNote => 'A general guide. Brands differ, so add measurements when you can.';
+
+  @override
+  String get sizeTitle => 'Size';
+
+  @override
+  String get statusActive => 'Live';
+
+  @override
+  String get statusDraft => 'Draft';
+
+  @override
+  String get statusExchanged => 'Exchanged';
+
+  @override
+  String get statusGivenAway => 'Given away';
+
+  @override
+  String get statusHidden => 'Hidden';
+
+  @override
+  String get statusPaused => 'Paused';
+
+  @override
+  String get statusPendingReview => 'In review';
+
+  @override
+  String get statusReserved => 'Reserved';
+
+  @override
+  String get statusSold => 'Sold';
+
+  @override
+  String get stepDetails => 'Details';
+
+  @override
+  String get stepLocation => 'Location';
+
+  @override
+  String stepOf(int current, int total, String name) {
+    return 'Step $current of $total · $name';
+  }
+
+  @override
+  String get stepReview => 'Review';
+
+  @override
+  String get styleTitle => 'Season and style';
+
+  @override
+  String get tabClosed => 'Closed';
+
+  @override
+  String get tabDrafts => 'Drafts';
+
+  @override
+  String get tabLive => 'Live';
+
+  @override
+  String get tabPaused => 'Paused';
+
+  @override
+  String get untitledItem => 'Untitled item';
+
+  @override
+  String get uploadingPhoto => 'Uploading photo';
+
+  @override
+  String get usMen => 'US men';
+
+  @override
+  String get usWomen => 'US women';
+
+  @override
+  String useBrandAsTyped(String brand) {
+    return 'Use \"$brand\"';
+  }
+
+  @override
+  String viewCount(int count) {
+    return '$count views';
+  }
+
+  @override
+  String get waist => 'Waist';
+
+  @override
+  String youWillReceive(String amount) {
+    return 'You will receive $amount';
+  }
 }

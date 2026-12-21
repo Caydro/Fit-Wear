@@ -637,4 +637,521 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get yourData => 'بياناتك';
+
+  @override
+  String get addItemTitle => 'أضف قطعة';
+
+  @override
+  String get addPhotos => 'أضف صورًا';
+
+  @override
+  String get allowCashMeetup => 'أقبل الدفع نقدًا عند اللقاء';
+
+  @override
+  String get allowCashMeetupHelp => 'المدفوعات النقدية غير مشمولة بحماية FitWear.';
+
+  @override
+  String get approximateArea => 'منطقة تقريبية. يُشارك المكان الدقيق فقط بعد الاتفاق على الصفقة.';
+
+  @override
+  String get askForIt => 'اطلبها';
+
+  @override
+  String get audienceTitle => 'لمن هذه القطعة؟';
+
+  @override
+  String get back => 'رجوع';
+
+  @override
+  String get brandHint => 'ابحث عن العلامة التجارية (اختياري)';
+
+  @override
+  String get brandSelected => 'تم اختيار العلامة من القائمة.';
+
+  @override
+  String get brandTitle => 'العلامة التجارية';
+
+  @override
+  String get buyNow => 'اشترِ';
+
+  @override
+  String get categoryTitle => 'الفئة';
+
+  @override
+  String get centimetres => 'سم';
+
+  @override
+  String get changesSaved => 'تم حفظ التغييرات.';
+
+  @override
+  String get chooseCategory => 'اختر الفئة والنوع';
+
+  @override
+  String get chooseCategoryFirst => 'اختر الفئة أولًا، ثم المقاس.';
+
+  @override
+  String chooseUpTo(int count) {
+    return 'اختر حتى $count';
+  }
+
+  @override
+  String get clear => 'مسح';
+
+  @override
+  String get clothes => 'ملابس';
+
+  @override
+  String cmValue(String value) {
+    return '$value سم';
+  }
+
+  @override
+  String get colourTitle => 'اللون';
+
+  @override
+  String get completedDeals => 'صفقات مكتملة';
+
+  @override
+  String get conditionFair => 'مقبولة';
+
+  @override
+  String get conditionFairHelp => 'آثار استخدام واضحة أو عيوب بسيطة موضحة في الصور.';
+
+  @override
+  String get conditionGood => 'جيدة';
+
+  @override
+  String get conditionGoodHelp => 'مستعملة مع آثار استخدام خفيفة. بدون ثقوب أو بقع.';
+
+  @override
+  String get conditionLikeNew => 'كالجديدة';
+
+  @override
+  String get conditionLikeNewHelp => 'ارتُديت مرة أو مرتين بدون أي آثار.';
+
+  @override
+  String get conditionNewWithTags => 'جديدة بالتيكت';
+
+  @override
+  String get conditionNewWithTagsHelp => 'لم تُرتدَ أبدًا والتيكت الأصلي موجود.';
+
+  @override
+  String get conditionNewWithoutTags => 'جديدة بدون تيكت';
+
+  @override
+  String get conditionNewWithoutTagsHelp => 'لم تُرتدَ أبدًا وتمت إزالة التيكت.';
+
+  @override
+  String get conditionTitle => 'الحالة';
+
+  @override
+  String get continueEditing => 'أكمل التعديل';
+
+  @override
+  String get coverPhoto => 'الغلاف';
+
+  @override
+  String get dealExchange => 'تبادل';
+
+  @override
+  String get dealExchangeHelp => 'بدّلها بشيء تريده.';
+
+  @override
+  String get dealExchangeOrSell => 'تبادل أو بيع';
+
+  @override
+  String get dealExchangeOrSellHelp => 'منفتح على الاثنين: حدد سعرًا واقبل التبادل.';
+
+  @override
+  String get dealGiveAway => 'تبرّع';
+
+  @override
+  String get dealGiveAwayHelp => 'مجانًا لشخص سيرتديها.';
+
+  @override
+  String get dealSell => 'بيع';
+
+  @override
+  String get dealSellHelp => 'سعر محدد، ويمكن أن يكون قابلًا للتفاوض.';
+
+  @override
+  String get dealTitle => 'الصفقة';
+
+  @override
+  String get dealsComingBody =>
+      'العروض والتبادل والدفع داخل التطبيق تتوفر في التحديث القادم. يمكنك الآن حفظ القطع التي تعجبك ومشاركتها.';
+
+  @override
+  String get dealsComingTitle => 'الصفقات قادمة قريبًا';
+
+  @override
+  String get deleteListingBody => 'سيُحذف الإعلان وصوره. لا يمكن التراجع عن ذلك.';
+
+  @override
+  String get deleteListingTitle => 'حذف هذا الإعلان؟';
+
+  @override
+  String get deliveryMeetup => 'لقاء شخصي';
+
+  @override
+  String get deliveryMeetupHelp => 'التقِ في مكان عام قريب.';
+
+  @override
+  String get deliveryShipping => 'شحن';
+
+  @override
+  String get deliveryTitle => 'كيف يتم التسليم؟';
+
+  @override
+  String get discard => 'تجاهل';
+
+  @override
+  String get discardDraft => 'تجاهل المسودة';
+
+  @override
+  String get discardDraftBody => 'ستُحذف المسودة وصورها.';
+
+  @override
+  String get discardDraftTitle => 'تجاهل هذه المسودة؟';
+
+  @override
+  String get draftBanner => 'هذه مسودة. أنت فقط من يراها.';
+
+  @override
+  String get editItem => 'تعديل القطعة';
+
+  @override
+  String get euSize => 'أوروبي';
+
+  @override
+  String feeBreakdown(String fee, String vat) {
+    return 'رسوم FitWear $fee + ضريبة $vat، تُدفع فقط عند البيع.';
+  }
+
+  @override
+  String get finishBeforePublishing => 'أكمل الأقسام المحددة للنشر.';
+
+  @override
+  String get hiddenBanner => 'أخفى فريقنا هذا الإعلان. راجع إشعاراتك.';
+
+  @override
+  String get itemDescriptionHint => 'المقاس الفعلي، العيوب، لماذا تتخلى عنها…';
+
+  @override
+  String get itemDescriptionLabel => 'الوصف (اختياري)';
+
+  @override
+  String get itemLocationPrivacy => 'يرى الآخرون اسم المنطقة ونقطة تقريبية فقط.';
+
+  @override
+  String get itemLocationTitle => 'أين القطعة؟';
+
+  @override
+  String get itemPublished => 'قطعتك معروضة الآن.';
+
+  @override
+  String get itemTitleHint => 'مثال: جاكيت جينز أزرق';
+
+  @override
+  String get itemTitleLabel => 'العنوان';
+
+  @override
+  String get length => 'الطول';
+
+  @override
+  String get letterSize => 'حروف';
+
+  @override
+  String get listingAudienceMismatch => 'هذا النوع غير متاح للفئة المختارة.';
+
+  @override
+  String get listingDeleted => 'تم حذف الإعلان.';
+
+  @override
+  String get listingPhotoRequired => 'أضف صورة واحدة على الأقل.';
+
+  @override
+  String get listingPhotosUploading => 'انتظر حتى ينتهي رفع الصور.';
+
+  @override
+  String get listingTitleLength => 'استخدم من 5 إلى 80 حرفًا.';
+
+  @override
+  String get liveListings => 'إعلانات معروضة';
+
+  @override
+  String get localBrand => 'علامة محلية';
+
+  @override
+  String get lookingForHint => 'مثال: جاكيت مقاس M، سنيكرز مقاس 42';
+
+  @override
+  String get lookingForLabel => 'ماذا تريد في المقابل؟';
+
+  @override
+  String get lookingForTitle => 'أبحث عن';
+
+  @override
+  String get makeOffer => 'قدّم عرضًا';
+
+  @override
+  String get materialTitle => 'الخامة';
+
+  @override
+  String get measureChest => 'الصدر';
+
+  @override
+  String get measureFootLength => 'طول القدم';
+
+  @override
+  String get measureInseam => 'طول الساق الداخلي';
+
+  @override
+  String get measureLength => 'الطول';
+
+  @override
+  String get measureSleeve => 'الكم';
+
+  @override
+  String get measureWaist => 'الخصر';
+
+  @override
+  String get measurementsHint => 'اختياري. يساعد المشترين على التأكد من المقاس.';
+
+  @override
+  String get measurementsTitle => 'القياسات';
+
+  @override
+  String get memberSince => 'عضو منذ';
+
+  @override
+  String memberSinceYear(int year) {
+    return 'عضو منذ $year';
+  }
+
+  @override
+  String get myListings => 'إعلاناتي';
+
+  @override
+  String get needsAttention => 'يحتاج إلى إكمال';
+
+  @override
+  String get negotiable => 'السعر قابل للتفاوض';
+
+  @override
+  String get noClosedListings => 'لا توجد صفقات منتهية بعد';
+
+  @override
+  String get noDrafts => 'لا توجد مسودات';
+
+  @override
+  String get noLiveListings => 'لم تعرض أي قطعة بعد';
+
+  @override
+  String get noLiveListingsBody => 'الملابس التي لم تعد ترتديها يمكن أن تجد بيتًا جديدًا اليوم.';
+
+  @override
+  String get noPausedListings => 'لا توجد إعلانات متوقفة';
+
+  @override
+  String get noRatingsYet => 'لا توجد تقييمات بعد';
+
+  @override
+  String get noSizeNeeded => 'هذا النوع بدون مقاس. يمكنك المتابعة.';
+
+  @override
+  String get notSet => 'غير محدد';
+
+  @override
+  String get openToOffers => 'منفتح على العروض';
+
+  @override
+  String get optional => 'اختياري';
+
+  @override
+  String get otherMaterialLabel => 'خامة أخرى';
+
+  @override
+  String get pause => 'إيقاف مؤقت';
+
+  @override
+  String get pausedBanner => 'متوقف مؤقتًا. مخفي من البحث حتى تستأنفه.';
+
+  @override
+  String get pendingReviewBanner => 'قيد المراجعة من فريقنا. سيُعرض قريبًا.';
+
+  @override
+  String photoCount(int count) {
+    return '$count صور';
+  }
+
+  @override
+  String photoPosition(int current, int total) {
+    return '$current من $total';
+  }
+
+  @override
+  String get photoTips =>
+      'نصيحة: ضوء النهار، خلفية بسيطة، وصور قريبة للتيكت وأي عيوب تساعد على البيع أسرع.';
+
+  @override
+  String photosHint(int max) {
+    return 'حتى $max. اضغط مطولًا واسحب لإعادة الترتيب؛ الأولى هي الغلاف.';
+  }
+
+  @override
+  String get photosTitle => 'الصور';
+
+  @override
+  String get priceFree => 'مجانًا';
+
+  @override
+  String priceLabel(String currency) {
+    return 'السعر ($currency)';
+  }
+
+  @override
+  String priceOrExchange(String amount) {
+    return '$amount · أو تبادل';
+  }
+
+  @override
+  String get proposeExchange => 'اقترح تبادلًا';
+
+  @override
+  String get publish => 'انشر';
+
+  @override
+  String ratingSummary(String rating, int count) {
+    return '★ $rating ($count)';
+  }
+
+  @override
+  String ratingsCount(int count) {
+    return '$count تقييمات';
+  }
+
+  @override
+  String get resume => 'استئناف';
+
+  @override
+  String get saveChanges => 'حفظ التغييرات';
+
+  @override
+  String get sellerNoItems => 'لا توجد إعلانات معروضة حاليًا';
+
+  @override
+  String get share => 'مشاركة';
+
+  @override
+  String get shippingBuyerPays => 'المشتري يدفع';
+
+  @override
+  String get shippingPaidByTitle => 'من يدفع الشحن؟';
+
+  @override
+  String get shippingSellerPays => 'أنا أدفع';
+
+  @override
+  String shoeConversions(String uk, String usMen, String usWomen) {
+    return 'تقريبًا UK $uk · US رجالي $usMen · US حريمي $usWomen';
+  }
+
+  @override
+  String get shoes => 'أحذية';
+
+  @override
+  String get sizeGuide => 'دليل المقاسات';
+
+  @override
+  String get sizeGuideNote => 'دليل عام. تختلف المقاسات بين العلامات، لذا أضف القياسات إن أمكن.';
+
+  @override
+  String get sizeTitle => 'المقاس';
+
+  @override
+  String get statusActive => 'معروض';
+
+  @override
+  String get statusDraft => 'مسودة';
+
+  @override
+  String get statusExchanged => 'تم تبادلها';
+
+  @override
+  String get statusGivenAway => 'تم التبرع بها';
+
+  @override
+  String get statusHidden => 'مخفي';
+
+  @override
+  String get statusPaused => 'متوقف';
+
+  @override
+  String get statusPendingReview => 'قيد المراجعة';
+
+  @override
+  String get statusReserved => 'محجوز';
+
+  @override
+  String get statusSold => 'تم البيع';
+
+  @override
+  String get stepDetails => 'التفاصيل';
+
+  @override
+  String get stepLocation => 'الموقع';
+
+  @override
+  String stepOf(int current, int total, String name) {
+    return 'الخطوة $current من $total · $name';
+  }
+
+  @override
+  String get stepReview => 'المراجعة';
+
+  @override
+  String get styleTitle => 'الموسم والستايل';
+
+  @override
+  String get tabClosed => 'منتهية';
+
+  @override
+  String get tabDrafts => 'مسودات';
+
+  @override
+  String get tabLive => 'معروضة';
+
+  @override
+  String get tabPaused => 'متوقفة';
+
+  @override
+  String get untitledItem => 'قطعة بدون عنوان';
+
+  @override
+  String get uploadingPhoto => 'جارٍ رفع الصورة';
+
+  @override
+  String get usMen => 'US رجالي';
+
+  @override
+  String get usWomen => 'US حريمي';
+
+  @override
+  String useBrandAsTyped(String brand) {
+    return 'استخدم \"$brand\"';
+  }
+
+  @override
+  String viewCount(int count) {
+    return '$count مشاهدة';
+  }
+
+  @override
+  String get waist => 'الخصر';
+
+  @override
+  String youWillReceive(String amount) {
+    return 'ستحصل على $amount';
+  }
 }

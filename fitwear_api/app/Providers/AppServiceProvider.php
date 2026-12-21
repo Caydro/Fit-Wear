@@ -76,7 +76,8 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('password-reset', fn (Request $request) => Limit::perMinutes(10, 10)
             ->by('reset:'.Str::lower($request->string('email')).'|'.$request->ip()));
 
-        RateLimiter::for('uploads', fn (Request $request) => Limit::perMinute(10)
+        // A full listing is up to 10 photos plus an avatar; allow a burst.
+        RateLimiter::for('uploads', fn (Request $request) => Limit::perMinute(30)
             ->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
 
         // Each call may cost money at Google, so keep it tight per member.

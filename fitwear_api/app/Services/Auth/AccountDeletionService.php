@@ -19,6 +19,11 @@ class AccountDeletionService
         DB::transaction(function () use ($user): void {
             $this->tokens->revokeAll($user);
             $user->clearMediaCollection('avatar');
+            // Listings go with the account, photos included.
+            $user->items()->get()->each(function ($item): void {
+                $item->clearMediaCollection('photos');
+                $item->delete();
+            });
             $user->sizes()->delete();
             $user->addresses()->delete();
             $user->socialAccounts()->delete();

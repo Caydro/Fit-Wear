@@ -39,3 +39,14 @@ abstract final class StartupConfig {
   /// Cached /config is used when the network fails, up to this age.
   static const configCacheMaxAge = Duration(days: 7);
 }
+
+abstract final class LinkConfig {
+  /// Public web domain used in shared links (deep links in milestone 9).
+  static const webBase = 'https://fitwear.app';
+}
+
+abstract final class ListingConfig {
+  static const maxPhotos = 10;
+  static const autosaveDelay = Duration(milliseconds: 800);
+  static const feePreviewDebounce = Duration(milliseconds: 500);
+}

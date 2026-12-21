@@ -24,6 +24,7 @@ import 'package:fit_wear/core/services/connectivity_service.dart' as _i355;
 import 'package:fit_wear/core/services/crash_reporter.dart' as _i598;
 import 'package:fit_wear/core/services/current_locale.dart' as _i257;
 import 'package:fit_wear/core/services/image_picker_service.dart' as _i125;
+import 'package:fit_wear/core/services/share_service.dart' as _i14;
 import 'package:fit_wear/core/services/url_opener.dart' as _i995;
 import 'package:fit_wear/core/storage/key_value_store.dart' as _i878;
 import 'package:fit_wear/core/storage/secure_store.dart' as _i258;
@@ -49,6 +50,12 @@ import 'package:fit_wear/features/catalog/data/services/catalog_api_service.dart
     as _i639;
 import 'package:fit_wear/features/catalog/domain/repositories/catalog_repository.dart'
     as _i640;
+import 'package:fit_wear/features/listing/data/repositories/listing_repository_impl.dart'
+    as _i1016;
+import 'package:fit_wear/features/listing/data/services/listing_api_service.dart'
+    as _i544;
+import 'package:fit_wear/features/listing/domain/repositories/listing_repository.dart'
+    as _i102;
 import 'package:fit_wear/features/location/data/repositories/location_repository_impl.dart'
     as _i593;
 import 'package:fit_wear/features/location/data/services/device_location_service.dart'
@@ -135,6 +142,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i125.ImagePickerPackageService(),
     );
     gh.lazySingleton<_i196.AppInfoService>(() => _i196.PackageInfoService());
+    gh.lazySingleton<_i14.ShareService>(() => _i14.SharePlusService());
     gh.lazySingleton<_i264.TokenStore>(
       () => _i264.TokenStore(gh<_i258.SecureStore>()),
       dispose: (i) => i.dispose(),
@@ -154,6 +162,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i145.ErrorMapper>(
       () => _i145.ErrorMapper(gh<_i598.CrashReporter>()),
+    );
+    gh.lazySingleton<_i102.ListingDraftStore>(
+      () => _i1016.ListingDraftStoreImpl(gh<_i878.KeyValueStore>()),
     );
     gh.lazySingleton<_i36.OnboardingRepository>(
       () => _i793.OnboardingRepositoryImpl(gh<_i878.KeyValueStore>()),
@@ -188,6 +199,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i639.CatalogApiService>(
       () => _i639.CatalogApiService(gh<_i202.ApiClient>()),
     );
+    gh.lazySingleton<_i544.ListingApiService>(
+      () => _i544.ListingApiService(gh<_i202.ApiClient>()),
+    );
     gh.lazySingleton<_i478.PlacesApiService>(
       () => _i478.PlacesApiService(gh<_i202.ApiClient>()),
     );
@@ -219,6 +233,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i409.AppConfigRepositoryImpl(
         gh<_i1.ConfigApiService>(),
         gh<_i878.KeyValueStore>(),
+        gh<_i145.ErrorMapper>(),
+      ),
+    );
+    gh.lazySingleton<_i102.ListingRepository>(
+      () => _i1016.ListingRepositoryImpl(
+        gh<_i544.ListingApiService>(),
         gh<_i145.ErrorMapper>(),
       ),
     );
