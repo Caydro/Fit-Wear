@@ -2,6 +2,7 @@
 
 namespace App\Services\Chat;
 
+use App\Enums\MeetingPlaceStatus;
 use App\Enums\MessageType;
 use App\Events\ConversationRead;
 use App\Events\MessageSent;
@@ -10,6 +11,7 @@ use App\Exceptions\ApiException;
 use App\Models\Conversation;
 use App\Models\Deal;
 use App\Models\Item;
+use App\Models\MeetingPlace;
 use App\Models\Message;
 use App\Models\User;
 use App\Notifications\NewMessage;
@@ -91,9 +93,36 @@ class ChatService
             ]),
         ]);
         $deal->conversation->forceFill(['last_message_at' => $message->created_at])->save();
+        if ($event === 'completed') {
+            // The meeting happened: don't leave its place pinned over the chat.
+            $deal->conversation->openMeetingPlaces()->update(['status' => MeetingPlaceStatus::Closed]);
+        }
         Realtime::send(new MessageSent($message->setRelation('conversation', $deal->conversation)));
 
         return $message;
+    }
+
+    /**
+     * A meeting-place card in the chat, with a push to the other member.
+     *
+     * @param  'proposed'|'accepted'|'declined'|'withdrawn'|'removed'  $event
+     */
+    public function postMeetingCard(Conversation $conversation, MeetingPlace $place, User $actor, string $event): Message
+    {
+        $message = $conversation->messages()->create([
+            'sender_id' => $actor->id,
+            'type' => MessageType::Meeting,
+            'meeting_place_id' => $place->id,
+            'body' => $event,
+        ]);
+        $message->setRelation('meetingPlace', $place->setRelation('conversation', $conversation));
+
+        $locale = $conversation->otherParty($actor)->locale ?? config('app.locale');
+        $preview = __('messages.meeting.push.'.$event, [
+            'place' => $this->preview($conversation, $place->name) ?: __('messages.meeting.pinned_point', [], $locale),
+        ], $locale);
+
+        return $this->delivered($conversation, $message, $actor, $preview);
     }
 
     public function markRead(Conversation $conversation, User $reader): void
@@ -150,7 +179,10 @@ class ChatService
         return (string) $this->visibleBody($conversation, $body);
     }
 
-    private function assertCanSend(Conversation $conversation, User $sender): void
+    /**
+     * Only the two members, with a verified phone, and neither blocked by the other.
+     */
+    public function assertCanSend(Conversation $conversation, User $sender): void
     {
         if (! $conversation->involves($sender)) {
             throw new ApiException(404, __('messages.not_found'), 'not_found');

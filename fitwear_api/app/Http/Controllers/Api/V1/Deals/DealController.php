@@ -22,7 +22,7 @@ use Illuminate\Validation\Rule;
 
 class DealController extends Controller
 {
-    private const RELATIONS = ['conversation', 'item.media', 'item.sizeValue', 'item.city', 'buyer.profile', 'seller.profile', 'reviews'];
+    private const RELATIONS = ['conversation', 'item.media', 'item.sizeValue', 'item.city', 'buyer.profile.city', 'buyer.media', 'seller.profile.city', 'seller.media', 'reviews'];
 
     public function __construct(private DealService $deals) {}
 

@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Enums\DealStatus;
+use App\Enums\MeetingPlaceStatus;
 use App\Models\Conversation;
 use App\Services\Chat\ChatService;
 use Illuminate\Http\Request;
@@ -40,9 +41,25 @@ class ConversationResource extends JsonResource
             'other_read_at' => $otherReadAt?->toIso8601String(),
             'contact_unlocked' => $this->contact_unlocked_at !== null,
             'open_deal' => $this->openDealSummary(),
+            'meeting' => [
+                'pinned' => $this->meetingPlaceWith(MeetingPlaceStatus::Accepted, $request),
+                'proposed' => $this->meetingPlaceWith(MeetingPlaceStatus::Proposed, $request),
+            ],
             'is_blocked' => $other !== null && $viewer->isBlockedWith($other),
             'last_message_at' => $this->last_message_at?->toIso8601String(),
         ];
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    private function meetingPlaceWith(MeetingPlaceStatus $status, Request $request): ?array
+    {
+        $place = $this->openMeetingPlaces->firstWhere('status', $status);
+
+        return $place === null
+            ? null
+            : (new MeetingPlaceResource($place->setRelation('conversation', $this->resource)))->resolve($request);
     }
 
     /**

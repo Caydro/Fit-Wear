@@ -12,7 +12,7 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
-#[Fillable(['conversation_id', 'sender_id', 'type', 'body', 'deal_id'])]
+#[Fillable(['conversation_id', 'sender_id', 'type', 'body', 'deal_id', 'meeting_place_id'])]
 class Message extends Model implements HasMedia
 {
     use InteractsWithMedia;
@@ -46,6 +46,14 @@ class Message extends Model implements HasMedia
     public function deal(): BelongsTo
     {
         return $this->belongsTo(Deal::class);
+    }
+
+    /**
+     * @return BelongsTo<MeetingPlace, $this>
+     */
+    public function meetingPlace(): BelongsTo
+    {
+        return $this->belongsTo(MeetingPlace::class);
     }
 
     public function registerMediaCollections(): void

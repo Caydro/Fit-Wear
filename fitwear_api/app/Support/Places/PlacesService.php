@@ -20,6 +20,11 @@ class PlacesService
 
     private const DETAILS_URL = 'https://places.googleapis.com/v1/places/';
 
+    private const NEARBY_URL = 'https://places.googleapis.com/v1/places:searchNearby';
+
+    /** Busy public places, which are the safest to meet a stranger at. */
+    private const MEETING_TYPES = ['shopping_mall', 'cafe', 'subway_station', 'train_station', 'library'];
+
     private const GEOCODE_URL = 'https://maps.googleapis.com/maps/api/geocode/json';
 
     private const CITY_PREFIX = 'city:';
@@ -114,6 +119,45 @@ class PlacesService
                 'city' => $this->presentCity($this->cities->resolve($lat, $lng)),
             ];
         }, fn (): ?array => null);
+    }
+
+    /**
+     * Popular public places around a point; empty without a key or while Google is failing.
+     *
+     * @return list<array{latitude: float, longitude: float, title: string, address: ?string}>
+     */
+    public function publicPlacesNear(float $lat, float $lng): array
+    {
+        if (! $this->hasKey()) {
+            return [];
+        }
+
+        return $this->breaker->call(function () use ($lat, $lng): array {
+            $json = $this->google()
+                ->withHeaders(['X-Goog-FieldMask' => 'places.displayName,places.shortFormattedAddress,places.location'])
+                ->post(self::NEARBY_URL, [
+                    'includedTypes' => self::MEETING_TYPES,
+                    'maxResultCount' => (int) config('fitwear.meetings.suggested_places'),
+                    'languageCode' => app()->getLocale(),
+                    'locationRestriction' => ['circle' => [
+                        'center' => ['latitude' => $lat, 'longitude' => $lng],
+                        'radius' => (float) config('fitwear.meetings.search_radius_meters'),
+                    ]],
+                ])
+                ->throw()
+                ->json();
+
+            return collect($json['places'] ?? [])
+                ->filter(fn (array $place): bool => isset($place['location']['latitude'], $place['location']['longitude'], $place['displayName']['text']))
+                ->map(fn (array $place): array => [
+                    'latitude' => (float) $place['location']['latitude'],
+                    'longitude' => (float) $place['location']['longitude'],
+                    'title' => (string) $place['displayName']['text'],
+                    'address' => $place['shortFormattedAddress'] ?? null,
+                ])
+                ->values()
+                ->all();
+        }, fn (): array => []);
     }
 
     /**

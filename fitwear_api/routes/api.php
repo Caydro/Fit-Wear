@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\Auth\SessionController;
 use App\Http\Controllers\Api\V1\Auth\SocialAuthController;
 use App\Http\Controllers\Api\V1\Auth\TokenRefreshController;
 use App\Http\Controllers\Api\V1\Chat\ConversationController;
+use App\Http\Controllers\Api\V1\Chat\MeetingPlaceController;
 use App\Http\Controllers\Api\V1\ConfigController;
 use App\Http\Controllers\Api\V1\Deals\DealController;
 use App\Http\Controllers\Api\V1\Discovery\FavoriteController;
@@ -158,6 +159,15 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
         Route::post('conversations/{conversation}/messages', [ConversationController::class, 'send'])->middleware('throttle:messages')->name('conversations.send');
         Route::post('conversations/{conversation}/read', [ConversationController::class, 'read'])->name('conversations.read');
         Route::post('conversations/{conversation}/typing', [ConversationController::class, 'typing'])->middleware('throttle:typing')->name('conversations.typing');
+
+        // Where to meet: suggested in the chat, pinned once the other member agrees.
+        Route::prefix('conversations/{conversation}/meeting-places')->name('conversations.meeting-places.')->scopeBindings()->group(function (): void {
+            Route::get('suggestions', [MeetingPlaceController::class, 'suggestions'])->middleware('throttle:places')->name('suggestions');
+            // Each suggestion is a Google lookup, so it counts against the places limit too.
+            Route::post('/', [MeetingPlaceController::class, 'store'])->middleware(['throttle:messages', 'throttle:places', 'idempotent'])->name('store');
+            Route::post('{meetingPlace}/accept', [MeetingPlaceController::class, 'accept'])->middleware('throttle:messages')->name('accept');
+            Route::delete('{meetingPlace}', [MeetingPlaceController::class, 'destroy'])->middleware('throttle:messages')->name('destroy');
+        });
 
         // Safety.
         Route::post('reports', [ReportController::class, 'store'])->middleware('throttle:reports')->name('reports.store');

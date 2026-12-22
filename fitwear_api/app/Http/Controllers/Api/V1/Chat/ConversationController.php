@@ -15,7 +15,7 @@ use Illuminate\Http\Request;
 
 class ConversationController extends Controller
 {
-    private const RELATIONS = ['item.media', 'item.sizeValue', 'item.city', 'buyer.profile', 'seller.profile', 'latestMessage.sender', 'latestMessage.deal'];
+    public const RELATIONS = ['item.media', 'item.sizeValue', 'item.city', 'buyer.profile.city', 'buyer.media', 'seller.profile.city', 'seller.media', 'latestMessage.sender', 'latestMessage.deal', 'latestMessage.meetingPlace.proposer', 'openMeetingPlaces.proposer'];
 
     public function __construct(private ChatService $chat) {}
 
@@ -80,7 +80,7 @@ class ConversationController extends Controller
             : null;
 
         $rows = $conversation->messages()
-            ->with(['sender', 'deal', 'media'])
+            ->with(['sender', 'deal', 'media', 'meetingPlace.proposer'])
             ->when($beforeId !== null, fn ($q) => $q->where('id', '<', $beforeId))
             ->orderByDesc('id')
             ->limit($perPage + 1)

@@ -143,6 +143,19 @@ return [
         'photo_preview' => 'Photo',
     ],
 
+    'meeting' => [
+        'changed' => 'This suggestion is no longer open.',
+        'own_suggestion' => 'The other member has to accept your suggestion.',
+        'pinned_point' => 'the point on the map',
+        'push' => [
+            'proposed' => 'Suggested meeting at :place',
+            'accepted' => 'Agreed to meet at :place',
+            'declined' => 'Declined meeting at :place',
+            'withdrawn' => 'Withdrew the suggestion to meet at :place',
+            'removed' => 'Removed the meeting place :place',
+        ],
+    ],
+
     'blocks' => [
         'self' => 'You cannot block yourself.',
         'blocked' => 'Member blocked. You will not see each other.',

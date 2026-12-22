@@ -22,6 +22,7 @@ class MessageResource extends JsonResource
     {
         $conversation = $this->conversation;
         $isDeal = $this->type === MessageType::Deal;
+        $isMeeting = $this->type === MessageType::Meeting;
         $photo = $this->type === MessageType::Photo ? $this->getFirstMedia('photo') : null;
 
         return [
@@ -29,7 +30,7 @@ class MessageResource extends JsonResource
             'conversation_id' => $conversation->ulid,
             'type' => $this->type->value,
             'sender_id' => $this->sender?->ulid,
-            'body' => $isDeal ? null : app(ChatService::class)->visibleBody($conversation, $this->body),
+            'body' => $isDeal || $isMeeting ? null : app(ChatService::class)->visibleBody($conversation, $this->body),
             'photo' => $photo === null ? null : [
                 'thumb_url' => $photo->getUrl('thumb'),
                 'medium_url' => $photo->getUrl('medium'),
@@ -37,6 +38,12 @@ class MessageResource extends JsonResource
             'deal' => $isDeal ? [
                 'id' => $this->deal?->ulid,
                 ...((array) json_decode((string) $this->body, true)),
+            ] : null,
+            'meeting' => $isMeeting ? [
+                'event' => $this->body,
+                'place' => $this->meetingPlace === null
+                    ? null
+                    : (new MeetingPlaceResource($this->meetingPlace->setRelation('conversation', $conversation)))->resolve($request),
             ] : null,
             'created_at' => $this->created_at?->toIso8601String(),
         ];

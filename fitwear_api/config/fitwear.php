@@ -75,6 +75,15 @@ return [
         'message_max' => 2000,
     ],
 
+    'meetings' => [
+        'suggested_places' => 6,
+        'search_radius_meters' => 3000,
+        // Further apart than this, the middle is likely nowhere useful: start at the item instead.
+        'max_midpoint_km' => 60,
+        // About 2 km: how coarsely a buyer's saved address counts towards the middle.
+        'area_grid_degrees' => 0.02,
+    ],
+
     'moderation' => [
         // Accounts younger than this get automatic checks on every new listing.
         'new_account_days' => (int) env('FITWEAR_MODERATION_NEW_ACCOUNT_DAYS', 7),

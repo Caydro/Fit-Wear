@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\MeetingPlaceStatus;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -73,6 +74,24 @@ class Conversation extends Model
     public function deals(): HasMany
     {
         return $this->hasMany(Deal::class);
+    }
+
+    /**
+     * @return HasMany<MeetingPlace, $this>
+     */
+    public function meetingPlaces(): HasMany
+    {
+        return $this->hasMany(MeetingPlace::class);
+    }
+
+    /**
+     * Suggested and agreed places; at most one of each at a time.
+     *
+     * @return HasMany<MeetingPlace, $this>
+     */
+    public function openMeetingPlaces(): HasMany
+    {
+        return $this->meetingPlaces()->whereIn('status', [MeetingPlaceStatus::Proposed, MeetingPlaceStatus::Accepted]);
     }
 
     /**
