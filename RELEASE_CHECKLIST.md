@@ -11,6 +11,8 @@ Work through this list before every store release. Items marked "you" need your 
 - [ ] SMS provider for OTP (bind your provider in `AppServiceProvider`; the `log` driver is refused in production).
 - [ ] Paymob merchant account. Set the `PAYMOB_*` variables, point the callback at `/api/v1/payments/webhooks/paymob`, then switch payments on in the admin panel.
 - [ ] Firebase project for push. Server: `FCM_*`. App: add `firebase_messaging` and the platform config files (see `fitwear_app/docs/MILESTONE_6_NOTES.md`).
+- [ ] The domain `fitwear.app`. Shared links use it (`https://fitwear.app/items/...`). Serve `/.well-known/assetlinks.json` with the release key's SHA-256 so Android opens them in the app; on iOS add the Associated Domains capability and `/.well-known/apple-app-site-association`. Until then links open the browser.
+- [ ] Store links in the `app_settings` table (`app.store_urls`), or the "update required" screen has no button.
 - [ ] Have a lawyer review the legal texts (terms, privacy, prohibited items). The seeded versions are drafts.
 - [ ] Have an accountant confirm the VAT rate and how commission and protection fees are treated.
 
@@ -33,7 +35,8 @@ Work through this list before every store release. Items marked "you" need your 
 - [ ] Android: `flutter build appbundle --flavor prod -t lib/main_prod.dart --obfuscate --split-debug-info=build/symbols`. Keep `build/symbols` for crash reports.
 - [ ] iOS: built in CI or on a Mac with Xcode. Archive with the prod scheme and the same obfuscation flags.
 - [ ] iOS permission texts in Arabic. Add `ar.lproj/InfoPlist.strings` in Xcode (Runner > Info > Localizations) with `NSLocationWhenInUseUsageDescription`, `NSCameraUsageDescription` and `NSPhotoLibraryUsageDescription`. This is done in Xcode so the project file stays valid.
-- [ ] Test on a small Android phone, a large phone, an iPhone, Arabic and English, light and dark, and with large text.
+- [ ] Look through every screen: `flutter test --update-goldens --dart-define=SHOTS=true test/responsive` saves a picture of each screen on six device sizes in `test/responsive/shots`.
+- [ ] Test on a small Android phone, a tablet, a large phone, an iPhone, Arabic and English, light and dark, and with large text.
 - [ ] Full flow on a staging server: sign up with a phone, list an item, search, offer, chat, accept, pay with Paymob test cards, confirm receipt, review, request a payout, and approve it in the admin panel.
 
 ## Store listing (you)

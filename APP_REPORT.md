@@ -12,7 +12,7 @@ There was no "before": this is a new build. The scores below are an honest self-
 | Maintainability | 9/10 | MVVM, feature-first, one ViewModel per screen, repositories behind interfaces, third-party SDKs behind adapters. Strict lints with zero warnings. Per-milestone notes plus HOW_TO_ADD_A_FEATURE and MAINTENANCE guides. |
 | Performance | 7/10 | Keyset pagination everywhere, lazy lists, sized image decoding, single-query unread counts. Not profiled on a low-end device yet; search runs on MySQL until Meilisearch is switched on. |
 | Security | 8/10 | Rotating refresh tokens with reuse detection, secure storage, server-side state machines, signed webhooks, an encrypted payout destination, contact masking, rate limits, an audited admin. No external penetration test yet. |
-| Tests | 8/10 | 166 API feature tests (Pint clean, `composer audit` clean) and 204 app unit and widget tests, including money flows with a zero trial balance and accessibility at large text in both languages. No device integration tests yet. |
+| Tests | 8/10 | 179 API feature tests (Pint clean) and 260 app tests, including every screen on six device sizes in both languages, money flows with a zero trial balance and accessibility at large text in both languages. No device integration tests yet. |
 
 ## 2. Architecture
 

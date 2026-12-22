@@ -39,6 +39,7 @@ composer audit
 - App switches: the `app_settings` table. In-app payments are switched from the admin panel; the minimum app version, store links and maintenance flag are edited in the table (`app.minimum_version`, `app.store_urls`, `app.maintenance`).
 - Timeouts, pagination, deal timings, moderation thresholds: `fitwear_api/config/fitwear.php` and `.env`.
 - App network settings (timeouts, retries, circuit breaker): `fitwear_app/lib/core/config/app_constants.dart`.
+- Phone, tablet and landscape layouts: `fitwear_app/lib/core/widgets/adaptive.dart`. `test/responsive` opens every screen on six device sizes using recorded API answers (`test/fixtures/api.json`); add a new screen to `screen_checks.dart`.
 - How to add a feature in the app: `fitwear_app/HOW_TO_ADD_A_FEATURE.md`.
 - Why each package exists and how to replace it: `fitwear_app/DEPENDENCIES.md`.
 
