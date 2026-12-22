@@ -2847,6 +2847,222 @@ abstract class AppLocalizations {
   /// **'Photo'**
   String get chatPhoto;
 
+  /// No description provided for @inboxPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a chat'**
+  String get inboxPickTitle;
+
+  /// No description provided for @inboxPickBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your messages open here.'**
+  String get inboxPickBody;
+
+  /// No description provided for @meetingWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for their answer'**
+  String get meetingWaiting;
+
+  /// No description provided for @meetingMeetHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet here?'**
+  String get meetingMeetHere;
+
+  /// No description provided for @chatToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get chatToday;
+
+  /// No description provided for @chatYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get chatYesterday;
+
+  /// No description provided for @chatNewMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'New messages'**
+  String get chatNewMessages;
+
+  /// No description provided for @chatJumpToLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the latest message'**
+  String get chatJumpToLatest;
+
+  /// No description provided for @chatCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Message copied'**
+  String get chatCopied;
+
+  /// No description provided for @chatStartAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it still available?'**
+  String get chatStartAvailable;
+
+  /// No description provided for @chatStartCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'Are there any flaws or stains?'**
+  String get chatStartCondition;
+
+  /// No description provided for @chatStartPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the price negotiable?'**
+  String get chatStartPrice;
+
+  /// No description provided for @chatStartMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Where can we meet?'**
+  String get chatStartMeet;
+
+  /// No description provided for @meetingPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting place'**
+  String get meetingPlace;
+
+  /// No description provided for @meetingSuggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a meeting place'**
+  String get meetingSuggest;
+
+  /// No description provided for @meetingPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to meet?'**
+  String get meetingPickTitle;
+
+  /// No description provided for @meetingSuggestHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest this place'**
+  String get meetingSuggestHere;
+
+  /// No description provided for @meetingSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a busy public place. Everything you pick here is shown to the other member.'**
+  String get meetingSafety;
+
+  /// No description provided for @meetingPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting place agreed'**
+  String get meetingPinned;
+
+  /// No description provided for @meetingPointOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Point on the map'**
+  String get meetingPointOnMap;
+
+  /// No description provided for @meetingAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get meetingAccept;
+
+  /// No description provided for @meetingDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get meetingDecline;
+
+  /// No description provided for @meetingWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get meetingWithdraw;
+
+  /// No description provided for @meetingChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest another place'**
+  String get meetingChange;
+
+  /// No description provided for @meetingRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get meetingRemove;
+
+  /// No description provided for @meetingDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get meetingDirections;
+
+  /// No description provided for @meetingYouSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'You suggested a meeting place'**
+  String get meetingYouSuggested;
+
+  /// No description provided for @meetingYouAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'You agreed on the meeting place'**
+  String get meetingYouAccepted;
+
+  /// No description provided for @meetingYouDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'You declined the meeting place'**
+  String get meetingYouDeclined;
+
+  /// No description provided for @meetingYouWithdrew.
+  ///
+  /// In en, this message translates to:
+  /// **'You withdrew your suggestion'**
+  String get meetingYouWithdrew;
+
+  /// No description provided for @meetingYouRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'You removed the meeting place'**
+  String get meetingYouRemoved;
+
+  /// No description provided for @meetingTheySuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} suggested a meeting place'**
+  String meetingTheySuggested(String name);
+
+  /// No description provided for @meetingTheyAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} agreed on the meeting place'**
+  String meetingTheyAccepted(String name);
+
+  /// No description provided for @meetingTheyDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} declined the meeting place'**
+  String meetingTheyDeclined(String name);
+
+  /// No description provided for @meetingTheyWithdrew.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} withdrew the suggestion'**
+  String meetingTheyWithdrew(String name);
+
+  /// No description provided for @meetingTheyRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed the meeting place'**
+  String meetingTheyRemoved(String name);
+
   /// No description provided for @block.
   ///
   /// In en, this message translates to:

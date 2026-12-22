@@ -9,7 +9,10 @@ import 'package:material_ui/material_ui.dart';
 
 /// S01: shown right after the native splash while startup work runs.
 class IntroView extends StatelessWidget {
-  const IntroView({super.key});
+  const IntroView({required this.onReady, super.key});
+
+  /// Startup is done and the app can open.
+  final void Function(BuildContext context) onReady;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +21,7 @@ class IntroView extends StatelessWidget {
       listener: (context, state) {
         switch (state) {
           case IntroReady(:final needsOnboarding):
-            needsOnboarding ? const OnboardingRoute().go(context) : const HomeRoute().go(context);
+            needsOnboarding ? const OnboardingRoute().go(context) : onReady(context);
           case IntroForceUpdate(:final storeUrl):
             ForceUpdateRoute(storeUrl: storeUrl).go(context);
           case IntroMaintenance():

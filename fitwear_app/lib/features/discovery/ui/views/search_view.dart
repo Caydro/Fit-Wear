@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/pagination/paged_list_view_model.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/paged_item_grid.dart';
 import 'package:fit_wear/core/widgets/state_views.dart';
 import 'package:fit_wear/features/discovery/domain/models/discovery_models.dart';
@@ -208,6 +209,7 @@ class _Idle extends StatelessWidget {
     );
     if (state.recent.isEmpty) {
       return ListView(
+        padding: context.listPadding,
         children: [
           StatusView(
             icon: Icons.search_rounded,
@@ -219,6 +221,7 @@ class _Idle extends StatelessWidget {
       );
     }
     return ListView(
+      padding: context.listPadding,
       children: [
         Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(
@@ -266,6 +269,7 @@ class _Suggestions extends StatelessWidget {
     final l10n = context.l10n;
     final viewModel = context.read<SearchViewModel>();
     return ListView(
+      padding: context.listPadding,
       children: [
         ListTile(
           leading: const Icon(Icons.search_rounded),

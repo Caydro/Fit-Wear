@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:fit_wear/core/error/result.dart';
 import 'package:fit_wear/core/pagination/paged_list_view_model.dart';
 import 'package:fit_wear/features/chat/domain/models/chat_models.dart';
+import 'package:fit_wear/features/location/domain/models/location_models.dart';
 
 abstract interface class ChatRepository {
   Future<Result<CursorPage<Conversation>>> conversations(
@@ -25,6 +26,20 @@ abstract interface class ChatRepository {
   Future<Result<void>> markRead(String id);
   Future<Result<void>> typing(String id);
   Future<Result<int>> unreadCount();
+
+  /// Where to start looking for a meeting place: roughly between the two members.
+  Future<Result<PlaceIdeas>> meetingIdeas(String id);
+
+  /// [idempotencyKey] makes a retried suggestion count once.
+  Future<Result<MeetingUpdate>> proposeMeeting(
+    String id,
+    PickedLocation place, {
+    required String idempotencyKey,
+  });
+  Future<Result<MeetingUpdate>> acceptMeeting(String id, String placeId);
+
+  /// Declines, withdraws or unpins, depending on who asks and whether it was agreed.
+  Future<Result<MeetingUpdate>> closeMeeting(String id, String placeId);
 
   Future<Result<void>> block(String userId);
   Future<Result<void>> unblock(String userId);

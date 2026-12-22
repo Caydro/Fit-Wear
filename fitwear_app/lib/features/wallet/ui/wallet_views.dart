@@ -3,6 +3,7 @@ import 'package:fit_wear/core/pagination/paged_list_view_model.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
 import 'package:fit_wear/core/utils/money_format.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/core/widgets/section_card.dart';
@@ -64,7 +65,7 @@ class WalletView extends StatelessWidget {
           LoadStatus.ready => RefreshIndicator(
             onRefresh: reload,
             child: ListView(
-              padding: const EdgeInsets.all(AppSpacing.md),
+              padding: context.pagePadding(),
               children: [
                 _Balances(summary: state.summary!),
                 const SizedBox(height: AppSpacing.md),
@@ -228,7 +229,7 @@ class PayoutFormView extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(title: Text(l10n.walletWithdraw)),
           body: ListView(
-            padding: const EdgeInsets.all(AppSpacing.md),
+            padding: context.pagePadding(),
             children: [
               Text(
                 l10n.walletAvailableAmount(money(context, state.summary.available)),
@@ -318,19 +319,12 @@ class PayoutFormView extends StatelessWidget {
               Text(l10n.payoutReviewNote, style: context.textStyles.bodySmall),
             ],
           ),
-          bottomNavigationBar: SafeArea(
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.xs,
-                AppSpacing.md,
-                AppSpacing.md + MediaQuery.viewInsetsOf(context).bottom,
-              ),
-              child: AppButton(
-                label: l10n.walletWithdraw,
-                isLoading: state.isSubmitting,
-                onPressed: viewModel.submit,
-              ),
+          bottomNavigationBar: BottomActionBar(
+            avoidKeyboard: true,
+            child: AppButton(
+              label: l10n.walletWithdraw,
+              isLoading: state.isSubmitting,
+              onPressed: viewModel.submit,
             ),
           ),
         );
@@ -362,6 +356,7 @@ class InvoicesView extends StatelessWidget {
           _ => RefreshIndicator(
             onRefresh: viewModel.refresh,
             child: ListView.separated(
+              padding: context.listPadding,
               itemCount: state.items.length,
               separatorBuilder: (_, _) => const Divider(height: 1),
               itemBuilder: (context, index) {

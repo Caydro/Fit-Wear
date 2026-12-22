@@ -2,6 +2,7 @@ import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/router/app_router.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/core/widgets/state_views.dart';
 import 'package:fit_wear/features/profile/domain/models/profile_models.dart';
@@ -54,10 +55,10 @@ class AddressesView extends StatelessWidget {
           LoadStatus.ready => RefreshIndicator(
             onRefresh: viewModel.load,
             child: ListView.separated(
-              padding: const EdgeInsets.fromLTRB(
+              padding: EdgeInsets.fromLTRB(
+                context.pageGutter(),
                 AppSpacing.md,
-                AppSpacing.md,
-                AppSpacing.md,
+                context.pageGutter(),
                 AppSpacing.xxl * 2,
               ),
               itemCount: state.addresses.length,

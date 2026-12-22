@@ -25,6 +25,6 @@ Versions are pinned by `pubspec.lock` (committed). Upgrade one package at a time
 | intl + flutter_localizations | Arabic/English, number and date formats | `core/l10n/` | n/a (SDK) |
 | json_annotation / json_serializable | DTO parsing | `features/*/data/models` | Hand-written `fromJson` |
 
-Dev only: build_runner, injectable_generator, go_router_builder, json_serializable, bloc_test, mocktail, very_good_analysis, flutter_launcher_icons, flutter_native_splash.
+Dev only: build_runner, injectable_generator, go_router_builder, json_serializable, bloc_test, mocktail, flutter_cache_manager (test stub for the photo cache), very_good_analysis, flutter_launcher_icons, flutter_native_splash.
 
 Not used on purpose: `freezed` (Equatable + json_serializable cover it with less generated code), shimmer / pinput / photo_view packages (small in-house widgets instead).

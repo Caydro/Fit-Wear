@@ -1,6 +1,7 @@
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/router/app_router.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/features/settings/ui/view_models/app_preferences_view_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -80,10 +81,16 @@ class _OnboardingViewState extends State<OnboardingView> {
             ),
             _Dots(count: _pageCount, index: _page),
             Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: AppButton(
-                label: _page == _pageCount - 1 ? l10n.getStarted : l10n.next,
-                onPressed: _next,
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.md,
+              ),
+              child: CenteredContent(
+                maxWidth: Breakpoints.narrowContentWidth,
+                child: AppButton(
+                  label: _page == _pageCount - 1 ? l10n.getStarted : l10n.next,
+                  onPressed: _next,
+                ),
               ),
             ),
           ],
@@ -145,17 +152,22 @@ class _PageFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      padding: EdgeInsets.symmetric(
+        horizontal: context.pageGutter(AppSpacing.lg, Breakpoints.narrowContentWidth),
+      ),
       child: Column(
         children: [
-          const SizedBox(height: AppSpacing.xl),
-          Container(
-            width: AppSizes.introMark,
-            height: AppSizes.introMark,
-            decoration: BoxDecoration(color: colors.primaryContainer, shape: BoxShape.circle),
-            child: Icon(icon, size: AppSizes.introMark / 2.2, color: colors.onPrimaryContainer),
-          ),
-          const SizedBox(height: AppSpacing.xl),
+          // On a phone held sideways the choices matter more than the picture.
+          if (!context.isShort) ...[
+            const SizedBox(height: AppSpacing.xl),
+            Container(
+              width: AppSizes.introMark,
+              height: AppSizes.introMark,
+              decoration: BoxDecoration(color: colors.primaryContainer, shape: BoxShape.circle),
+              child: Icon(icon, size: AppSizes.introMark / 2.2, color: colors.onPrimaryContainer),
+            ),
+            const SizedBox(height: AppSpacing.xl),
+          ],
           Semantics(
             header: true,
             child: Text(

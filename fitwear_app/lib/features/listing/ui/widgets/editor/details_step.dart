@@ -1,6 +1,7 @@
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/l10n/label_helpers.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_text_field.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/features/catalog/domain/models/catalog_models.dart';
@@ -30,7 +31,7 @@ class DetailsStep extends StatelessWidget {
     final otherMaterialId = lookups.materials.where((m) => m.slug == 'other').firstOrNull?.id;
 
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: context.pagePadding(),
       children: [
         AppTextField(
           label: l10n.itemTitleLabel,

@@ -1,4 +1,5 @@
 import 'package:fit_wear/core/config/app_assets.dart';
+import 'package:fit_wear/core/router/home_leading.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,7 +29,12 @@ class AuthLayout extends StatelessWidget {
     return PopScope(
       canPop: canPop,
       child: Scaffold(
-        appBar: AppBar(automaticallyImplyLeading: canPop, actions: actions),
+        appBar: AppBar(
+          automaticallyImplyLeading: canPop,
+          // Browsing needs no account, so there is always a way out.
+          leading: canPop ? homeLeading(context) : null,
+          actions: actions,
+        ),
         body: SafeArea(
           child: Center(
             child: SingleChildScrollView(

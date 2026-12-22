@@ -3,6 +3,7 @@ import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/router/app_router.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/phone_number.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/avatar.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
@@ -42,7 +43,7 @@ class _GuestBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: context.pagePadding(),
       children: [
         DecoratedBox(
           decoration: BoxDecoration(
@@ -84,7 +85,7 @@ class _MemberBody extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: context.pagePadding(),
       children: [
         Row(
           children: [
@@ -223,11 +224,12 @@ class _CommonSections extends StatelessWidget {
           title: l10n.settingsTitle,
           onTap: () => const SettingsRoute().push<void>(context),
         ),
-        SectionTile(
-          icon: Icons.block_rounded,
-          title: l10n.blockedMembers,
-          onTap: () => const BlockedRoute().push<void>(context),
-        ),
+        if (context.watch<SessionViewModel>().state.isSignedIn)
+          SectionTile(
+            icon: Icons.block_rounded,
+            title: l10n.blockedMembers,
+            onTap: () => const BlockedRoute().push<void>(context),
+          ),
         SectionTile(
           icon: Icons.description_outlined,
           title: l10n.termsOfUse,

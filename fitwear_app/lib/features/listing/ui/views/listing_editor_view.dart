@@ -4,6 +4,7 @@ import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/services/image_picker_service.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/core/widgets/state_views.dart';
@@ -101,10 +102,10 @@ class ListingEditorView extends StatelessWidget {
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(AppSpacing.xxl),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.md,
+                  padding: EdgeInsets.fromLTRB(
+                    context.pageGutter(),
                     0,
-                    AppSpacing.md,
+                    context.pageGutter(),
                     AppSpacing.xs,
                   ),
                   child: Column(
@@ -152,44 +153,36 @@ class ListingEditorView extends StatelessWidget {
                 ),
               ),
             ),
-            bottomNavigationBar: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.md,
-                  AppSpacing.xs,
-                  AppSpacing.md,
-                  AppSpacing.sm,
-                ),
-                child: Row(
-                  children: [
-                    if (index > 0) ...[
-                      Expanded(
-                        child: AppButton(
-                          label: l10n.back,
-                          variant: AppButtonVariant.secondary,
-                          onPressed: viewModel.back,
-                        ),
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                    ],
+            bottomNavigationBar: BottomActionBar(
+              child: Row(
+                children: [
+                  if (index > 0) ...[
                     Expanded(
-                      flex: 2,
-                      child: state.step == EditorStep.review
-                          ? AppButton(
-                              label: state.isEditingLiveItem ? l10n.saveChanges : l10n.publish,
-                              isLoading: state.isPublishing,
-                              onPressed: viewModel.publish,
-                            )
-                          : AppButton(
-                              label: l10n.next,
-                              isLoading: state.isSaving,
-                              onPressed: state.isUploadingPhotos && state.step == EditorStep.photos
-                                  ? null
-                                  : viewModel.next,
-                            ),
+                      child: AppButton(
+                        label: l10n.back,
+                        variant: AppButtonVariant.secondary,
+                        onPressed: viewModel.back,
+                      ),
                     ),
+                    const SizedBox(width: AppSpacing.sm),
                   ],
-                ),
+                  Expanded(
+                    flex: 2,
+                    child: state.step == EditorStep.review
+                        ? AppButton(
+                            label: state.isEditingLiveItem ? l10n.saveChanges : l10n.publish,
+                            isLoading: state.isPublishing,
+                            onPressed: viewModel.publish,
+                          )
+                        : AppButton(
+                            label: l10n.next,
+                            isLoading: state.isSaving,
+                            onPressed: state.isUploadingPhotos && state.step == EditorStep.photos
+                                ? null
+                                : viewModel.next,
+                          ),
+                  ),
+                ],
               ),
             ),
           ),

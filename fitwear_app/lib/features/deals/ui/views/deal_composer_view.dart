@@ -5,6 +5,7 @@ import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
 import 'package:fit_wear/core/utils/money_format.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/core/widgets/network_photo.dart';
@@ -70,19 +71,12 @@ class DealComposerView extends StatelessWidget {
           },
           bottomNavigationBar: state.status != LoadStatus.ready
               ? null
-              : SafeArea(
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      AppSpacing.md,
-                      AppSpacing.xs,
-                      AppSpacing.md,
-                      AppSpacing.md + MediaQuery.viewInsetsOf(context).bottom,
-                    ),
-                    child: AppButton(
-                      label: l10n.composerSend,
-                      isLoading: state.isSubmitting,
-                      onPressed: viewModel.submit,
-                    ),
+              : BottomActionBar(
+                  avoidKeyboard: true,
+                  child: AppButton(
+                    label: l10n.composerSend,
+                    isLoading: state.isSubmitting,
+                    onPressed: viewModel.submit,
                   ),
                 ),
         );
@@ -115,7 +109,7 @@ class _Form extends StatelessWidget {
         : null;
 
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: context.pagePadding(),
       children: [
         _ItemSummary(item: item, priceText: priceLabel(l10n, language, item.dealType, item.price)),
         const SizedBox(height: AppSpacing.lg),

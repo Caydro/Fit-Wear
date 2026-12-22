@@ -1,6 +1,7 @@
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/router/app_router.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_text_field.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/core/widgets/section_card.dart';
@@ -32,7 +33,7 @@ class DeleteAccountView extends StatelessWidget {
         appBar: AppBar(title: Text(l10n.deleteAccount)),
         body: SafeArea(
           child: ListView(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            padding: context.pagePadding(AppSpacing.lg),
             children: [
               Text(l10n.deleteAccountBody, style: context.textStyles.bodyLarge),
               const SizedBox(height: AppSpacing.lg),

@@ -1,8 +1,59 @@
 import 'package:equatable/equatable.dart';
 import 'package:fit_wear/features/deals/domain/models/deal_models.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
+import 'package:fit_wear/features/location/domain/models/location_models.dart';
 
-enum MessageType { text, photo, deal, system }
+enum MessageType { text, photo, deal, meeting, system }
+
+/// What happened to a meeting place, as shown on its chat card.
+enum MeetingEvent { proposed, accepted, declined, withdrawn, removed }
+
+/// A spot on the map suggested in a chat.
+class MeetingPlace extends Equatable {
+  const MeetingPlace({
+    required this.id,
+    required this.point,
+    this.proposedBy,
+    this.name,
+    this.address,
+  });
+
+  final String id;
+  final GeoPoint point;
+  final String? proposedBy;
+  final String? name;
+  final String? address;
+
+  /// Google Maps directions; opens the app when installed, else the browser.
+  Uri get directionsUri => Uri.https('www.google.com', '/maps/dir/', {
+    'api': '1',
+    'destination': '${point.latitude},${point.longitude}',
+  });
+
+  @override
+  List<Object?> get props => [id, point, proposedBy, name, address];
+}
+
+class MeetingCard extends Equatable {
+  const MeetingCard({required this.event, this.place});
+
+  final MeetingEvent event;
+  final MeetingPlace? place;
+
+  @override
+  List<Object?> get props => [event, place];
+}
+
+/// The server's answer to suggesting, accepting or closing a place.
+class MeetingUpdate extends Equatable {
+  const MeetingUpdate({required this.conversation, required this.message});
+
+  final Conversation conversation;
+  final ChatMessage message;
+
+  @override
+  List<Object?> get props => [conversation, message];
+}
 
 /// Local delivery state of a message this device sent.
 enum SendState { sent, sending, failed }
@@ -43,6 +94,7 @@ class ChatMessage extends Equatable {
     this.photoUrl,
     this.localPhotoPath,
     this.deal,
+    this.meeting,
     this.sendState = SendState.sent,
   });
 
@@ -57,6 +109,7 @@ class ChatMessage extends Equatable {
   /// A photo still uploading from this device.
   final String? localPhotoPath;
   final DealCard? deal;
+  final MeetingCard? meeting;
   final DateTime createdAt;
   final SendState sendState;
 
@@ -72,6 +125,7 @@ class ChatMessage extends Equatable {
     photoUrl: photoUrl,
     localPhotoPath: localPhotoPath,
     deal: deal,
+    meeting: meeting,
     createdAt: createdAt,
     sendState: sendState ?? this.sendState,
   );
@@ -87,6 +141,7 @@ class ChatMessage extends Equatable {
     photoUrl,
     localPhotoPath,
     deal,
+    meeting,
     createdAt,
     sendState,
   ];
@@ -116,6 +171,8 @@ class Conversation extends Equatable {
     this.lastMessage,
     this.otherReadAt,
     this.openDeal,
+    this.pinnedMeeting,
+    this.proposedMeeting,
     this.lastMessageAt,
   });
 
@@ -129,6 +186,12 @@ class Conversation extends Equatable {
   final bool contactUnlocked;
   final bool isBlocked;
   final OpenDealSummary? openDeal;
+
+  /// Where both agreed to meet.
+  final MeetingPlace? pinnedMeeting;
+
+  /// A suggestion still waiting for an answer.
+  final MeetingPlace? proposedMeeting;
   final DateTime? lastMessageAt;
 
   Conversation copyWith({int? unreadCount, bool? isBlocked, DateTime? otherReadAt}) => Conversation(
@@ -142,6 +205,8 @@ class Conversation extends Equatable {
     contactUnlocked: contactUnlocked,
     isBlocked: isBlocked ?? this.isBlocked,
     openDeal: openDeal,
+    pinnedMeeting: pinnedMeeting,
+    proposedMeeting: proposedMeeting,
     lastMessageAt: lastMessageAt,
   );
 
@@ -157,6 +222,8 @@ class Conversation extends Equatable {
     contactUnlocked,
     isBlocked,
     openDeal,
+    pinnedMeeting,
+    proposedMeeting,
     lastMessageAt,
   ];
 }

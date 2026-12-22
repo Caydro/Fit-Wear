@@ -1,6 +1,7 @@
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/router/app_router.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/app_text_field.dart';
 import 'package:fit_wear/features/auth/ui/view_models/form_status.dart';
@@ -30,7 +31,7 @@ class AddressEditView extends StatelessWidget {
           appBar: AppBar(title: Text(viewModel.existing == null ? l10n.addPlace : l10n.editPlace)),
           body: SafeArea(
             child: ListView(
-              padding: const EdgeInsets.all(AppSpacing.lg),
+              padding: context.pagePadding(AppSpacing.lg),
               children: [
                 Wrap(
                   spacing: AppSpacing.xs,

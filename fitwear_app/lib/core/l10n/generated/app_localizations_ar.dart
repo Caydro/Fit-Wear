@@ -1463,6 +1463,124 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatPhoto => 'صورة';
 
   @override
+  String get inboxPickTitle => 'اختر محادثة';
+
+  @override
+  String get inboxPickBody => 'تظهر رسائلك هنا.';
+
+  @override
+  String get meetingWaiting => 'في انتظار رد العضو الآخر';
+
+  @override
+  String get meetingMeetHere => 'نلتقي هنا؟';
+
+  @override
+  String get chatToday => 'اليوم';
+
+  @override
+  String get chatYesterday => 'أمس';
+
+  @override
+  String get chatNewMessages => 'رسائل جديدة';
+
+  @override
+  String get chatJumpToLatest => 'انتقل إلى أحدث رسالة';
+
+  @override
+  String get chatCopied => 'تم نسخ الرسالة';
+
+  @override
+  String get chatStartAvailable => 'هل ما زالت متاحة؟';
+
+  @override
+  String get chatStartCondition => 'هل بها أي عيوب أو بقع؟';
+
+  @override
+  String get chatStartPrice => 'هل السعر قابل للتفاوض؟';
+
+  @override
+  String get chatStartMeet => 'أين يمكننا أن نلتقي؟';
+
+  @override
+  String get meetingPlace => 'مكان اللقاء';
+
+  @override
+  String get meetingSuggest => 'اقترح مكانًا للقاء';
+
+  @override
+  String get meetingPickTitle => 'أين تلتقيان؟';
+
+  @override
+  String get meetingSuggestHere => 'اقترح هذا المكان';
+
+  @override
+  String get meetingSafety => 'اختر مكانًا عامًا مزدحمًا. ما تختاره هنا يظهر للعضو الآخر.';
+
+  @override
+  String get meetingPinned => 'تم الاتفاق على مكان اللقاء';
+
+  @override
+  String get meetingPointOnMap => 'نقطة على الخريطة';
+
+  @override
+  String get meetingAccept => 'موافق';
+
+  @override
+  String get meetingDecline => 'رفض';
+
+  @override
+  String get meetingWithdraw => 'سحب الاقتراح';
+
+  @override
+  String get meetingChange => 'اقترح مكانًا آخر';
+
+  @override
+  String get meetingRemove => 'إزالة';
+
+  @override
+  String get meetingDirections => 'الاتجاهات';
+
+  @override
+  String get meetingYouSuggested => 'اقترحت مكانًا للقاء';
+
+  @override
+  String get meetingYouAccepted => 'وافقت على مكان اللقاء';
+
+  @override
+  String get meetingYouDeclined => 'رفضت مكان اللقاء';
+
+  @override
+  String get meetingYouWithdrew => 'سحبت اقتراحك';
+
+  @override
+  String get meetingYouRemoved => 'أزلت مكان اللقاء';
+
+  @override
+  String meetingTheySuggested(String name) {
+    return 'اقتراح مكان لقاء من $name';
+  }
+
+  @override
+  String meetingTheyAccepted(String name) {
+    return 'تمت الموافقة على مكان اللقاء من $name';
+  }
+
+  @override
+  String meetingTheyDeclined(String name) {
+    return 'تم رفض مكان اللقاء من $name';
+  }
+
+  @override
+  String meetingTheyWithdrew(String name) {
+    return 'تم سحب اقتراح $name';
+  }
+
+  @override
+  String meetingTheyRemoved(String name) {
+    return 'تمت إزالة مكان اللقاء من $name';
+  }
+
+  @override
   String get block => 'حظر';
 
   @override

@@ -58,6 +58,8 @@ dependencies:
 dev_dependencies:
   bloc_test: ^10.0.2
   build_runner: ^2.16.2+1
+  # Test only: replaces the photo cache (comes with cached_network_image).
+  flutter_cache_manager: ^3.6.0
   flutter_launcher_icons: ^0.14.4
   flutter_native_splash: ^2.4.8
   flutter_test:

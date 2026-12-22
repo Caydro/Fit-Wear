@@ -95,6 +95,35 @@ void main() {
     await vm.close();
   });
 
+  test('a camera settling a hair off the chosen place keeps its name', () async {
+    const place = PickedLocation(point: GeoPoint(30.07, 31.34), area: 'City Stars');
+    final vm = build()
+      ..selectIdea(place)
+      ..cameraIdle(const GeoPoint(30.070000004, 31.339999996));
+
+    expect(vm.state.result, place);
+    expect(vm.state.isDescribing, isFalse);
+    await vm.close();
+  });
+
+  test('ideas start the map in the middle, but never pull it from under the member', () async {
+    const ideas = PlaceIdeas(
+      center: GeoPoint(30.04, 31.25),
+      places: [PickedLocation(point: GeoPoint(30.05, 31.26), area: 'City Stars')],
+    );
+    final fresh = build();
+    await fresh.loadIdeas(() async => const Ok(ideas));
+    expect(fresh.state.cameraTarget, ideas.center);
+    expect(fresh.state.ideas, ideas.places);
+    await fresh.close();
+
+    final moved = build()..cameraIdle(const GeoPoint(30.2, 31.4));
+    await moved.loadIdeas(() async => const Ok(ideas));
+    expect(moved.state.cameraTarget, isNull);
+    expect(moved.state.ideas, ideas.places);
+    await moved.close();
+  });
+
   test('refused location access is reported, not ignored', () async {
     when(() => device.requestAccess()).thenAnswer((_) async => LocationAccess.deniedForever);
     final vm = build();

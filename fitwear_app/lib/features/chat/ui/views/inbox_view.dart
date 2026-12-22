@@ -4,6 +4,7 @@ import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/pagination/paged_list_view_model.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/avatar.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
@@ -11,6 +12,7 @@ import 'package:fit_wear/core/widgets/network_photo.dart';
 import 'package:fit_wear/core/widgets/state_views.dart';
 import 'package:fit_wear/features/chat/domain/models/chat_models.dart';
 import 'package:fit_wear/features/chat/ui/view_models/inbox_view_models.dart';
+import 'package:fit_wear/features/chat/ui/widgets/meeting_place_widgets.dart';
 import 'package:fit_wear/features/deals/domain/models/deal_models.dart';
 import 'package:fit_wear/features/deals/ui/view_models/deal_lists_view_models.dart';
 import 'package:fit_wear/features/deals/ui/widgets/deal_labels.dart';
@@ -19,7 +21,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The Deals tab: chats and offers in one place.
-class InboxView extends StatelessWidget {
+class InboxView extends StatefulWidget {
   const InboxView({
     required this.isSignedIn,
     required this.createInbox,
@@ -29,7 +31,11 @@ class InboxView extends StatelessWidget {
     required this.onOpenNotifications,
     required this.onSignIn,
     super.key,
+    this.chatPane,
   });
+
+  /// The open chat, shown beside the list where there is room for both.
+  final Widget Function(String conversationId)? chatPane;
 
   final bool isSignedIn;
   final InboxViewModel Function() createInbox;
@@ -40,9 +46,66 @@ class InboxView extends StatelessWidget {
   final void Function(BuildContext context) onSignIn;
 
   @override
+  State<InboxView> createState() => _InboxViewState();
+}
+
+class _InboxViewState extends State<InboxView> {
+  static const double _listWidth = 360;
+
+  /// Keeps the list (scroll position, tab) when the window grows into two panes.
+  final GlobalKey<State<StatefulWidget>> _listKey = GlobalKey();
+  String? _openId;
+
+  @override
   Widget build(BuildContext context) {
+    final chatPane = widget.chatPane;
+    if (!widget.isSignedIn || chatPane == null || !context.isExpanded) {
+      return KeyedSubtree(
+        key: _listKey,
+        child: _list(context, onOpenChat: widget.onOpenChat),
+      );
+    }
+    final openId = _openId;
+    return Row(
+      children: [
+        SizedBox(
+          width: _listWidth,
+          child: PaneScope(
+            child: KeyedSubtree(
+              key: _listKey,
+              child: _list(
+                context,
+                openId: openId,
+                onOpenChat: (_, conversation) => setState(() => _openId = conversation.id),
+              ),
+            ),
+          ),
+        ),
+        const VerticalDivider(width: 1),
+        Expanded(
+          child: PaneScope(
+            child: openId == null
+                ? Scaffold(
+                    body: EmptyView(
+                      icon: Icons.forum_outlined,
+                      title: context.l10n.inboxPickTitle,
+                      message: context.l10n.inboxPickBody,
+                    ),
+                  )
+                : chatPane(openId),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _list(
+    BuildContext context, {
+    required void Function(BuildContext context, Conversation conversation) onOpenChat,
+    String? openId,
+  }) {
     final l10n = context.l10n;
-    if (!isSignedIn) {
+    if (!widget.isSignedIn) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.navInbox)),
         body: StatusView(
@@ -50,7 +113,7 @@ class InboxView extends StatelessWidget {
           title: l10n.navInbox,
           message: l10n.inboxSignIn,
           actionLabel: l10n.signIn,
-          onAction: () => onSignIn(context),
+          onAction: () => widget.onSignIn(context),
         ),
       );
     }
@@ -59,7 +122,7 @@ class InboxView extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(l10n.navInbox),
-          actions: [_Bell(onTap: () => onOpenNotifications(context))],
+          actions: [_Bell(onTap: () => widget.onOpenNotifications(context))],
           bottom: TabBar(
             tabs: [
               Tab(text: l10n.inboxMessages),
@@ -71,13 +134,13 @@ class InboxView extends StatelessWidget {
           children: [
             BlocProvider(
               create: (_) {
-                final viewModel = createInbox();
+                final viewModel = widget.createInbox();
                 unawaited(viewModel.refresh());
                 return viewModel;
               },
-              child: _Conversations(onOpen: onOpenChat),
+              child: _Conversations(onOpen: onOpenChat, openId: openId),
             ),
-            _Offers(createDeals: createDeals, onOpen: onOpenDeal),
+            _Offers(createDeals: widget.createDeals, onOpen: widget.onOpenDeal),
           ],
         ),
       ),
@@ -106,7 +169,10 @@ class _Bell extends StatelessWidget {
 }
 
 class _Conversations extends StatelessWidget {
-  const _Conversations({required this.onOpen});
+  const _Conversations({required this.onOpen, this.openId});
+
+  /// The chat shown beside the list.
+  final String? openId;
 
   final void Function(BuildContext context, Conversation conversation) onOpen;
 
@@ -126,6 +192,7 @@ class _Conversations extends StatelessWidget {
         ),
         itemBuilder: (context, conversation) => _ConversationTile(
           conversation: conversation,
+          isOpen: conversation.id == openId,
           onTap: () {
             viewModel.markOpened(conversation.id);
             onOpen(context, conversation);
@@ -137,7 +204,9 @@ class _Conversations extends StatelessWidget {
 }
 
 class _ConversationTile extends StatelessWidget {
-  const _ConversationTile({required this.conversation, required this.onTap});
+  const _ConversationTile({required this.conversation, required this.onTap, this.isOpen = false});
+
+  final bool isOpen;
 
   final Conversation conversation;
   final VoidCallback onTap;
@@ -150,9 +219,12 @@ class _ConversationTile extends StatelessWidget {
     final last = conversation.lastMessage;
     final preview = switch (last?.type) {
       MessageType.photo => l10n.chatPhoto,
+      MessageType.meeting =>
+        '${l10n.meetingPlace}: ${meetingPlaceName(l10n, last!.meeting?.place)}',
       MessageType.deal => last!.deal == null ? '' : dealCardTitle(context, last.deal!),
       _ => last?.body ?? '',
     };
+    final colors = context.colors;
     final unread = conversation.unreadCount > 0;
     final at = conversation.lastMessageAt?.toLocal();
     final language = Localizations.localeOf(context).languageCode;
@@ -163,6 +235,9 @@ class _ConversationTile extends StatelessWidget {
         ? DateFormat.jm(language).format(at)
         : DateFormat.MMMd(language).format(at);
     return ListTile(
+      selected: isOpen,
+      selectedTileColor: colors.secondaryContainer,
+      selectedColor: colors.onSecondaryContainer,
       onTap: onTap,
       leading: Stack(
         clipBehavior: Clip.none,
@@ -187,24 +262,48 @@ class _ConversationTile extends StatelessWidget {
       ),
       title: Text(
         conversation.otherParty.name ?? l10n.someone,
-        style: unread ? context.textStyles.titleSmall?.copyWith(fontWeight: FontWeight.w700) : null,
-      ),
-      subtitle: Text(
-        [
-          conversation.item.title,
-          preview,
-        ].whereType<String>().where((s) => s.isNotEmpty).join(' · '),
+        style: context.textStyles.titleMedium,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
+      ),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (conversation.item.title != null)
+            Text(
+              conversation.item.title!,
+              style: context.textStyles.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          if (preview.isNotEmpty)
+            Text(
+              preview,
+              style: unread
+                  ? context.textStyles.titleSmall
+                  : context.textStyles.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+        ],
       ),
       trailing: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Text(time, style: context.textStyles.labelSmall),
+          Text(
+            time,
+            style: context.textStyles.labelSmall?.copyWith(
+              color: unread ? colors.primary : colors.onSurfaceVariant,
+            ),
+          ),
           if (unread) ...[
             const SizedBox(height: AppSpacing.xxs),
-            Badge(label: Text('${conversation.unreadCount}')),
+            Badge(
+              backgroundColor: colors.primary,
+              textColor: colors.onPrimary,
+              label: Text('${conversation.unreadCount}'),
+            ),
           ],
         ],
       ),
@@ -384,6 +483,7 @@ class _PagedList<T> extends StatelessWidget {
         child: RefreshIndicator(
           onRefresh: onRefresh,
           child: ListView.separated(
+            padding: context.listPadding,
             physics: const AlwaysScrollableScrollPhysics(),
             itemCount: state.items.length + 1,
             separatorBuilder: (_, _) => const Divider(height: 1, indent: AppSpacing.md),

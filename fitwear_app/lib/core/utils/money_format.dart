@@ -1,14 +1,18 @@
 import 'package:intl/intl.dart';
 
 /// Formats minor units (piastres) for display in the app language, e.g.
-/// 45000 EGP -> "EGP 450" in English, "‏450 ج.م.‏" style in Arabic. Display only:
+/// 45000 EGP -> "E£450" in English, "450 ج.م." in Arabic. Display only:
 /// the app never calculates money.
 String formatMoney(int amountMinor, String currency, String languageCode, {int minorUnit = 2}) {
   final amount = amountMinor / _pow10(minorUnit);
   final hasFraction = amountMinor % _pow10(minorUnit) != 0;
-  final format = NumberFormat.simpleCurrency(locale: languageCode, name: currency)
-    ..minimumFractionDigits = hasFraction ? minorUnit : 0
-    ..maximumFractionDigits = hasFraction ? minorUnit : 0;
+  final format =
+      (languageCode == 'ar' && currency == 'EGP'
+            // The locale data has only "E£", which turns around in right-to-left text.
+            ? NumberFormat.currency(locale: languageCode, symbol: 'ج.م.')
+            : NumberFormat.simpleCurrency(locale: languageCode, name: currency))
+        ..minimumFractionDigits = hasFraction ? minorUnit : 0
+        ..maximumFractionDigits = hasFraction ? minorUnit : 0;
   return format.format(amount);
 }
 

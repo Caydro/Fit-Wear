@@ -5,6 +5,7 @@ import 'package:fit_wear/core/config/app_constants.dart';
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/services/image_picker_service.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/network_photo.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_draft.dart';
 import 'package:fit_wear/features/listing/ui/view_models/listing_editor_view_model.dart';
@@ -25,7 +26,7 @@ class PhotosStep extends StatelessWidget {
     final viewModel = context.read<ListingEditorViewModel>();
     final photos = state.draft.photos;
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: context.pagePadding(),
       children: [
         EditorSection(
           title: l10n.photosTitle,

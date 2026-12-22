@@ -31,10 +31,14 @@ RouteBase get $introRoute =>
     GoRouteData.$route(path: '/', hasOverriddenOnExit: false, factory: $IntroRoute._fromState);
 
 mixin $IntroRoute on GoRouteData {
-  static IntroRoute _fromState(GoRouterState state) => const IntroRoute();
+  static IntroRoute _fromState(GoRouterState state) =>
+      IntroRoute(from: state.uri.queryParameters['from']);
+
+  IntroRoute get _self => this as IntroRoute;
 
   @override
-  String get location => GoRouteData.$location('/');
+  String get location =>
+      GoRouteData.$location('/', queryParams: {if (_self.from != null) 'from': _self.from});
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -637,6 +641,13 @@ RouteBase get $chatRoute => GoRouteData.$route(
   path: '/chats/:id',
   hasOverriddenOnExit: false,
   factory: $ChatRoute._fromState,
+  routes: [
+    GoRouteData.$route(
+      path: 'meeting-place',
+      hasOverriddenOnExit: false,
+      factory: $MeetingPickerRoute._fromState,
+    ),
+  ],
 );
 
 mixin $ChatRoute on GoRouteData {
@@ -646,6 +657,29 @@ mixin $ChatRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/chats/${Uri.encodeComponent(_self.id)}');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $MeetingPickerRoute on GoRouteData {
+  static MeetingPickerRoute _fromState(GoRouterState state) =>
+      MeetingPickerRoute(id: state.pathParameters['id']!);
+
+  MeetingPickerRoute get _self => this as MeetingPickerRoute;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/chats/${Uri.encodeComponent(_self.id)}/meeting-place');
 
   @override
   void go(BuildContext context) => context.go(location);

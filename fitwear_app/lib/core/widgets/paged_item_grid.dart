@@ -4,6 +4,7 @@ import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/pagination/paged_list_view_model.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/core/widgets/skeleton.dart';
@@ -34,13 +35,20 @@ class PagedItemGrid<T> extends StatelessWidget {
 
   static const _loadMoreExtent = 600.0;
   static const _minTileWidth = 160.0;
+  static const _minTileWidthWide = 200.0;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = (constraints.maxWidth / _minTileWidth).floor().clamp(2, 6);
+        final columns =
+            (constraints.maxWidth /
+                    (constraints.maxWidth >= Breakpoints.medium
+                        ? _minTileWidthWide
+                        : _minTileWidth))
+                .floor()
+                .clamp(2, 6);
         final grid = SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: columns,
           mainAxisSpacing: AppSpacing.md,

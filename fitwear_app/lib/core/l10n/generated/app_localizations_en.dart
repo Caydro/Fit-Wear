@@ -1466,6 +1466,125 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatPhoto => 'Photo';
 
   @override
+  String get inboxPickTitle => 'Pick a chat';
+
+  @override
+  String get inboxPickBody => 'Your messages open here.';
+
+  @override
+  String get meetingWaiting => 'Waiting for their answer';
+
+  @override
+  String get meetingMeetHere => 'Meet here?';
+
+  @override
+  String get chatToday => 'Today';
+
+  @override
+  String get chatYesterday => 'Yesterday';
+
+  @override
+  String get chatNewMessages => 'New messages';
+
+  @override
+  String get chatJumpToLatest => 'Go to the latest message';
+
+  @override
+  String get chatCopied => 'Message copied';
+
+  @override
+  String get chatStartAvailable => 'Is it still available?';
+
+  @override
+  String get chatStartCondition => 'Are there any flaws or stains?';
+
+  @override
+  String get chatStartPrice => 'Is the price negotiable?';
+
+  @override
+  String get chatStartMeet => 'Where can we meet?';
+
+  @override
+  String get meetingPlace => 'Meeting place';
+
+  @override
+  String get meetingSuggest => 'Suggest a meeting place';
+
+  @override
+  String get meetingPickTitle => 'Where to meet?';
+
+  @override
+  String get meetingSuggestHere => 'Suggest this place';
+
+  @override
+  String get meetingSafety =>
+      'Choose a busy public place. Everything you pick here is shown to the other member.';
+
+  @override
+  String get meetingPinned => 'Meeting place agreed';
+
+  @override
+  String get meetingPointOnMap => 'Point on the map';
+
+  @override
+  String get meetingAccept => 'Accept';
+
+  @override
+  String get meetingDecline => 'Decline';
+
+  @override
+  String get meetingWithdraw => 'Withdraw';
+
+  @override
+  String get meetingChange => 'Suggest another place';
+
+  @override
+  String get meetingRemove => 'Remove';
+
+  @override
+  String get meetingDirections => 'Directions';
+
+  @override
+  String get meetingYouSuggested => 'You suggested a meeting place';
+
+  @override
+  String get meetingYouAccepted => 'You agreed on the meeting place';
+
+  @override
+  String get meetingYouDeclined => 'You declined the meeting place';
+
+  @override
+  String get meetingYouWithdrew => 'You withdrew your suggestion';
+
+  @override
+  String get meetingYouRemoved => 'You removed the meeting place';
+
+  @override
+  String meetingTheySuggested(String name) {
+    return '$name suggested a meeting place';
+  }
+
+  @override
+  String meetingTheyAccepted(String name) {
+    return '$name agreed on the meeting place';
+  }
+
+  @override
+  String meetingTheyDeclined(String name) {
+    return '$name declined the meeting place';
+  }
+
+  @override
+  String meetingTheyWithdrew(String name) {
+    return '$name withdrew the suggestion';
+  }
+
+  @override
+  String meetingTheyRemoved(String name) {
+    return '$name removed the meeting place';
+  }
+
+  @override
   String get block => 'Block';
 
   @override

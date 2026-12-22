@@ -22,6 +22,7 @@ class LocationPickerState extends Equatable {
     this.locationAccess,
     this.cameraTarget,
     this.cameraMoveId = 0,
+    this.ideas = const [],
   });
 
   /// Point under the centre pin.
@@ -41,6 +42,9 @@ class LocationPickerState extends Equatable {
   final GeoPoint? cameraTarget;
   final int cameraMoveId;
 
+  /// Places offered up front (public places between two members); empty for a plain picker.
+  final List<PickedLocation> ideas;
+
   /// What gets saved: the described point, or at least the raw point.
   PickedLocation get result => picked ?? PickedLocation(point: center);
 
@@ -57,6 +61,7 @@ class LocationPickerState extends Equatable {
     LocationAccess? locationAccess,
     GeoPoint? cameraTarget,
     int? cameraMoveId,
+    List<PickedLocation>? ideas,
   }) => LocationPickerState(
     center: center ?? this.center,
     picked: clearPicked ? null : (picked ?? this.picked),
@@ -69,6 +74,7 @@ class LocationPickerState extends Equatable {
     locationAccess: locationAccess,
     cameraTarget: cameraTarget ?? this.cameraTarget,
     cameraMoveId: cameraMoveId ?? this.cameraMoveId,
+    ideas: ideas ?? this.ideas,
   );
 
   @override
@@ -84,6 +90,7 @@ class LocationPickerState extends Equatable {
     locationAccess,
     cameraTarget,
     cameraMoveId,
+    ideas,
   ];
 }
 
@@ -95,10 +102,12 @@ class LocationPickerViewModel extends Cubit<LocationPickerState> {
     this._device, {
     required GeoPoint initialCenter,
     PickedLocation? initial,
-  }) : super(LocationPickerState(center: initialCenter, picked: initial));
+  }) : _initialCenter = initialCenter,
+       super(LocationPickerState(center: initialCenter, picked: initial));
 
   final LocationRepository _repository;
   final DeviceLocationService _device;
+  final GeoPoint _initialCenter;
   final _searchDebouncer = Debouncer(UiConfig.searchDebounce);
   final _describeDebouncer = Debouncer(UiConfig.mapIdleDebounce);
   CancelToken? _searchToken;
@@ -106,9 +115,31 @@ class LocationPickerViewModel extends Cubit<LocationPickerState> {
 
   static const _minQueryLength = 2;
 
+  /// Fills in [LocationPickerState.ideas] and starts the map at their centre, unless the
+  /// member already moved it. Without ideas the picker works as usual.
+  Future<void> loadIdeas(Future<Result<PlaceIdeas>> Function() load) async {
+    final result = await load();
+    if (isClosed) return;
+    if (result case Ok(:final value)) {
+      emit(state.copyWith(ideas: value.places));
+      final center = value.center;
+      final untouched = state.center.isSameSpotAs(_initialCenter) && state.query.isEmpty;
+      if (center != null && untouched) {
+        _moveTo(center);
+        cameraIdle(center);
+      }
+    }
+  }
+
+  void selectIdea(PickedLocation place) {
+    _describeDebouncer.cancel();
+    _describeToken?.cancel();
+    _moveTo(place.point, picked: place);
+  }
+
   /// Called when the map stops moving.
   void cameraIdle(GeoPoint center) {
-    if (center == state.picked?.point) return;
+    if (state.picked?.point.isSameSpotAs(center) ?? false) return;
     emit(state.copyWith(center: center, clearPicked: true, isDescribing: true));
     _describeDebouncer(() => _describe(center));
   }
@@ -191,6 +222,7 @@ class LocationPickerViewModel extends Cubit<LocationPickerState> {
       center: point,
       picked: picked,
       clearPicked: picked == null,
+      isDescribing: false,
       query: '',
       suggestions: const [],
       isSearching: false,

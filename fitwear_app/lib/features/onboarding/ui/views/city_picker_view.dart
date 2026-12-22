@@ -2,6 +2,7 @@ import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/router/app_router.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/skeleton.dart';
 import 'package:fit_wear/core/widgets/state_views.dart';
 import 'package:fit_wear/features/onboarding/ui/view_models/city_picker_view_model.dart';
@@ -24,7 +25,12 @@ class CityPickerView extends StatelessWidget {
         body: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.sm),
+              padding: EdgeInsets.fromLTRB(
+                context.pageGutter(),
+                0,
+                context.pageGutter(),
+                AppSpacing.sm,
+              ),
               child: SearchBar(
                 hintText: l10n.searchCities,
                 leading: const Icon(Icons.search_rounded),
@@ -41,6 +47,7 @@ class CityPickerView extends StatelessWidget {
                   title: l10n.noCitiesFound,
                 ),
                 LoadStatus.ready => ListView.separated(
+                  padding: context.listPadding,
                   itemCount: state.visible.length,
                   separatorBuilder: (_, _) =>
                       const Divider(indent: AppSpacing.md, endIndent: AppSpacing.md),
@@ -69,6 +76,7 @@ class _CitySkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Skeleton(
     child: ListView.builder(
+      padding: context.listPadding,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: 8,
       itemBuilder: (_, _) => const Padding(

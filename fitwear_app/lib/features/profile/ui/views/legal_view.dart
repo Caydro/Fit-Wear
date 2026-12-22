@@ -1,6 +1,7 @@
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/core/widgets/state_views.dart';
 import 'package:fit_wear/features/profile/ui/view_models/legal_view_model.dart';
@@ -22,7 +23,7 @@ class LegalView extends StatelessWidget {
           LoadStatus.failure => ErrorView(failure: state.failure!, onRetry: viewModel.load),
           LoadStatus.ready => SelectionArea(
             child: ListView(
-              padding: const EdgeInsets.all(AppSpacing.lg),
+              padding: context.pagePadding(AppSpacing.lg),
               children: [
                 Text(state.document!.body, style: context.textStyles.bodyLarge),
                 const SizedBox(height: AppSpacing.lg),

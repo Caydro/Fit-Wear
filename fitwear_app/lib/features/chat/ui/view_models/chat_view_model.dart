@@ -5,10 +5,12 @@ import 'package:equatable/equatable.dart';
 import 'package:fit_wear/core/error/failure.dart';
 import 'package:fit_wear/core/error/result.dart';
 import 'package:fit_wear/core/realtime/realtime_client.dart';
+import 'package:fit_wear/core/utils/idempotency_key.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
 import 'package:fit_wear/features/chat/data/services/chat_mappers.dart';
 import 'package:fit_wear/features/chat/domain/models/chat_models.dart';
 import 'package:fit_wear/features/chat/domain/repositories/chat_repository.dart';
+import 'package:fit_wear/features/location/domain/models/location_models.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ChatState extends Equatable {
@@ -20,6 +22,8 @@ class ChatState extends Equatable {
     this.isLoadingOlder = false,
     this.failure,
     this.otherTyping = false,
+    this.isMeetingBusy = false,
+    this.firstUnreadId,
     this.actionFailure,
     this.effectId = 0,
   });
@@ -34,6 +38,12 @@ class ChatState extends Equatable {
   final Failure? failure;
   final bool otherTyping;
 
+  /// A meeting-place suggestion or answer is on its way.
+  final bool isMeetingBusy;
+
+  /// Oldest message the member hadn't read when the chat opened.
+  final String? firstUnreadId;
+
   /// A send or block that failed, shown once.
   final Failure? actionFailure;
   final int effectId;
@@ -46,6 +56,8 @@ class ChatState extends Equatable {
     bool? isLoadingOlder,
     Failure? failure,
     bool? otherTyping,
+    bool? isMeetingBusy,
+    String? firstUnreadId,
     Failure? actionFailure,
     bool newEffect = false,
   }) => ChatState(
@@ -56,6 +68,8 @@ class ChatState extends Equatable {
     isLoadingOlder: isLoadingOlder ?? this.isLoadingOlder,
     failure: failure,
     otherTyping: otherTyping ?? this.otherTyping,
+    isMeetingBusy: isMeetingBusy ?? this.isMeetingBusy,
+    firstUnreadId: firstUnreadId ?? this.firstUnreadId,
     actionFailure: newEffect ? actionFailure : null,
     effectId: newEffect ? effectId + 1 : effectId,
   );
@@ -69,6 +83,8 @@ class ChatState extends Equatable {
     isLoadingOlder,
     failure,
     otherTyping,
+    isMeetingBusy,
+    firstUnreadId,
     actionFailure,
     effectId,
   ];
@@ -135,6 +151,7 @@ class ChatViewModel extends Cubit<ChatState> {
             conversation: c,
             messages: p.items,
             hasMore: p.nextCursor != null,
+            firstUnreadId: _firstUnread(p.items, c.unreadCount),
           ),
         );
         unawaited(_chat.markRead(conversationId));
@@ -143,6 +160,12 @@ class ChatViewModel extends Cubit<ChatState> {
         emit(state.copyWith(status: LoadStatus.failure, failure: failure));
     }
   }
+
+  /// [messages] newest first. Null when everything was read, or when the unread ones go back
+  /// further than this page.
+  String? _firstUnread(List<ChatMessage> messages, int unread) => unread < 1
+      ? null
+      : messages.where((m) => !m.isMine(myUserId)).elementAtOrNull(unread - 1)?.id;
 
   Future<void> retry() async {
     emit(state.copyWith(status: LoadStatus.loading));
@@ -247,6 +270,35 @@ class ChatViewModel extends Cubit<ChatState> {
     }
   }
 
+  /// Suggests [place] to the other member.
+  Future<void> proposeMeeting(PickedLocation place) {
+    final key = newIdempotencyKey();
+    return _meeting(() => _chat.proposeMeeting(conversationId, place, idempotencyKey: key));
+  }
+
+  Future<void> acceptMeeting(MeetingPlace place) =>
+      _meeting(() => _chat.acceptMeeting(conversationId, place.id));
+
+  /// Declines, withdraws or unpins.
+  Future<void> closeMeeting(MeetingPlace place) =>
+      _meeting(() => _chat.closeMeeting(conversationId, place.id));
+
+  Future<void> _meeting(Future<Result<MeetingUpdate>> Function() call) async {
+    if (state.isMeetingBusy || !_canSend) return;
+    emit(state.copyWith(isMeetingBusy: true));
+    final result = await call();
+    if (isClosed) return;
+    switch (result) {
+      case Ok(:final value):
+        emit(state.copyWith(isMeetingBusy: false, conversation: value.conversation));
+        _merge([value.message]);
+      case Err(:final failure):
+        emit(state.copyWith(isMeetingBusy: false, actionFailure: failure, newEffect: true));
+        // Most likely the other member just changed it: show what is true now.
+        await _refreshHeader();
+    }
+  }
+
   bool get _canSend =>
       state.status == LoadStatus.ready && !(state.conversation?.isBlocked ?? false);
 
@@ -318,7 +370,9 @@ class ChatViewModel extends Cubit<ChatState> {
           emit(state.copyWith(otherTyping: false));
           unawaited(_chat.markRead(conversationId));
         }
-        if (message.type == MessageType.deal) unawaited(_refreshHeader());
+        if (message.type == MessageType.deal || message.type == MessageType.meeting) {
+          unawaited(_refreshHeader());
+        }
       case 'conversation.read':
         if (event.data['reader_id'] == myUserId) return;
         final at = DateTime.tryParse('${event.data['read_at']}');

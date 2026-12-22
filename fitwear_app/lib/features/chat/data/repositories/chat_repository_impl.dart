@@ -6,6 +6,7 @@ import 'package:fit_wear/features/chat/data/services/chat_api_service.dart';
 import 'package:fit_wear/features/chat/data/services/chat_mappers.dart';
 import 'package:fit_wear/features/chat/domain/models/chat_models.dart';
 import 'package:fit_wear/features/chat/domain/repositories/chat_repository.dart';
+import 'package:fit_wear/features/location/domain/models/location_models.dart';
 import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: ChatRepository)
@@ -66,6 +67,35 @@ class ChatRepositoryImpl with RepositoryGuard implements ChatRepository {
 
   @override
   Future<Result<int>> unreadCount() => guard(_api.unread);
+
+  @override
+  Future<Result<PlaceIdeas>> meetingIdeas(String id) =>
+      guard(() async => ChatMappers.placeIdeas(await _api.meetingIdeas(id)));
+
+  @override
+  Future<Result<MeetingUpdate>> proposeMeeting(
+    String id,
+    PickedLocation place, {
+    required String idempotencyKey,
+  }) => guard(
+    () async => ChatMappers.meetingUpdate(
+      await _api.proposeMeeting(
+        id,
+        latitude: place.point.latitude,
+        longitude: place.point.longitude,
+        name: place.label,
+        idempotencyKey: idempotencyKey,
+      ),
+    ),
+  );
+
+  @override
+  Future<Result<MeetingUpdate>> acceptMeeting(String id, String placeId) =>
+      guard(() async => ChatMappers.meetingUpdate(await _api.acceptMeeting(id, placeId)));
+
+  @override
+  Future<Result<MeetingUpdate>> closeMeeting(String id, String placeId) =>
+      guard(() async => ChatMappers.meetingUpdate(await _api.closeMeeting(id, placeId)));
 
   @override
   Future<Result<void>> block(String userId) => guard(() => _api.block(userId));

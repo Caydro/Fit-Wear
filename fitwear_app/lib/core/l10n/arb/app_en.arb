@@ -686,6 +686,77 @@
   "chatRetry": "Retry",
   "chatDiscard": "Delete",
   "chatPhoto": "Photo",
+  "inboxPickTitle": "Pick a chat",
+  "inboxPickBody": "Your messages open here.",
+  "meetingWaiting": "Waiting for their answer",
+  "meetingMeetHere": "Meet here?",
+  "chatToday": "Today",
+  "chatYesterday": "Yesterday",
+  "chatNewMessages": "New messages",
+  "chatJumpToLatest": "Go to the latest message",
+  "chatCopied": "Message copied",
+  "chatStartAvailable": "Is it still available?",
+  "chatStartCondition": "Are there any flaws or stains?",
+  "chatStartPrice": "Is the price negotiable?",
+  "chatStartMeet": "Where can we meet?",
+  "meetingPlace": "Meeting place",
+  "meetingSuggest": "Suggest a meeting place",
+  "meetingPickTitle": "Where to meet?",
+  "meetingSuggestHere": "Suggest this place",
+  "meetingSafety": "Choose a busy public place. Everything you pick here is shown to the other member.",
+  "meetingPinned": "Meeting place agreed",
+  "meetingPointOnMap": "Point on the map",
+  "meetingAccept": "Accept",
+  "meetingDecline": "Decline",
+  "meetingWithdraw": "Withdraw",
+  "meetingChange": "Suggest another place",
+  "meetingRemove": "Remove",
+  "meetingDirections": "Directions",
+  "meetingYouSuggested": "You suggested a meeting place",
+  "meetingYouAccepted": "You agreed on the meeting place",
+  "meetingYouDeclined": "You declined the meeting place",
+  "meetingYouWithdrew": "You withdrew your suggestion",
+  "meetingYouRemoved": "You removed the meeting place",
+  "meetingTheySuggested": "{name} suggested a meeting place",
+  "@meetingTheySuggested": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingTheyAccepted": "{name} agreed on the meeting place",
+  "@meetingTheyAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingTheyDeclined": "{name} declined the meeting place",
+  "@meetingTheyDeclined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingTheyWithdrew": "{name} withdrew the suggestion",
+  "@meetingTheyWithdrew": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingTheyRemoved": "{name} removed the meeting place",
+  "@meetingTheyRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "block": "Block",
   "unblock": "Unblock",
   "blockTitle": "Block {name}?",

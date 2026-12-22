@@ -55,14 +55,32 @@ class AppButton extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (icon != null) ...[Icon(icon, size: 20), const SizedBox(width: AppSpacing.xs)],
-                Flexible(child: Text(label, overflow: TextOverflow.ellipsis, maxLines: 1)),
+                Flexible(
+                  child: Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    overflow: TextOverflow.ellipsis,
+                    // Two buttons side by side on a small phone wrap rather than cut the action off.
+                    maxLines: 2,
+                  ),
+                ),
               ],
             ),
     );
 
+    // A stretched button has room to spare, or shares a row and needs every bit for its label.
+    final padding = expand ? const EdgeInsets.symmetric(horizontal: AppSpacing.xs) : null;
     final button = switch (variant) {
-      AppButtonVariant.primary => FilledButton(onPressed: callback, child: child),
-      AppButtonVariant.secondary => OutlinedButton(onPressed: callback, child: child),
+      AppButtonVariant.primary => FilledButton(
+        style: FilledButton.styleFrom(padding: padding),
+        onPressed: callback,
+        child: child,
+      ),
+      AppButtonVariant.secondary => OutlinedButton(
+        style: OutlinedButton.styleFrom(padding: padding),
+        onPressed: callback,
+        child: child,
+      ),
       AppButtonVariant.text => TextButton(onPressed: callback, child: child),
     };
 

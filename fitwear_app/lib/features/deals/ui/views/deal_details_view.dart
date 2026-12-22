@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:fit_wear/core/l10n/l10n.dart';
+import 'package:fit_wear/core/router/home_leading.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/avatar.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
@@ -77,6 +79,7 @@ class DealDetailsView extends StatelessWidget {
         final deal = state.deal;
         return Scaffold(
           appBar: AppBar(
+            leading: homeLeading(context),
             title: Text(l10n.dealTitle),
             actions: [
               if (deal != null)
@@ -96,7 +99,7 @@ class DealDetailsView extends StatelessWidget {
             _ => RefreshIndicator(
               onRefresh: () => viewModel.load(quietly: true),
               child: ListView(
-                padding: const EdgeInsets.all(AppSpacing.md),
+                padding: context.pagePadding(),
                 children: [
                   _Header(deal: deal!),
                   const SizedBox(height: AppSpacing.md),
@@ -115,14 +118,11 @@ class DealDetailsView extends StatelessWidget {
           },
           bottomNavigationBar: deal == null || deal.actions.isEmpty
               ? null
-              : SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    child: _Actions(
-                      deal: deal,
-                      busy: state.busy,
-                      onAction: (action) => _onAction(context, deal, action),
-                    ),
+              : BottomActionBar(
+                  child: _Actions(
+                    deal: deal,
+                    busy: state.busy,
+                    onAction: (action) => _onAction(context, deal, action),
                   ),
                 ),
         );
@@ -198,6 +198,8 @@ class _Header extends StatelessWidget {
 
   final Deal deal;
 
+  static const double _maxChipFactor = 0.4;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -234,7 +236,10 @@ class _Header extends StatelessWidget {
         ),
         const SizedBox(width: AppSpacing.xs),
         // Long labels at large text sizes wrap instead of pushing the row off screen.
-        Flexible(child: DealStatusChip(status: deal.status)),
+        ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * _maxChipFactor),
+          child: DealStatusChip(status: deal.status),
+        ),
       ],
     );
   }

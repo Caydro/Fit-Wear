@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/core/widgets/state_views.dart';
 import 'package:fit_wear/features/discovery/domain/models/discovery_models.dart';
@@ -38,7 +39,7 @@ class SavedSearchesView extends StatelessWidget {
           LoadStatus.ready => RefreshIndicator(
             onRefresh: viewModel.load,
             child: ListView.separated(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+              padding: context.listPadding,
               itemCount: state.searches.length,
               separatorBuilder: (_, _) => const Divider(height: 1),
               itemBuilder: (context, index) {

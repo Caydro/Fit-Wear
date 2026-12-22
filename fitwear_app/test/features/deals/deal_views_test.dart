@@ -117,6 +117,8 @@ void main() {
           onOpenItem: (_, _) {},
           onOpenDeal: (_, _) {},
           onOpenPhoto: (_, _) {},
+          pickMeetingPlace: (_, _) async => null,
+          onOpenMeetingPlace: (_, _) {},
         ),
       ),
     );
@@ -125,7 +127,10 @@ void main() {
     expect(find.text('Hello!'), findsOneWidget);
     expect(find.text('Still available?'), findsOneWidget);
     expect(find.text('View deal'), findsOneWidget);
-    expect(find.text('Phone numbers and links show once a deal is accepted.'), findsOneWidget);
+    expect(
+      find.textContaining('Phone numbers and links show once a deal is accepted.'),
+      findsOneWidget,
+    );
     await tester.runAsync(viewModel.close);
   });
 }

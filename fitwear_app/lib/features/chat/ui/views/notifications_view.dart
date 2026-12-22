@@ -2,10 +2,13 @@ import 'dart:async';
 
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/pagination/paged_list_view_model.dart';
+import 'package:fit_wear/core/router/home_leading.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/core/widgets/state_views.dart';
+import 'package:fit_wear/core/widgets/user_text.dart';
 import 'package:fit_wear/features/chat/domain/models/chat_models.dart';
 import 'package:fit_wear/features/chat/ui/view_models/inbox_view_models.dart';
 import 'package:fit_wear/features/deals/domain/models/deal_models.dart';
@@ -29,8 +32,15 @@ class NotificationsView extends StatelessWidget {
     final viewModel = context.read<NotificationsViewModel>();
     return Scaffold(
       appBar: AppBar(
+        leading: homeLeading(context),
         title: Text(l10n.notificationsTitle),
-        actions: [TextButton(onPressed: viewModel.markAllRead, child: Text(l10n.markAllRead))],
+        actions: [
+          IconButton(
+            tooltip: l10n.markAllRead,
+            icon: const Icon(Icons.done_all_rounded),
+            onPressed: viewModel.markAllRead,
+          ),
+        ],
       ),
       body: BlocBuilder<NotificationsViewModel, PagedState<AppNotification>>(
         builder: (context, state) => switch (state.status) {
@@ -49,6 +59,7 @@ class NotificationsView extends StatelessWidget {
             child: RefreshIndicator(
               onRefresh: viewModel.refresh,
               child: ListView.separated(
+                padding: context.listPadding,
                 itemCount: state.items.length,
                 separatorBuilder: (_, _) => const Divider(height: 1),
                 itemBuilder: (context, index) {
@@ -107,7 +118,7 @@ class ReviewsView extends StatelessWidget {
           _ => RefreshIndicator(
             onRefresh: viewModel.refresh,
             child: ListView.separated(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+              padding: context.listPadding,
               itemCount: state.items.length,
               separatorBuilder: (_, _) => const Divider(height: 1),
               itemBuilder: (context, index) {
@@ -130,7 +141,7 @@ class ReviewsView extends StatelessWidget {
                       ),
                     ],
                   ),
-                  subtitle: review.comment == null ? null : Text(review.comment!),
+                  subtitle: review.comment == null ? null : UserText(review.comment!),
                 );
               },
             ),

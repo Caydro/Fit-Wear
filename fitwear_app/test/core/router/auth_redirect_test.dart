@@ -17,6 +17,9 @@ void main() {
     expect(authRedirect('/home', null), isNull);
     expect(authRedirect('/profile', null), isNull);
     expect(authRedirect('/profile/settings', null), isNull);
+    // The Inbox tab explains itself to guests; sending them away left no way back.
+    expect(authRedirect('/deals', null), isNull);
+    expect(authRedirect('/deals/d1', null), '/auth');
     expect(authRedirect('/profile/edit', null), '/auth');
     expect(authRedirect('/profile/places/edit', null), '/auth');
     expect(authRedirect('/profile/settings/delete-account', null), '/auth');

@@ -1,6 +1,7 @@
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/l10n/label_helpers.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/network_photo.dart';
 import 'package:fit_wear/core/widgets/section_card.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
@@ -47,7 +48,7 @@ class ReviewStep extends StatelessWidget {
       draft.priceMinor == null ? null : Money(draft.priceMinor!, currency),
     );
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: context.pagePadding(),
       children: [
         SizedBox(
           height: 120,

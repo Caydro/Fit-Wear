@@ -6,6 +6,7 @@ import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/network/api_client.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/avatar.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
@@ -258,6 +259,7 @@ class BlockedView extends StatelessWidget {
             title: l10n.blockedEmpty,
           ),
           LoadStatus.ready => ListView(
+            padding: context.listPadding,
             children: [
               for (final member in state.members)
                 ListTile(

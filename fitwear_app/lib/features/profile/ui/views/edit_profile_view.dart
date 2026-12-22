@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/services/image_picker_service.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/app_text_field.dart';
 import 'package:fit_wear/core/widgets/avatar.dart';
@@ -40,7 +41,7 @@ class EditProfileView extends StatelessWidget {
         appBar: AppBar(title: Text(l10n.editProfile)),
         body: SafeArea(
           child: ListView(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            padding: context.pagePadding(AppSpacing.lg),
             children: [
               Center(
                 child: Stack(

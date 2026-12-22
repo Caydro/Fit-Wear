@@ -80,26 +80,29 @@ class OtpCodeFieldState extends State<OtpCodeField> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   for (var i = 0; i < widget.length; i++)
-                    Container(
-                      width: AppSizes.minTapTarget,
-                      height: AppSizes.buttonHeight + AppSpacing.xs,
-                      margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: colors.surfaceContainerLowest,
-                        borderRadius: BorderRadius.circular(AppRadii.input),
-                        border: Border.all(
-                          width: i == code.length && _focusNode.hasFocus ? 2 : 1,
-                          color: widget.hasError
-                              ? colors.error
-                              : (i == code.length && _focusNode.hasFocus
-                                    ? colors.primary
-                                    : colors.outlineVariant),
+                    // Boxes shrink together when six don't fit (small phones).
+                    Flexible(
+                      child: Container(
+                        width: AppSizes.minTapTarget,
+                        height: AppSizes.buttonHeight + AppSpacing.xs,
+                        margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: colors.surfaceContainerLowest,
+                          borderRadius: BorderRadius.circular(AppRadii.input),
+                          border: Border.all(
+                            width: i == code.length && _focusNode.hasFocus ? 2 : 1,
+                            color: widget.hasError
+                                ? colors.error
+                                : (i == code.length && _focusNode.hasFocus
+                                      ? colors.primary
+                                      : colors.outlineVariant),
+                          ),
                         ),
-                      ),
-                      child: Text(
-                        i < code.length ? code[i] : '',
-                        style: context.textStyles.headlineSmall,
+                        child: Text(
+                          i < code.length ? code[i] : '',
+                          style: context.textStyles.headlineSmall,
+                        ),
                       ),
                     ),
                 ],

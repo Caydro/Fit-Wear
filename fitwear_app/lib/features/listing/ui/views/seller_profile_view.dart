@@ -1,11 +1,14 @@
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/pagination/paged_list_view_model.dart';
+import 'package:fit_wear/core/router/home_leading.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/avatar.dart';
 import 'package:fit_wear/core/widgets/paged_item_grid.dart';
 import 'package:fit_wear/core/widgets/skeleton.dart';
 import 'package:fit_wear/core/widgets/state_views.dart';
+import 'package:fit_wear/core/widgets/user_text.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/listing/ui/view_models/my_listings_view_model.dart';
 import 'package:fit_wear/features/listing/ui/view_models/seller_profile_view_model.dart';
@@ -32,6 +35,7 @@ class SellerProfileView extends StatelessWidget {
     final items = context.read<SellerItemsViewModel>();
     return Scaffold(
       appBar: AppBar(
+        leading: homeLeading(context),
         title: Text(profile.seller?.name ?? ''),
         actions: [
           if (onReport != null)
@@ -146,7 +150,10 @@ class _Header extends StatelessWidget {
             ),
           if (seller.bio != null) ...[
             const SizedBox(height: AppSpacing.md),
-            Text(seller.bio!, style: text.bodyMedium),
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: Breakpoints.contentWidth),
+              child: UserText(seller.bio!, style: text.bodyMedium),
+            ),
           ],
         ],
       ),

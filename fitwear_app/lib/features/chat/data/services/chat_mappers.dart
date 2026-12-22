@@ -2,13 +2,50 @@ import 'package:fit_wear/features/chat/domain/models/chat_models.dart';
 import 'package:fit_wear/features/deals/domain/models/deal_models.dart';
 import 'package:fit_wear/features/listing/data/services/listing_mappers.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
+import 'package:fit_wear/features/location/domain/models/location_models.dart';
 
 abstract final class ChatMappers {
   static DateTime? _date(Object? value) => value is String ? DateTime.tryParse(value) : null;
 
+  static GeoPoint _point(Map<String, dynamic> json) =>
+      GeoPoint((json['latitude'] as num).toDouble(), (json['longitude'] as num).toDouble());
+
+  static MeetingPlace? _meetingPlace(Object? value) {
+    if (value is! Map) return null;
+    final json = value.cast<String, dynamic>();
+    return MeetingPlace(
+      id: json['id'] as String,
+      point: _point(json),
+      proposedBy: json['proposed_by'] as String?,
+      name: json['name'] as String?,
+      address: json['address'] as String?,
+    );
+  }
+
+  static MeetingUpdate meetingUpdate(Map<String, dynamic> json) => MeetingUpdate(
+    conversation: conversation((json['conversation'] as Map).cast<String, dynamic>()),
+    message: message((json['message'] as Map).cast<String, dynamic>()),
+  );
+
+  static PlaceIdeas placeIdeas(Map<String, dynamic> json) {
+    final center = json['center'];
+    return PlaceIdeas(
+      center: center is Map ? _point(center.cast<String, dynamic>()) : null,
+      places: [
+        for (final place in (json['places'] as List? ?? const []).cast<Map<String, dynamic>>())
+          PickedLocation(
+            point: _point(place),
+            area: place['title'] as String?,
+            address: place['address'] as String?,
+          ),
+      ],
+    );
+  }
+
   static ChatMessage message(Map<String, dynamic> json) {
     final photo = (json['photo'] as Map?)?.cast<String, dynamic>();
     final deal = (json['deal'] as Map?)?.cast<String, dynamic>();
+    final meeting = (json['meeting'] as Map?)?.cast<String, dynamic>();
     final currency = deal?['currency'] as String?;
     Money? money(Object? minor) =>
         minor is num && currency != null ? Money(minor.toInt(), currency) : null;
@@ -35,6 +72,12 @@ abstract final class ChatMappers {
               },
               offeredCount: (deal['offered_count'] as num?)?.toInt() ?? 0,
             ),
+      meeting: meeting == null
+          ? null
+          : MeetingCard(
+              event: enumFromApi(MeetingEvent.values, meeting['event']) ?? MeetingEvent.proposed,
+              place: _meetingPlace(meeting['place']),
+            ),
       createdAt: _date(json['created_at']) ?? DateTime.now(),
     );
   }
@@ -42,6 +85,7 @@ abstract final class ChatMappers {
   static Conversation conversation(Map<String, dynamic> json) {
     final last = json['last_message'];
     final open = (json['open_deal'] as Map?)?.cast<String, dynamic>();
+    final meeting = (json['meeting'] as Map?)?.cast<String, dynamic>();
     return Conversation(
       id: json['id'] as String,
       myRole: json['my_role'] == 'seller' ? DealRole.seller : DealRole.buyer,
@@ -59,6 +103,8 @@ abstract final class ChatMappers {
               status: enumFromApi(DealStatus.values, open['status']) ?? DealStatus.pending,
               kind: enumFromApi(DealKind.values, open['kind']) ?? DealKind.purchase,
             ),
+      pinnedMeeting: _meetingPlace(meeting?['pinned']),
+      proposedMeeting: _meetingPlace(meeting?['proposed']),
       lastMessageAt: _date(json['last_message_at']),
     );
   }

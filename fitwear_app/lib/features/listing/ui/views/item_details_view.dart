@@ -1,12 +1,17 @@
+import 'dart:math' as math;
+
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/l10n/label_helpers.dart';
+import 'package:fit_wear/core/router/home_leading.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/avatar.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/core/widgets/network_photo.dart';
 import 'package:fit_wear/core/widgets/state_views.dart';
+import 'package:fit_wear/core/widgets/user_text.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/listing/ui/view_models/item_details_view_model.dart';
 import 'package:fit_wear/features/listing/ui/widgets/item_card_tile.dart';
@@ -72,58 +77,127 @@ class ItemDetailsView extends StatelessWidget {
       builder: (context, state) {
         final item = state.item;
         if (state.status == LoadStatus.loading && item == null) {
-          return Scaffold(appBar: AppBar(), body: const FwLoadingView());
+          return Scaffold(
+            appBar: AppBar(leading: homeLeading(context)),
+            body: const FwLoadingView(),
+          );
         }
         if (item == null) {
           return Scaffold(
-            appBar: AppBar(),
+            appBar: AppBar(leading: homeLeading(context)),
             body: ErrorView(failure: state.failure!, onRetry: viewModel.load),
           );
         }
-        return Scaffold(
-          body: RefreshIndicator(
-            onRefresh: viewModel.load,
-            child: CustomScrollView(
-              slivers: [
-                _Gallery(
-                  item: item,
-                  favorite: !item.isOwner && item.status == ItemStatus.active
-                      ? favoriteAction?.call(item)
-                      : null,
-                  onReport: item.isOwner || onReport == null
-                      ? null
-                      : () => onReport!(context, item),
-                  onShare: () => onShare(item),
-                  onOpen: (i) => onOpenGallery(context, item.photos, i),
-                ),
-                SliverPadding(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  sliver: SliverList.list(children: _content(context, item)),
-                ),
-                if (footer != null) SliverToBoxAdapter(child: footer),
-              ],
-            ),
-          ),
-          bottomNavigationBar: SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: item.isOwner
-                  ? _OwnerBar(
-                      item: item,
-                      busy: state.busyAction,
-                      onEdit: () => onEdit(context, item),
-                    )
-                  : _BuyerBar(
-                      item: item,
-                      onIntent: (intent) => onDealIntent(context, item, intent),
-                      onMessage: onMessage == null ? null : () => onMessage!(context, item),
+        final actions = _actions(context, item);
+        final bar = item.isOwner
+            ? _OwnerBar(item: item, busy: state.busyAction, onEdit: () => onEdit(context, item))
+            : _BuyerBar(
+                item: item,
+                onIntent: (intent) => onDealIntent(context, item, intent),
+                onMessage: onMessage == null ? null : () => onMessage!(context, item),
+              );
+        void openPhoto(int index) => onOpenGallery(context, item.photos, index);
+
+        if (context.fitsTwoPanes) {
+          return Scaffold(
+            appBar: AppBar(leading: homeLeading(context), actions: actions),
+            body: SafeArea(
+              top: false,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        start: AppSpacing.md,
+                        bottom: AppSpacing.md,
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(AppRadii.card),
+                        child: PaneScope(
+                          child: _Photos(item: item, onOpen: openPhoto),
+                        ),
+                      ),
                     ),
+                  ),
+                  Expanded(
+                    child: PaneScope(
+                      child: Column(
+                        children: [
+                          Expanded(child: _details(context, item, viewModel)),
+                          BottomActionBar(child: bar),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+        final size = MediaQuery.sizeOf(context);
+        return Scaffold(
+          body: _details(
+            context,
+            item,
+            viewModel,
+            header: SliverAppBar(
+              pinned: true,
+              leading: homeLeading(context),
+              expandedHeight: math.min(size.width * _photoRatio, size.height * _maxPhotoHeight),
+              actions: actions,
+              flexibleSpace: FlexibleSpaceBar(
+                background: _Photos(item: item, onOpen: openPhoto),
+              ),
             ),
           ),
+          bottomNavigationBar: BottomActionBar(child: bar),
         );
       },
     );
   }
+
+  /// Photo height compared to its width, and the most of the screen it may take.
+  static const double _photoRatio = 1.1;
+  static const double _maxPhotoHeight = 0.55;
+
+  Widget _details(
+    BuildContext context,
+    ItemDetails item,
+    ItemDetailsViewModel viewModel, {
+    Widget? header,
+  }) => RefreshIndicator(
+    onRefresh: viewModel.load,
+    child: Builder(
+      builder: (context) => CustomScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        slivers: [
+          ?header,
+          SliverPadding(
+            padding: context.pagePadding(),
+            sliver: SliverList.list(children: _content(context, item)),
+          ),
+          if (footer != null) SliverToBoxAdapter(child: footer),
+        ],
+      ),
+    ),
+  );
+
+  List<Widget> _actions(BuildContext context, ItemDetails item) => [
+    if (!item.isOwner && item.status == ItemStatus.active) ?favoriteAction?.call(item),
+    if (!item.isOwner && onReport != null)
+      IconButton(
+        tooltip: context.l10n.report,
+        icon: const Icon(Icons.flag_outlined),
+        onPressed: () => onReport!(context, item),
+      ),
+    if (item.status == ItemStatus.active)
+      IconButton(
+        tooltip: context.l10n.share,
+        icon: const Icon(Icons.ios_share_rounded),
+        onPressed: () => onShare(item),
+      ),
+  ];
 
   List<Widget> _content(BuildContext context, ItemDetails item) {
     final l10n = context.l10n;
@@ -203,7 +277,7 @@ class ItemDetailsView extends StatelessWidget {
         ),
       if (item.description != null) ...[
         const SizedBox(height: AppSpacing.lg),
-        Text(item.description!, style: text.bodyLarge),
+        UserText(item.description!, style: text.bodyLarge),
       ],
       if (details.isNotEmpty) ...[
         const SizedBox(height: AppSpacing.lg),
@@ -287,96 +361,75 @@ extension on String {
   String ifEmpty(String fallback) => isEmpty ? fallback : this;
 }
 
-class _Gallery extends StatefulWidget {
-  const _Gallery({
-    required this.item,
-    required this.onShare,
-    required this.onOpen,
-    this.favorite,
-    this.onReport,
-  });
-
-  final VoidCallback? onReport;
+/// The item's photos, one at a time.
+class _Photos extends StatefulWidget {
+  const _Photos({required this.item, required this.onOpen});
 
   final ItemDetails item;
-  final Widget? favorite;
-  final VoidCallback onShare;
   final ValueChanged<int> onOpen;
 
   @override
-  State<_Gallery> createState() => _GalleryState();
+  State<_Photos> createState() => _PhotosState();
 }
 
-class _GalleryState extends State<_Gallery> {
+class _PhotosState extends State<_Photos> {
   int _page = 0;
 
   @override
   Widget build(BuildContext context) {
     final photos = widget.item.photos;
+    if (photos.isEmpty) return const NetworkPhoto(url: null);
     final width = MediaQuery.sizeOf(context).width;
-    return SliverAppBar(
-      pinned: true,
-      expandedHeight: width * 1.1,
-      actions: [
-        ?widget.favorite,
-        if (widget.onReport != null)
-          IconButton(
-            tooltip: context.l10n.report,
-            icon: const Icon(Icons.flag_outlined),
-            onPressed: widget.onReport,
-          ),
-        if (widget.item.status == ItemStatus.active)
-          IconButton(
-            tooltip: context.l10n.share,
-            icon: const Icon(Icons.ios_share_rounded),
-            onPressed: widget.onShare,
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        PageView.builder(
+          itemCount: photos.length,
+          onPageChanged: (page) => setState(() => _page = page),
+          itemBuilder: (context, index) {
+            final image = GestureDetector(
+              onTap: () => widget.onOpen(index),
+              child: NetworkPhoto(url: photos[index].mediumUrl, decodeWidth: width),
+            );
+            return index == 0 ? Hero(tag: itemHeroTag(widget.item.id), child: image) : image;
+          },
+        ),
+        if (photos.length > 1)
+          PositionedDirectional(
+            bottom: AppSpacing.md,
+            start: 0,
+            end: 0,
+            child: ExcludeSemantics(
+              // On its own dark pill, so the dots show on light photos too.
+              child: Center(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Colors.black38,
+                    borderRadius: BorderRadius.circular(AppRadii.pill),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.xxs),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var i = 0; i < photos.length; i++)
+                          Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 3),
+                            width: i == _page ? AppSpacing.md : AppSpacing.xs,
+                            height: AppSpacing.xs,
+                            decoration: BoxDecoration(
+                              color: i == _page ? Colors.white : Colors.white60,
+                              borderRadius: BorderRadius.circular(AppRadii.pill),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
       ],
-      flexibleSpace: FlexibleSpaceBar(
-        background: photos.isEmpty
-            ? const NetworkPhoto(url: null)
-            : Stack(
-                fit: StackFit.expand,
-                children: [
-                  PageView.builder(
-                    itemCount: photos.length,
-                    onPageChanged: (page) => setState(() => _page = page),
-                    itemBuilder: (context, index) {
-                      final image = GestureDetector(
-                        onTap: () => widget.onOpen(index),
-                        child: NetworkPhoto(url: photos[index].mediumUrl, decodeWidth: width),
-                      );
-                      return index == 0
-                          ? Hero(tag: itemHeroTag(widget.item.id), child: image)
-                          : image;
-                    },
-                  ),
-                  if (photos.length > 1)
-                    PositionedDirectional(
-                      bottom: AppSpacing.md,
-                      start: 0,
-                      end: 0,
-                      child: ExcludeSemantics(
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            for (var i = 0; i < photos.length; i++)
-                              Container(
-                                margin: const EdgeInsets.symmetric(horizontal: 3),
-                                width: i == _page ? AppSpacing.md : AppSpacing.xs,
-                                height: AppSpacing.xs,
-                                decoration: BoxDecoration(
-                                  color: i == _page ? Colors.white : Colors.white60,
-                                  borderRadius: BorderRadius.circular(AppRadii.pill),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-      ),
     );
   }
 }

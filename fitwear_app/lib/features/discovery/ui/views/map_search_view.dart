@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:fit_wear/core/config/app_constants.dart';
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/core/widgets/network_photo.dart';
 import 'package:fit_wear/features/discovery/domain/models/discovery_models.dart';
@@ -96,11 +97,14 @@ class _MapSearchViewState extends State<MapSearchView> {
                 top: AppSpacing.sm,
                 start: AppSpacing.md,
                 end: AppSpacing.md,
-                child: _Banner(
-                  text: state.markers.isEmpty && !state.isRefreshing
-                      ? l10n.mapEmptyHere
-                      : l10n.mapApproximate,
-                  busy: state.isRefreshing,
+                child: CenteredContent(
+                  maxWidth: Breakpoints.narrowContentWidth,
+                  child: _Banner(
+                    text: state.markers.isEmpty && !state.isRefreshing
+                        ? l10n.mapEmptyHere
+                        : l10n.mapApproximate,
+                    busy: state.isRefreshing,
+                  ),
                 ),
               ),
               if (state.selected != null)
@@ -109,9 +113,12 @@ class _MapSearchViewState extends State<MapSearchView> {
                   start: AppSpacing.md,
                   end: AppSpacing.md,
                   child: SafeArea(
-                    child: _SelectedCard(
-                      marker: state.selected!,
-                      onTap: () => widget.onOpenItem(context, state.selected!.id),
+                    child: CenteredContent(
+                      maxWidth: Breakpoints.narrowContentWidth,
+                      child: _SelectedCard(
+                        marker: state.selected!,
+                        onTap: () => widget.onOpenItem(context, state.selected!.id),
+                      ),
                     ),
                   ),
                 ),

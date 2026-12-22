@@ -2,6 +2,7 @@ import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/l10n/label_helpers.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/core/widgets/state_views.dart';
@@ -43,7 +44,7 @@ class MySizesView extends StatelessWidget {
                 height: AppSizes.minTapTarget + AppSpacing.md,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                  padding: EdgeInsets.symmetric(horizontal: context.pageGutter()),
                   children: [
                     for (final audience in Audiences.all)
                       Padding(
@@ -63,7 +64,7 @@ class MySizesView extends StatelessWidget {
               ),
               Expanded(
                 child: ListView(
-                  padding: const EdgeInsets.all(AppSpacing.md),
+                  padding: context.pagePadding(),
                   children: [
                     Text(
                       l10n.mySizesHelp,
@@ -94,15 +95,11 @@ class MySizesView extends StatelessWidget {
                   ],
                 ),
               ),
-              SafeArea(
-                top: false,
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  child: AppButton(
-                    label: l10n.save,
-                    isLoading: state.isSaving,
-                    onPressed: state.hasChanges ? viewModel.save : null,
-                  ),
+              BottomActionBar(
+                child: AppButton(
+                  label: l10n.save,
+                  isLoading: state.isSaving,
+                  onPressed: state.hasChanges ? viewModel.save : null,
                 ),
               ),
             ],

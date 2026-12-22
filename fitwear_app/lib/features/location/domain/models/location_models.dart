@@ -7,6 +7,13 @@ class GeoPoint extends Equatable {
   final double latitude;
   final double longitude;
 
+  /// About 2 metres. The map reports back slightly rounded coordinates after a camera move.
+  static const _sameSpotDegrees = 0.00002;
+
+  bool isSameSpotAs(GeoPoint other) =>
+      (latitude - other.latitude).abs() < _sameSpotDegrees &&
+      (longitude - other.longitude).abs() < _sameSpotDegrees;
+
   @override
   List<Object?> get props => [latitude, longitude];
 }
@@ -36,6 +43,17 @@ class PickedLocation extends Equatable {
 
   @override
   List<Object?> get props => [point, area, address, city];
+}
+
+/// Where to start the map, and places worth picking around it.
+class PlaceIdeas extends Equatable {
+  const PlaceIdeas({this.center, this.places = const []});
+
+  final GeoPoint? center;
+  final List<PickedLocation> places;
+
+  @override
+  List<Object?> get props => [center, places];
 }
 
 enum LocationAccess { granted, denied, deniedForever, serviceDisabled }

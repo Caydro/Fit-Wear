@@ -1,6 +1,7 @@
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/money_format.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_text_field.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/listing/ui/view_models/listing_editor_view_model.dart';
@@ -34,7 +35,7 @@ class DealStep extends StatelessWidget {
     String? error(String field) => editorFieldError(l10n, state, EditorStep.deal, field);
 
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: context.pagePadding(),
       children: [
         EditorSection(
           title: l10n.dealTitle,

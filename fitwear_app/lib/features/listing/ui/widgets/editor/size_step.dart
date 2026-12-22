@@ -1,5 +1,6 @@
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/state_views.dart';
 import 'package:fit_wear/features/catalog/domain/models/catalog_models.dart';
 import 'package:fit_wear/features/listing/ui/view_models/listing_editor_view_model.dart';
@@ -42,7 +43,7 @@ class _SizeStepState extends State<SizeStep> {
         systems.where((s) => s.code == _systemCode).firstOrNull ?? selectedSystem ?? systems.first;
 
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: context.pagePadding(),
       children: [
         if (systems.length > 1) ...[
           SegmentedButton<String>(

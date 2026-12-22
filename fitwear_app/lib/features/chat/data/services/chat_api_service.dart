@@ -38,6 +38,27 @@ class ChatApiService {
 
   Future<void> typing(String id) => _client.post('/conversations/$id/typing');
 
+  Future<Map<String, dynamic>> meetingIdeas(String id) async =>
+      (await _client.get('/conversations/$id/meeting-places/suggestions')).dataAsMap;
+
+  Future<Map<String, dynamic>> proposeMeeting(
+    String id, {
+    required double latitude,
+    required double longitude,
+    required String idempotencyKey,
+    String? name,
+  }) async => (await _client.post(
+    '/conversations/$id/meeting-places',
+    data: {'latitude': latitude, 'longitude': longitude, 'name': ?name},
+    idempotencyKey: idempotencyKey,
+  )).dataAsMap;
+
+  Future<Map<String, dynamic>> acceptMeeting(String id, String placeId) async =>
+      (await _client.post('/conversations/$id/meeting-places/$placeId/accept')).dataAsMap;
+
+  Future<Map<String, dynamic>> closeMeeting(String id, String placeId) async =>
+      (await _client.delete('/conversations/$id/meeting-places/$placeId')).dataAsMap;
+
   Future<int> unread() async =>
       ((await _client.get('/conversations/unread')).dataAsMap['unread'] as num).toInt();
 

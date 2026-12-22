@@ -16,4 +16,10 @@ void main() {
     expect(formatMoney(45000, 'EGP', 'en'), isNot(contains('.00')));
     expect(formatMoney(45050, 'EGP', 'en'), contains('450.50'));
   });
+
+  test('Arabic prices use the Arabic pound sign', () {
+    final text = formatMoney(45000, 'EGP', 'ar');
+    expect(text, contains('ج.م.'));
+    expect(text, isNot(contains('£')));
+  });
 }

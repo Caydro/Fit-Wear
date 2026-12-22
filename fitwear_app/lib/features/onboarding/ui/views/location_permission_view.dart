@@ -1,6 +1,7 @@
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/router/app_router.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
+import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
 import 'package:fit_wear/core/widgets/state_views.dart';
 import 'package:fit_wear/features/onboarding/ui/view_models/location_permission_view_model.dart';
@@ -39,20 +40,23 @@ class LocationPermissionView extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Column(
-                  children: [
-                    AppButton(
-                      label: l10n.allowLocation,
-                      isLoading: state.step == PermissionStep.requesting,
-                      onPressed: viewModel.allow,
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    AppButton(
-                      label: l10n.chooseCityInstead,
-                      variant: AppButtonVariant.text,
-                      onPressed: viewModel.chooseCityInstead,
-                    ),
-                  ],
+                child: CenteredContent(
+                  maxWidth: Breakpoints.narrowContentWidth,
+                  child: Column(
+                    children: [
+                      AppButton(
+                        label: l10n.allowLocation,
+                        isLoading: state.step == PermissionStep.requesting,
+                        onPressed: viewModel.allow,
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      AppButton(
+                        label: l10n.chooseCityInstead,
+                        variant: AppButtonVariant.text,
+                        onPressed: viewModel.chooseCityInstead,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
