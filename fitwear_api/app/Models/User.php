@@ -2,8 +2,12 @@
 
 namespace App\Models;
 
+use App\Enums\UserRole;
 use App\Enums\UserStatus;
 use Database\Factories\UserFactory;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasName;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -23,7 +27,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 #[Fillable(['name', 'email', 'phone_e164', 'password', 'locale'])]
 #[Hidden(['id', 'password', 'remember_token'])]
-class User extends Authenticatable implements HasMedia
+class User extends Authenticatable implements FilamentUser, HasMedia, HasName
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, InteractsWithMedia, Notifiable, SoftDeletes;
@@ -35,6 +39,7 @@ class User extends Authenticatable implements HasMedia
      */
     protected $attributes = [
         'status' => 'active',
+        'role' => 'member',
         'locale' => 'ar',
     ];
 
@@ -72,6 +77,24 @@ class User extends Authenticatable implements HasMedia
     /**
      * The profile row, created on first use.
      */
+    /**
+     * Only staff who can sign in open the admin panel.
+     */
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->role->isStaff() && $this->status->canAuthenticate() && $this->password !== null;
+    }
+
+    public function getFilamentName(): string
+    {
+        return $this->name ?? $this->email ?? 'Staff';
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === UserRole::Admin;
+    }
+
     public function ensureProfile(): UserProfile
     {
         return $this->profile ?? $this->profile()->create();
@@ -233,6 +256,7 @@ class User extends Authenticatable implements HasMedia
             'last_seen_at' => 'datetime',
             'password' => 'hashed',
             'status' => UserStatus::class,
+            'role' => UserRole::class,
         ];
     }
 }

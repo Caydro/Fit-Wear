@@ -38,6 +38,7 @@ use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\Money\PaymentController;
 use App\Http\Controllers\Api\V1\Money\WalletController;
 use App\Http\Controllers\Api\V1\Places\PlaceController;
+use App\Http\Controllers\Api\V1\Safety\ReportController;
 use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Controllers\Api\V1\Users\BlockController;
 use App\Http\Controllers\Api\V1\Users\UserReviewController;
@@ -159,6 +160,7 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
         Route::post('conversations/{conversation}/typing', [ConversationController::class, 'typing'])->middleware('throttle:typing')->name('conversations.typing');
 
         // Safety.
+        Route::post('reports', [ReportController::class, 'store'])->middleware('throttle:reports')->name('reports.store');
         Route::get('me/blocks', [BlockController::class, 'index'])->name('me.blocks.index');
         Route::post('users/{user}/block', [BlockController::class, 'store'])->name('users.block');
         Route::delete('users/{user}/block', [BlockController::class, 'destroy'])->name('users.unblock');

@@ -807,6 +807,11 @@ RouteBase get $mainShellRoute => StatefulShellRouteData.$route(
               factory: $InvoicesRoute._fromState,
             ),
             GoRouteData.$route(
+              path: 'blocked',
+              hasOverriddenOnExit: false,
+              factory: $BlockedRoute._fromState,
+            ),
+            GoRouteData.$route(
               path: 'sizes',
               hasOverriddenOnExit: false,
               factory: $MySizesRoute._fromState,
@@ -1024,6 +1029,25 @@ mixin $InvoicesRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/profile/invoices');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $BlockedRoute on GoRouteData {
+  static BlockedRoute _fromState(GoRouterState state) => const BlockedRoute();
+
+  @override
+  String get location => GoRouteData.$location('/profile/blocked');
 
   @override
   void go(BuildContext context) => context.go(location);

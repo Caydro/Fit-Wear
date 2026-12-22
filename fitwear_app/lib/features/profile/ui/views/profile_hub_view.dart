@@ -224,6 +224,11 @@ class _CommonSections extends StatelessWidget {
           onTap: () => const SettingsRoute().push<void>(context),
         ),
         SectionTile(
+          icon: Icons.block_rounded,
+          title: l10n.blockedMembers,
+          onTap: () => const BlockedRoute().push<void>(context),
+        ),
+        SectionTile(
           icon: Icons.description_outlined,
           title: l10n.termsOfUse,
           onTap: () => const LegalRoute(slug: 'terms').push<void>(context),

@@ -13,3 +13,4 @@ Schedule::call(function (): void {
 
 Schedule::command('saved-searches:alert')->hourly()->withoutOverlapping();
 Schedule::command('deals:process')->everyFifteenMinutes()->withoutOverlapping();
+Schedule::command('ledger:reconcile')->dailyAt('03:00')->withoutOverlapping();

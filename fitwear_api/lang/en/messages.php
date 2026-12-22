@@ -202,4 +202,9 @@ return [
         'split_amount' => 'The refund must be more than zero and less than the held amount.',
         'bad_outcome' => 'Unknown decision.',
     ],
+
+    'reports' => [
+        'thanks' => 'Thanks for telling us. Our team will look at it.',
+        'self' => 'You cannot report yourself or your own content.',
+    ],
 ];

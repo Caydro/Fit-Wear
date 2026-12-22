@@ -121,6 +121,7 @@ import 'package:fit_wear/features/profile/ui/view_models/edit_profile_view_model
     as _i847;
 import 'package:fit_wear/features/profile/ui/view_models/my_sizes_view_model.dart'
     as _i516;
+import 'package:fit_wear/features/safety/safety.dart' as _i952;
 import 'package:fit_wear/features/settings/data/repositories/settings_repository_impl.dart'
     as _i625;
 import 'package:fit_wear/features/settings/domain/repositories/settings_repository.dart'
@@ -225,6 +226,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i361.Dio>(),
         gh<_i162.SingleFlight>(),
         gh<_i355.ConnectivityService>(),
+      ),
+    );
+    gh.lazySingleton<_i952.SafetyRepository>(
+      () => _i952.SafetyRepositoryImpl(
+        gh<_i202.ApiClient>(),
+        gh<_i145.ErrorMapper>(),
       ),
     );
     gh.lazySingleton<_i685.RealtimeAuthorizer>(

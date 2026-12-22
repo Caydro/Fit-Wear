@@ -2176,4 +2176,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoiceCommission => 'Commission invoice';
+
+  @override
+  String get report => 'Report';
+
+  @override
+  String get reportTitle => 'What\'s wrong?';
+
+  @override
+  String get reportFakeItem => 'Fake or counterfeit';
+
+  @override
+  String get reportWrongDetails => 'Wrong size or condition';
+
+  @override
+  String get reportScam => 'Scam';
+
+  @override
+  String get reportOffensive => 'Offensive';
+
+  @override
+  String get reportProhibited => 'Prohibited item';
+
+  @override
+  String get reportSpam => 'Spam';
+
+  @override
+  String get reportOther => 'Something else';
+
+  @override
+  String get reportDetailsHint => 'Anything that helps our team (optional)';
+
+  @override
+  String get reportSend => 'Send report';
+
+  @override
+  String get reportThanks => 'Thanks for telling us. Our team will look at it.';
+
+  @override
+  String get blockedMembers => 'Blocked members';
+
+  @override
+  String get blockedEmpty => 'You haven\'t blocked anyone';
+
+  @override
+  String get moderationPending => 'Our team is checking this listing. It goes live once approved.';
+
+  @override
+  String get moderationHidden => 'This listing is hidden by our team.';
+
+  @override
+  String get moderationHiddenReported =>
+      'Several members reported this listing. It\'s hidden while our team checks it.';
+
+  @override
+  String moderationHiddenReason(String reason) {
+    return 'Hidden by our team: $reason';
+  }
 }

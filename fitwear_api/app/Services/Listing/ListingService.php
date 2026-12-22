@@ -7,6 +7,7 @@ use App\Exceptions\ApiException;
 use App\Models\Category;
 use App\Models\Item;
 use App\Models\User;
+use App\Services\Admin\ModerationService;
 use App\Services\Geo\NearestCityResolver;
 use App\Services\Geo\PublicLocation;
 use App\Services\Legal\ConsentService;
@@ -36,6 +37,7 @@ class ListingService
         private PublicLocation $publicLocation,
         private NearestCityResolver $cities,
         private ConsentService $consents,
+        private ModerationService $moderation,
     ) {}
 
     /**
@@ -96,9 +98,13 @@ class ListingService
 
         $this->assertComplete($item);
 
+        // New accounts' listings with red flags wait for a moderator instead of going live.
+        $hold = $item->status === ItemStatus::Draft ? $this->moderation->holdReason($item, $owner) : null;
+
         $item->forceFill([
-            'status' => ItemStatus::Active,
-            'published_at' => $item->published_at ?? now(),
+            'status' => $hold === null ? ItemStatus::Active : ItemStatus::PendingReview,
+            'moderation_note' => $hold,
+            'published_at' => $hold === null ? ($item->published_at ?? now()) : $item->published_at,
         ])->save();
 
         return $item;
@@ -122,7 +128,11 @@ class ListingService
                 ->format('jpg')
                 ->save($cleanPath);
 
-            return $item->addMedia($cleanPath)->usingFileName('photo.jpg')->toMediaCollection('photos');
+            return $item->addMedia($cleanPath)
+                ->usingFileName('photo.jpg')
+                // Hash of the original upload: the same photo listed by someone else is a red flag.
+                ->withCustomProperties(['sha256' => hash_file('sha256', $file->getRealPath())])
+                ->toMediaCollection('photos');
         } finally {
             if (is_file($cleanPath)) {
                 @unlink($cleanPath);

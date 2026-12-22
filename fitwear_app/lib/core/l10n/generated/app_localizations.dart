@@ -4094,6 +4094,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Commission invoice'**
   String get invoiceCommission;
+
+  /// No description provided for @report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get report;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s wrong?'**
+  String get reportTitle;
+
+  /// No description provided for @reportFakeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake or counterfeit'**
+  String get reportFakeItem;
+
+  /// No description provided for @reportWrongDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong size or condition'**
+  String get reportWrongDetails;
+
+  /// No description provided for @reportScam.
+  ///
+  /// In en, this message translates to:
+  /// **'Scam'**
+  String get reportScam;
+
+  /// No description provided for @reportOffensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive'**
+  String get reportOffensive;
+
+  /// No description provided for @reportProhibited.
+  ///
+  /// In en, this message translates to:
+  /// **'Prohibited item'**
+  String get reportProhibited;
+
+  /// No description provided for @reportSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get reportSpam;
+
+  /// No description provided for @reportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportOther;
+
+  /// No description provided for @reportDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything that helps our team (optional)'**
+  String get reportDetailsHint;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get reportSend;
+
+  /// No description provided for @reportThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for telling us. Our team will look at it.'**
+  String get reportThanks;
+
+  /// No description provided for @blockedMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked members'**
+  String get blockedMembers;
+
+  /// No description provided for @blockedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t blocked anyone'**
+  String get blockedEmpty;
+
+  /// No description provided for @moderationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team is checking this listing. It goes live once approved.'**
+  String get moderationPending;
+
+  /// No description provided for @moderationHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'This listing is hidden by our team.'**
+  String get moderationHidden;
+
+  /// No description provided for @moderationHiddenReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Several members reported this listing. It\'s hidden while our team checks it.'**
+  String get moderationHiddenReported;
+
+  /// No description provided for @moderationHiddenReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden by our team: {reason}'**
+  String moderationHiddenReason(String reason);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

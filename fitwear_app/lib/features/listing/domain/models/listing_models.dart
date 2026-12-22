@@ -217,6 +217,7 @@ class ItemDetails extends Equatable {
     this.publishedAt,
     this.missingFields = const {},
     this.isFavorite = false,
+    this.moderationNote,
   });
 
   final String id;
@@ -269,6 +270,9 @@ class ItemDetails extends Equatable {
   final Map<String, String> missingFields;
   final bool isFavorite;
 
+  /// Owner only: why the item waits for review or was hidden.
+  final String? moderationNote;
+
   String? get displayBrand => brandName ?? brandOther;
 
   @override
@@ -311,6 +315,8 @@ class ItemDetails extends Equatable {
     favoritesCount,
     publishedAt,
     missingFields,
+    isFavorite,
+    moderationNote,
   ];
 }
 

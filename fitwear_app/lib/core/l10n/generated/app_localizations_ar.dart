@@ -2177,4 +2177,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get invoiceCommission => 'فاتورة عمولة';
+
+  @override
+  String get report => 'إبلاغ';
+
+  @override
+  String get reportTitle => 'ما المشكلة؟';
+
+  @override
+  String get reportFakeItem => 'مزيفة أو مقلدة';
+
+  @override
+  String get reportWrongDetails => 'مقاس أو حالة غير صحيحة';
+
+  @override
+  String get reportScam => 'احتيال';
+
+  @override
+  String get reportOffensive => 'مسيء';
+
+  @override
+  String get reportProhibited => 'قطعة محظورة';
+
+  @override
+  String get reportSpam => 'رسائل مزعجة';
+
+  @override
+  String get reportOther => 'شيء آخر';
+
+  @override
+  String get reportDetailsHint => 'أي تفاصيل تساعد فريقنا (اختياري)';
+
+  @override
+  String get reportSend => 'إرسال البلاغ';
+
+  @override
+  String get reportThanks => 'شكرًا لإبلاغنا. سيراجع فريقنا الأمر.';
+
+  @override
+  String get blockedMembers => 'الأعضاء المحظورون';
+
+  @override
+  String get blockedEmpty => 'لم تحظر أحدًا';
+
+  @override
+  String get moderationPending => 'يراجع فريقنا هذا الإعلان. سيظهر بعد الموافقة.';
+
+  @override
+  String get moderationHidden => 'أخفى فريقنا هذا الإعلان.';
+
+  @override
+  String get moderationHiddenReported =>
+      'أبلغ عدة أعضاء عن هذا الإعلان. هو مخفي حتى يراجعه فريقنا.';
+
+  @override
+  String moderationHiddenReason(String reason) {
+    return 'أخفاه فريقنا: $reason';
+  }
 }

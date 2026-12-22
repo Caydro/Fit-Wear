@@ -11,6 +11,7 @@ import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/listing/ui/view_models/item_details_view_model.dart';
 import 'package:fit_wear/features/listing/ui/widgets/item_card_tile.dart';
 import 'package:fit_wear/features/listing/ui/widgets/listing_labels.dart';
+import 'package:fit_wear/features/safety/safety.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -30,7 +31,11 @@ class ItemDetailsView extends StatelessWidget {
     this.favoriteAction,
     this.footer,
     this.onMessage,
+    this.onReport,
   });
+
+  /// Report someone else's item.
+  final void Function(BuildContext context, ItemDetails item)? onReport;
 
   /// "Message" for other people's items; opens the chat with the owner.
   final void Function(BuildContext context, ItemDetails item)? onMessage;
@@ -85,6 +90,9 @@ class ItemDetailsView extends StatelessWidget {
                   favorite: !item.isOwner && item.status == ItemStatus.active
                       ? favoriteAction?.call(item)
                       : null,
+                  onReport: item.isOwner || onReport == null
+                      ? null
+                      : () => onReport!(context, item),
                   onShare: () => onShare(item),
                   onOpen: (i) => onOpenGallery(context, item.photos, i),
                 ),
@@ -119,6 +127,7 @@ class ItemDetailsView extends StatelessWidget {
 
   List<Widget> _content(BuildContext context, ItemDetails item) {
     final l10n = context.l10n;
+    final moderation = item.isOwner ? moderationText(l10n, item.status, item.moderationNote) : null;
     final language = Localizations.localeOf(context).languageCode;
     final colors = context.colors;
     final text = context.textStyles;
@@ -144,6 +153,11 @@ class ItemDetailsView extends StatelessWidget {
         ),
     ];
     return [
+      if (moderation != null)
+        Card(
+          color: context.colors.tertiaryContainer,
+          child: ListTile(leading: const Icon(Icons.policy_outlined), title: Text(moderation)),
+        ),
       if (item.isOwner && item.status != ItemStatus.active) _StatusBanner(item: item),
       if (price.isNotEmpty)
         Text(
@@ -274,7 +288,15 @@ extension on String {
 }
 
 class _Gallery extends StatefulWidget {
-  const _Gallery({required this.item, required this.onShare, required this.onOpen, this.favorite});
+  const _Gallery({
+    required this.item,
+    required this.onShare,
+    required this.onOpen,
+    this.favorite,
+    this.onReport,
+  });
+
+  final VoidCallback? onReport;
 
   final ItemDetails item;
   final Widget? favorite;
@@ -297,6 +319,12 @@ class _GalleryState extends State<_Gallery> {
       expandedHeight: width * 1.1,
       actions: [
         ?widget.favorite,
+        if (widget.onReport != null)
+          IconButton(
+            tooltip: context.l10n.report,
+            icon: const Icon(Icons.flag_outlined),
+            onPressed: widget.onReport,
+          ),
         if (widget.item.status == ItemStatus.active)
           IconButton(
             tooltip: context.l10n.share,

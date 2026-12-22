@@ -27,7 +27,11 @@ class ChatView extends StatefulWidget {
     required this.onOpenDeal,
     required this.onOpenPhoto,
     super.key,
+    this.onReportMember,
   });
+
+  /// Report the other member of this chat.
+  final void Function(BuildContext context, String userId)? onReportMember;
 
   final String? myUserId;
   final ImagePickerService picker;
@@ -139,10 +143,13 @@ class _ChatViewState extends State<ChatView> {
                 PopupMenuButton<String>(
                   onSelected: (value) => switch (value) {
                     'item' => widget.onOpenItem(context, conversation.item),
+                    'report' => widget.onReportMember?.call(context, conversation.otherParty.id),
                     _ => unawaited(_toggleBlock(conversation)),
                   },
                   itemBuilder: (_) => [
                     PopupMenuItem(value: 'item', child: Text(l10n.viewItem)),
+                    if (widget.onReportMember != null)
+                      PopupMenuItem(value: 'report', child: Text(l10n.report)),
                     PopupMenuItem(
                       value: 'block',
                       child: Text(conversation.isBlocked ? l10n.unblock : l10n.block),

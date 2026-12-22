@@ -116,6 +116,7 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('messages', fn (Request $request) => Limit::perMinute(40)->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
         RateLimiter::for('typing', fn (Request $request) => Limit::perMinute(20)->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
 
+        RateLimiter::for('reports', fn (Request $request) => Limit::perHour(20)->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
         RateLimiter::for('payouts', fn (Request $request) => Limit::perHour(5)->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
         RateLimiter::for('webhooks', fn (Request $request) => Limit::perMinute(300)->by($request->ip()));
 

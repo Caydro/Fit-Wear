@@ -1161,5 +1161,30 @@
   "invoicesTitle": "Receipts and invoices",
   "invoicesEmpty": "No receipts yet",
   "invoiceReceipt": "Payment receipt",
-  "invoiceCommission": "Commission invoice"
+  "invoiceCommission": "Commission invoice",
+  "report": "Report",
+  "reportTitle": "What's wrong?",
+  "reportFakeItem": "Fake or counterfeit",
+  "reportWrongDetails": "Wrong size or condition",
+  "reportScam": "Scam",
+  "reportOffensive": "Offensive",
+  "reportProhibited": "Prohibited item",
+  "reportSpam": "Spam",
+  "reportOther": "Something else",
+  "reportDetailsHint": "Anything that helps our team (optional)",
+  "reportSend": "Send report",
+  "reportThanks": "Thanks for telling us. Our team will look at it.",
+  "blockedMembers": "Blocked members",
+  "blockedEmpty": "You haven't blocked anyone",
+  "moderationPending": "Our team is checking this listing. It goes live once approved.",
+  "moderationHidden": "This listing is hidden by our team.",
+  "moderationHiddenReported": "Several members reported this listing. It's hidden while our team checks it.",
+  "moderationHiddenReason": "Hidden by our team: {reason}",
+  "@moderationHiddenReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }

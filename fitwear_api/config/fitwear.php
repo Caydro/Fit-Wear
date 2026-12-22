@@ -75,6 +75,18 @@ return [
         'message_max' => 2000,
     ],
 
+    'moderation' => [
+        // Accounts younger than this get automatic checks on every new listing.
+        'new_account_days' => (int) env('FITWEAR_MODERATION_NEW_ACCOUNT_DAYS', 7),
+        // Distinct members reporting one item before it is hidden for review.
+        'auto_hide_reports' => (int) env('FITWEAR_AUTO_HIDE_REPORTS', 3),
+        // Words that hold a listing for review (both languages). Extend in production.
+        'banned_words' => array_values(array_filter(array_map('trim', explode(',', (string) env(
+            'FITWEAR_BANNED_WORDS',
+            'replica,fake brand,first copy,كوبي,تقليد'
+        ))))),
+    ],
+
     'payments' => [
         // fake: local checkout page (development and tests). paymob: Paymob Egypt.
         'gateway' => env('PAYMENTS_GATEWAY', 'fake'),

@@ -40,6 +40,9 @@ Laravel 13 REST API for **FitWear, Clothes Exchange**. The Flutter app is in `..
 | `PAYMOB_INTEGRATION_IDS` | empty | Comma-separated integration IDs offered at checkout |
 | `PAYMENTS_FALLBACK_EMAIL` | payments@fitwear.app | Sent to Paymob for members without an email |
 | `PAYOUTS_MANUAL_COUNT` | 3 | A member's first payouts wait for admin approval |
+| `FITWEAR_BANNED_WORDS` | replica,... | Comma-separated words that hold a new account's listing for review |
+| `FITWEAR_MODERATION_NEW_ACCOUNT_DAYS` | 7 | Accounts younger than this get automatic listing checks |
+| `FITWEAR_AUTO_HIDE_REPORTS` | 3 | Distinct reporters before an item is hidden for review |
 | `MAIL_MAILER` | log | Password reset codes go to `storage/logs/laravel.log` while this is `log` |
 
 All other tunables are in `config/fitwear.php`. Fees and feature flags live in the database (`fee_settings`, `app_settings`).
@@ -69,9 +72,14 @@ Money: `POST /deals/{id}/pay` (hosted checkout link), `POST /deals/{id}/dispute`
 
 Run `php artisan storage:link` once so profile photos are served from `public/storage`.
 
+## Admin panel
+
+Filament at `/admin`. Create the first admin with `php artisan staff:create you@example.com "Name" --role=admin` (prints a one-time password). Moderators (`--role=moderator`) handle members, items and reports; admins also handle money, fees and settings. Every action is written to the audit log.
+
 ## Notes
 
 - The scheduler sends saved-search alerts hourly and expires offers every 15 minutes: run `php artisan schedule:work` locally.
+- Ledger reconciliation runs daily at 03:00 (`php artisan ledger:reconcile`).
 - Realtime chat: `php artisan reverb:start`. Without it the app still works and refreshes chats every 15 seconds.
 - Switching to Meilisearch: set the env vars, then `php artisan scout:sync-index-settings` and `php artisan scout:import "App\Models\Item"`.
 - Horizon needs `pcntl`, which Windows lacks: run `php artisan queue:work` locally.

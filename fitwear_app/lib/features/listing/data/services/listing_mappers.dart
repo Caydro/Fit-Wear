@@ -115,6 +115,7 @@ abstract final class ListingMappers {
           ? null
           : DateTime.parse(json['published_at'] as String),
       isFavorite: json['is_favorite'] as bool? ?? false,
+      moderationNote: json['moderation_note'] as String?,
       missingFields: missing is Map
           ? {for (final e in missing.entries) '${e.key}': '${e.value}'}
           : const {},

@@ -15,7 +15,10 @@ import 'package:material_ui/material_ui.dart';
 
 /// S24: another member's profile and their live listings.
 class SellerProfileView extends StatelessWidget {
-  const SellerProfileView({required this.onOpenItem, super.key, this.onOpenReviews});
+  const SellerProfileView({required this.onOpenItem, super.key, this.onOpenReviews, this.onReport});
+
+  /// Report this member.
+  final void Function(BuildContext context)? onReport;
 
   final void Function(BuildContext context, ItemCard item) onOpenItem;
 
@@ -28,7 +31,17 @@ class SellerProfileView extends StatelessWidget {
     final profile = context.watch<SellerProfileViewModel>().state;
     final items = context.read<SellerItemsViewModel>();
     return Scaffold(
-      appBar: AppBar(title: Text(profile.seller?.name ?? '')),
+      appBar: AppBar(
+        title: Text(profile.seller?.name ?? ''),
+        actions: [
+          if (onReport != null)
+            IconButton(
+              tooltip: context.l10n.report,
+              icon: const Icon(Icons.flag_outlined),
+              onPressed: () => onReport!(context),
+            ),
+        ],
+      ),
       body: BlocBuilder<SellerItemsViewModel, PagedState<ItemCard>>(
         builder: (context, state) => PagedItemGrid<ItemCard>(
           state: state,

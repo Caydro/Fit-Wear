@@ -101,6 +101,7 @@ import 'package:fit_wear/features/profile/ui/views/edit_profile_view.dart';
 import 'package:fit_wear/features/profile/ui/views/legal_view.dart';
 import 'package:fit_wear/features/profile/ui/views/my_sizes_view.dart';
 import 'package:fit_wear/features/profile/ui/views/profile_hub_view.dart';
+import 'package:fit_wear/features/safety/safety.dart';
 import 'package:fit_wear/features/settings/ui/views/settings_view.dart';
 import 'package:fit_wear/features/wallet/data/wallet_repository.dart';
 import 'package:fit_wear/features/wallet/domain/wallet_models.dart';
@@ -135,6 +136,7 @@ String? authRedirect(String location, AppUser? user) {
     '/profile/listings',
     '/profile/wallet',
     '/profile/invoices',
+    '/profile/blocked',
     '/auth/complete-profile',
     '/favorites',
     '/saved-searches',
@@ -475,6 +477,12 @@ class ItemDetailsRoute extends GoRouteData with $ItemDetailsRoute {
         }.name,
       ).push<void>(context),
       onMessage: (context, item) => ItemChatRoute(id: item.id).push<void>(context),
+      onReport: (context, item) => reportFlow(
+        context,
+        safety: getIt<SafetyRepository>(),
+        target: ReportTarget.item,
+        id: item.id,
+      ),
       onDeleted: (context) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(context.l10n.listingDeleted)));
@@ -524,6 +532,12 @@ Widget _chat({String? conversationId, String? itemId}) => BlocProvider(
     picker: getIt<ImagePickerService>(),
     onOpenItem: _openItem,
     onOpenDeal: (context, dealId) => DealDetailsRoute(id: dealId).push<void>(context),
+    onReportMember: (context, userId) => reportFlow(
+      context,
+      safety: getIt<SafetyRepository>(),
+      target: ReportTarget.user,
+      id: userId,
+    ),
     onOpenPhoto: (context, url) => Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (_) => PhotoGalleryView(
@@ -718,6 +732,8 @@ class SellerRoute extends GoRouteData with $SellerRoute {
     child: SellerProfileView(
       onOpenItem: (context, item) => ItemDetailsRoute(id: item.id).push<void>(context),
       onOpenReviews: (context) => SellerReviewsRoute(id: id).push<void>(context),
+      onReport: (context) =>
+          reportFlow(context, safety: getIt<SafetyRepository>(), target: ReportTarget.user, id: id),
     ),
   );
 }
@@ -757,6 +773,7 @@ class SellerReviewsRoute extends GoRouteData with $SellerReviewsRoute {
               routes: [TypedGoRoute<PayoutRoute>(path: 'withdraw')],
             ),
             TypedGoRoute<InvoicesRoute>(path: 'invoices'),
+            TypedGoRoute<BlockedRoute>(path: 'blocked'),
             TypedGoRoute<MySizesRoute>(path: 'sizes'),
             TypedGoRoute<AddressesRoute>(
               path: 'places',
@@ -1034,6 +1051,20 @@ class PayoutRoute extends GoRouteData with $PayoutRoute {
       child: PayoutFormView(onDone: (context) => context.pop(true)),
     );
   }
+}
+
+class BlockedRoute extends GoRouteData with $BlockedRoute {
+  const BlockedRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => BlocProvider(
+    create: (_) {
+      final viewModel = BlockedViewModel(getIt<SafetyRepository>());
+      unawaited(viewModel.load());
+      return viewModel;
+    },
+    child: const BlockedView(),
+  );
 }
 
 class InvoicesRoute extends GoRouteData with $InvoicesRoute {

@@ -90,6 +90,8 @@ class ItemResource extends JsonResource
             'favorites_count' => $this->favorites_count,
             'published_at' => $this->published_at?->toIso8601String(),
             'created_at' => $this->created_at?->toIso8601String(),
+            // Why a moderator is holding or hid the item; only its owner sees it.
+            'moderation_note' => $this->when($isOwner, $this->moderation_note),
             'missing_fields' => $this->when($isOwner && $this->missingFields !== null, fn () => (object) $this->missingFields),
         ];
     }
