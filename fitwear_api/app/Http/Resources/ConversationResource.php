@@ -34,7 +34,9 @@ class ConversationResource extends JsonResource
             'last_message' => $this->whenLoaded('latestMessage', fn () => $this->latestMessage === null
                 ? null
                 : (new MessageResource($this->latestMessage->setRelation('conversation', $this->resource)))->resolve($request)),
-            'unread_count' => $chat->unreadCountFor($this->resource, $viewer),
+            'unread_count' => isset($this->resource->unread_count)
+                ? (int) $this->resource->unread_count
+                : $chat->unreadCountFor($this->resource, $viewer),
             'other_read_at' => $otherReadAt?->toIso8601String(),
             'contact_unlocked' => $this->contact_unlocked_at !== null,
             'open_deal' => $this->openDealSummary(),

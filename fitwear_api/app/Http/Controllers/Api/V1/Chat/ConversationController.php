@@ -30,6 +30,7 @@ class ConversationController extends Controller
         $user = $request->user();
 
         $page = Conversation::query()
+            ->withUnreadFor($user)
             ->with(self::RELATIONS)
             ->where(fn ($q) => $q->where('buyer_id', $user->id)->orWhere('seller_id', $user->id))
             ->whereNotNull('last_message_at')
@@ -134,11 +135,12 @@ class ConversationController extends Controller
     public function unread(Request $request): JsonResponse
     {
         $user = $request->user();
-        $total = Conversation::query()
+        $total = (int) Conversation::query()
+            ->withUnreadFor($user)
             ->where(fn ($q) => $q->where('buyer_id', $user->id)->orWhere('seller_id', $user->id))
             ->whereNotNull('last_message_at')
             ->get()
-            ->sum(fn (Conversation $conversation): int => $this->chat->unreadCountFor($conversation, $user));
+            ->sum('unread_count');
 
         return ApiResponse::success(['unread' => $total]);
     }

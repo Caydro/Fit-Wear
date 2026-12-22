@@ -232,7 +232,9 @@ class _Header extends StatelessWidget {
             ],
           ),
         ),
-        DealStatusChip(status: deal.status),
+        const SizedBox(width: AppSpacing.xs),
+        // Long labels at large text sizes wrap instead of pushing the row off screen.
+        Flexible(child: DealStatusChip(status: deal.status)),
       ],
     );
   }

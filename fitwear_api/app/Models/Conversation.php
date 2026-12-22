@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -72,6 +73,22 @@ class Conversation extends Model
     public function deals(): HasMany
     {
         return $this->hasMany(Deal::class);
+    }
+
+    /**
+     * Adds `unread_count` for [user] in the same query, so an inbox page costs one query
+     * instead of one per chat.
+     *
+     * @param  Builder<Conversation>  $query
+     */
+    public function scopeWithUnreadFor(Builder $query, User $user): void
+    {
+        $query->select('conversations.*')->selectRaw(
+            '(SELECT COUNT(*) FROM messages m WHERE m.conversation_id = conversations.id
+                AND (m.sender_id IS NULL OR m.sender_id <> ?)
+                AND m.created_at > COALESCE(CASE WHEN conversations.buyer_id = ? THEN conversations.buyer_last_read_at ELSE conversations.seller_last_read_at END, ?)) AS unread_count',
+            [$user->id, $user->id, '1970-01-01 00:00:00'],
+        );
     }
 
     public function involves(?User $user): bool
