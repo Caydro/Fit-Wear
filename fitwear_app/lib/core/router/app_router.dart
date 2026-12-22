@@ -102,6 +102,10 @@ import 'package:fit_wear/features/profile/ui/views/legal_view.dart';
 import 'package:fit_wear/features/profile/ui/views/my_sizes_view.dart';
 import 'package:fit_wear/features/profile/ui/views/profile_hub_view.dart';
 import 'package:fit_wear/features/settings/ui/views/settings_view.dart';
+import 'package:fit_wear/features/wallet/data/wallet_repository.dart';
+import 'package:fit_wear/features/wallet/domain/wallet_models.dart';
+import 'package:fit_wear/features/wallet/ui/wallet_view_models.dart';
+import 'package:fit_wear/features/wallet/ui/wallet_views.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -129,6 +133,8 @@ String? authRedirect(String location, AppUser? user) {
     '/location-picker',
     '/sell',
     '/profile/listings',
+    '/profile/wallet',
+    '/profile/invoices',
     '/auth/complete-profile',
     '/favorites',
     '/saved-searches',
@@ -595,6 +601,9 @@ class DealDetailsRoute extends GoRouteData with $DealDetailsRoute {
       onOpenChat: (context, deal) => ChatRoute(id: deal.conversationId).push<void>(context),
       onCounter: (context, deal) async =>
           await DealCounterRoute(id: deal.id, $extra: deal).push<bool>(context) ?? false,
+      onOpenCheckout: (context, checkout) async {
+        await getIt<UrlOpener>().openInApp(checkout.url);
+      },
       shouldShowSafetyTips: () async {
         final store = getIt<KeyValueStore>();
         if (store.getString(_safetyTipsKey) != null) return false;
@@ -743,6 +752,11 @@ class SellerReviewsRoute extends GoRouteData with $SellerReviewsRoute {
           routes: [
             TypedGoRoute<EditProfileRoute>(path: 'edit'),
             TypedGoRoute<MyListingsRoute>(path: 'listings'),
+            TypedGoRoute<WalletRoute>(
+              path: 'wallet',
+              routes: [TypedGoRoute<PayoutRoute>(path: 'withdraw')],
+            ),
+            TypedGoRoute<InvoicesRoute>(path: 'invoices'),
             TypedGoRoute<MySizesRoute>(path: 'sizes'),
             TypedGoRoute<AddressesRoute>(
               path: 'places',
@@ -974,6 +988,66 @@ class ProfileRoute extends GoRouteData with $ProfileRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       ProfileHubView(flavor: getIt<AppEnvironment>().flavor);
+}
+
+class WalletRoute extends GoRouteData with $WalletRoute {
+  const WalletRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (_) {
+          final viewModel = WalletViewModel(getIt<WalletRepository>());
+          unawaited(viewModel.load());
+          return viewModel;
+        },
+      ),
+      BlocProvider(
+        create: (_) {
+          final viewModel = WalletEntriesViewModel(getIt<WalletRepository>());
+          unawaited(viewModel.refresh());
+          return viewModel;
+        },
+      ),
+    ],
+    child: WalletView(
+      onWithdraw: (context, summary) async =>
+          await PayoutRoute($extra: summary).push<bool>(context) ?? false,
+      onOpenInvoices: (context) => const InvoicesRoute().push<void>(context),
+    ),
+  );
+}
+
+class PayoutRoute extends GoRouteData with $PayoutRoute {
+  const PayoutRoute({this.$extra});
+
+  final WalletSummary? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    final summary = $extra;
+    // Opened without a fresh balance (deep link): go through the wallet first.
+    if (summary == null) return const WalletRoute().build(context, state);
+    return BlocProvider(
+      create: (_) => PayoutFormViewModel(getIt<WalletRepository>(), summary),
+      child: PayoutFormView(onDone: (context) => context.pop(true)),
+    );
+  }
+}
+
+class InvoicesRoute extends GoRouteData with $InvoicesRoute {
+  const InvoicesRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => BlocProvider(
+    create: (_) {
+      final viewModel = InvoicesViewModel(getIt<WalletRepository>());
+      unawaited(viewModel.refresh());
+      return viewModel;
+    },
+    child: InvoicesView(onOpenPdf: (url) => getIt<UrlOpener>().openInApp(url)),
+  );
 }
 
 class MyListingsRoute extends GoRouteData with $MyListingsRoute {

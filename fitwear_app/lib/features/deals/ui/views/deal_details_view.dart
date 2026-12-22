@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/load_status.dart';
@@ -24,8 +26,12 @@ class DealDetailsView extends StatelessWidget {
     required this.onOpenChat,
     required this.onCounter,
     required this.shouldShowSafetyTips,
+    required this.onOpenCheckout,
     super.key,
   });
+
+  /// Opens the provider's checkout in a browser tab inside the app.
+  final Future<void> Function(BuildContext context, CheckoutLink checkout) onOpenCheckout;
 
   final bool paymentsEnabled;
   final void Function(BuildContext context, ItemCard item) onOpenItem;
@@ -44,6 +50,13 @@ class DealDetailsView extends StatelessWidget {
     return BlocConsumer<DealDetailsViewModel, DealDetailsState>(
       listenWhen: (a, b) => a.effectId != b.effectId,
       listener: (context, state) {
+        final checkout = state.checkout;
+        if (checkout != null) {
+          final viewModel = context.read<DealDetailsViewModel>();
+          // Back from the checkout tab: the webhook may already have arrived.
+          unawaited(onOpenCheckout(context, checkout).then((_) => viewModel.load(quietly: true)));
+          return;
+        }
         final text =
             state.actionFailure?.localizedMessage(l10n) ??
             switch (state.done) {
@@ -54,6 +67,8 @@ class DealDetailsView extends StatelessWidget {
               DealActionDone.shipped => l10n.doneShipped,
               DealActionDone.received => l10n.doneReceived,
               DealActionDone.reviewed => l10n.doneReviewed,
+              DealActionDone.disputed => l10n.doneDisputed,
+              DealActionDone.disputeWithdrawn => l10n.doneDisputeWithdrawn,
               null => null,
             };
         if (text != null) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
@@ -87,6 +102,10 @@ class DealDetailsView extends StatelessWidget {
                   const SizedBox(height: AppSpacing.md),
                   _Items(deal: deal, onOpenItem: onOpenItem),
                   const SizedBox(height: AppSpacing.md),
+                  if (deal.payment != null || deal.dispute != null) ...[
+                    _Money(deal: deal),
+                    const SizedBox(height: AppSpacing.md),
+                  ],
                   _Terms(deal: deal),
                   const SizedBox(height: AppSpacing.md),
                   _Timeline(deal: deal),
@@ -145,6 +164,18 @@ class DealDetailsView extends StatelessWidget {
             note: arrangement.note,
           );
         }
+      case DealAction.pay:
+        await viewModel.pay();
+      case DealAction.dispute:
+        final dispute = await showDisputeSheet(context);
+        if (dispute != null) await viewModel.openDispute(reason: dispute.$1, details: dispute.$2);
+      case DealAction.withdrawDispute:
+        final ok = await showConfirmDialog(
+          context,
+          title: l10n.withdrawDisputeTitle,
+          confirmLabel: l10n.actionWithdrawDispute,
+        );
+        if (ok) await viewModel.withdrawDispute();
       case DealAction.markShipped:
         await viewModel.markShipped();
       case DealAction.confirmReceived:
@@ -290,6 +321,62 @@ class _Terms extends StatelessWidget {
   }
 }
 
+/// What was paid, where the money is, and any dispute.
+class _Money extends StatelessWidget {
+  const _Money({required this.deal});
+
+  final Deal deal;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final payment = deal.payment;
+    final dispute = deal.dispute;
+    String? held;
+    if (payment != null) {
+      held = switch (payment.status) {
+        PaymentStatus.paid || PaymentStatus.partiallyRefunded =>
+          payment.payerIsMe ? l10n.paymentHeldPayer : l10n.paymentHeldPayee,
+        PaymentStatus.released => l10n.paymentReleased,
+        PaymentStatus.refunded => l10n.paymentRefunded,
+        PaymentStatus.pending => l10n.paymentPending,
+        PaymentStatus.failed => null,
+      };
+    }
+    return SectionCard(
+      title: l10n.paymentTitle,
+      children: [
+        if (payment != null) ...[
+          if (payment.item != null) _row(context, l10n.dealPrice, money(context, payment.item!)),
+          if (payment.topUp != null) _row(context, l10n.dealTerms, money(context, payment.topUp!)),
+          if (payment.protectionFee != null)
+            _row(context, l10n.paymentProtection, money(context, payment.protectionFee!)),
+          _row(context, l10n.paymentTotal, money(context, payment.total)),
+          if (payment.refunded != null)
+            _row(context, l10n.paymentRefundedAmount, money(context, payment.refunded!)),
+          if (held != null)
+            ListTile(
+              leading: const Icon(Icons.verified_user_outlined),
+              title: Text(held, style: context.textStyles.bodyMedium),
+            ),
+        ],
+        if (dispute != null)
+          ListTile(
+            leading: Icon(Icons.report_outlined, color: context.colors.error),
+            title: Text(disputeReasonLabel(l10n, dispute.reason)),
+            subtitle: Text(dispute.resolutionNote ?? l10n.disputeUnderReview),
+          ),
+      ],
+    );
+  }
+
+  Widget _row(BuildContext context, String label, String value) => ListTile(
+    dense: true,
+    title: Text(label),
+    trailing: Text(value, style: context.textStyles.titleSmall),
+  );
+}
+
 class _Timeline extends StatelessWidget {
   const _Timeline({required this.deal});
 
@@ -313,6 +400,10 @@ class _Timeline extends StatelessWidget {
       'completed' || 'auto_confirmed' => l10n.cardCompleted,
       'expired' => l10n.cardExpired,
       'unavailable' => l10n.cardUnavailable,
+      'paid' => l10n.cardPaid,
+      'disputed' => l10n.cardDisputed,
+      'dispute_withdrawn' => l10n.cardDisputeWithdrawn,
+      'dispute_resolved' => l10n.cardDisputeResolved,
       _ => event.type,
     };
     return SectionCard(
@@ -352,6 +443,12 @@ class _Actions extends StatelessWidget {
       DealAction.cancel => deal.status.isNegotiating ? l10n.actionWithdraw : l10n.actionCancelDeal,
       DealAction.arrange =>
         deal.deliveryMethod == null ? l10n.actionArrange : l10n.actionChangeArrangement,
+      DealAction.pay =>
+        deal.payment == null
+            ? l10n.actionPay
+            : l10n.actionPayAmount(money(context, deal.payment!.total)),
+      DealAction.dispute => l10n.actionDispute,
+      DealAction.withdrawDispute => l10n.actionWithdrawDispute,
       DealAction.markShipped => l10n.actionMarkShipped,
       DealAction.confirmReceived => l10n.actionConfirmReceived,
       DealAction.review => l10n.actionReview,
@@ -359,6 +456,7 @@ class _Actions extends StatelessWidget {
 
     // The main move first; secondary moves as text buttons.
     const primaryOrder = [
+      DealAction.pay,
       DealAction.accept,
       DealAction.confirmReceived,
       DealAction.arrange,

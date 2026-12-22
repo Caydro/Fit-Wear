@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Support\Payments\FakeGateway;
+use App\Support\Payments\PaymentGateway;
+use App\Support\Payments\PaymobGateway;
 use App\Support\Push\FcmPushSender;
 use App\Support\Push\LogPushSender;
 use App\Support\Push\PushSender;
@@ -32,6 +35,29 @@ class AppServiceProvider extends ServiceProvider
             return match ($driver) {
                 'log' => new LogSmsProvider,
                 default => throw new RuntimeException("Unknown SMS driver [{$driver}]."),
+            };
+        });
+
+        $this->app->singleton(PaymentGateway::class, function (): PaymentGateway {
+            $driver = config('fitwear.payments.gateway');
+            $ttl = (int) config('fitwear.payments.checkout_ttl_seconds');
+
+            if ($driver === 'fake' && $this->app->isProduction()) {
+                throw new RuntimeException('The fake payment gateway must not be used in production.');
+            }
+
+            return match ($driver) {
+                'fake' => new FakeGateway((string) config('app.key'), $ttl),
+                'paymob' => new PaymobGateway(
+                    rtrim((string) config('fitwear.payments.paymob.base_url'), '/'),
+                    (string) config('fitwear.payments.paymob.secret_key'),
+                    (string) config('fitwear.payments.paymob.public_key'),
+                    (string) config('fitwear.payments.paymob.hmac_secret'),
+                    array_values(array_map('intval', array_filter(explode(',', (string) config('fitwear.payments.paymob.integration_ids'))))),
+                    (string) config('fitwear.payments.fallback_email'),
+                    $ttl,
+                ),
+                default => throw new RuntimeException("Unknown payment gateway [{$driver}]."),
             };
         });
 
@@ -89,6 +115,9 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('deal-actions', fn (Request $request) => Limit::perMinute(30)->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
         RateLimiter::for('messages', fn (Request $request) => Limit::perMinute(40)->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
         RateLimiter::for('typing', fn (Request $request) => Limit::perMinute(20)->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
+
+        RateLimiter::for('payouts', fn (Request $request) => Limit::perHour(5)->by($request->user()?->getAuthIdentifier() ?: $request->ip()));
+        RateLimiter::for('webhooks', fn (Request $request) => Limit::perMinute(300)->by($request->ip()));
 
         RateLimiter::for('search', fn (Request $request) => Limit::perMinute(90)
             ->by($request->user()?->getAuthIdentifier() ?: $request->ip()));

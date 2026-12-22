@@ -2,7 +2,11 @@
 
 namespace App\Http\Resources;
 
+use App\Enums\PaymentStatus;
 use App\Models\Deal;
+use App\Models\Dispute;
+use App\Models\Payment;
+use App\Models\User;
 use App\Services\Deals\DealService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -46,6 +50,8 @@ class DealResource extends JsonResource
                 'payer' => $this->top_up_payer?->value,
             ],
             'message' => $this->message,
+            'payment' => $this->paymentSummary($viewer),
+            'dispute' => $this->disputeSummary($viewer),
             'other_party' => new UserSummaryResource($isBuyer ? $this->seller : $this->buyer),
             'delivery_method' => $this->delivery_method?->value,
             'payment_method' => $this->payment_method?->value,
@@ -66,6 +72,49 @@ class DealResource extends JsonResource
             ])->values()),
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),
+        ];
+    }
+
+    /**
+     * The open or settled payment, with the checkout link only for the payer.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function paymentSummary(?User $viewer): ?array
+    {
+        $payment = Payment::query()->where('deal_id', $this->id)->whereNot('status', PaymentStatus::Failed->value)->latest('id')->first();
+        if ($payment === null) {
+            return null;
+        }
+        $money = fn (int $minor): array => ['amount_minor' => $minor, 'currency' => $payment->currency];
+
+        return [
+            'id' => $payment->ulid,
+            'status' => $payment->status->value,
+            'payer_is_me' => $viewer?->id === $payment->payer_id,
+            'item' => $money($payment->item_minor),
+            'top_up' => $money($payment->top_up_minor),
+            'protection_fee' => $money($payment->protection_fee_minor + $payment->protection_vat_minor),
+            'total' => $money($payment->total_minor),
+            'refunded' => $money($payment->refunded_minor),
+            'paid_at' => $payment->paid_at?->toIso8601String(),
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    private function disputeSummary(?User $viewer): ?array
+    {
+        $dispute = Dispute::query()->where('deal_id', $this->id)->latest('id')->first();
+
+        return $dispute === null ? null : [
+            'id' => $dispute->ulid,
+            'status' => $dispute->status->value,
+            'reason' => $dispute->reason->value,
+            'opened_by_me' => $viewer?->id === $dispute->opened_by,
+            'resolution_note' => $dispute->resolution_note,
+            'created_at' => $dispute->created_at?->toIso8601String(),
         ];
     }
 }

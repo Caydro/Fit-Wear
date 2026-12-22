@@ -316,6 +316,95 @@ class _ReviewSheetState extends State<_ReviewSheet> {
   }
 }
 
+/// "Report a problem" on a paid deal: a reason and what happened.
+Future<(DisputeReason, String)?> showDisputeSheet(BuildContext context) =>
+    showModalBottomSheet<(DisputeReason, String)>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      useSafeArea: true,
+      builder: (_) => const _DisputeSheet(),
+    );
+
+class _DisputeSheet extends StatefulWidget {
+  const _DisputeSheet();
+
+  @override
+  State<_DisputeSheet> createState() => _DisputeSheetState();
+}
+
+class _DisputeSheetState extends State<_DisputeSheet> {
+  DisputeReason? _reason;
+  final _details = TextEditingController();
+
+  static const _detailsMax = 2000;
+
+  @override
+  void dispose() {
+    _details.dispose();
+    super.dispose();
+  }
+
+  String _label(AppLocalizations l10n, DisputeReason reason) => switch (reason) {
+    DisputeReason.notReceived => l10n.disputeNotReceived,
+    DisputeReason.notAsDescribed => l10n.disputeNotAsDescribed,
+    DisputeReason.wrongSize => l10n.disputeWrongSize,
+    DisputeReason.counterfeit => l10n.disputeCounterfeit,
+    DisputeReason.other => l10n.disputeOther,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        0,
+        AppSpacing.lg,
+        AppSpacing.lg + MediaQuery.viewInsetsOf(context).bottom,
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.disputeTitle, style: context.textStyles.titleLarge),
+            const SizedBox(height: AppSpacing.xs),
+            Text(l10n.disputeNote, style: context.textStyles.bodyMedium),
+            const SizedBox(height: AppSpacing.sm),
+            Wrap(
+              spacing: AppSpacing.xs,
+              runSpacing: AppSpacing.xs,
+              children: [
+                for (final reason in DisputeReason.values)
+                  ChoiceChip(
+                    label: Text(_label(l10n, reason)),
+                    selected: _reason == reason,
+                    onSelected: (_) => setState(() => _reason = reason),
+                  ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            TextField(
+              controller: _details,
+              maxLength: _detailsMax,
+              minLines: 3,
+              maxLines: 6,
+              decoration: InputDecoration(labelText: l10n.disputeDetailsHint),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            AppButton(
+              label: l10n.disputeSend,
+              onPressed: _reason == null
+                  ? null
+                  : () => Navigator.pop(context, (_reason!, _details.text)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// Shown before the first meet-up. Returns once the member has read it.
 Future<void> showSafetyTips(BuildContext context) => showModalBottomSheet<void>(
   context: context,

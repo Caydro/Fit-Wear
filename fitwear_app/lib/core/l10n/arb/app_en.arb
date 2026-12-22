@@ -1008,5 +1008,158 @@
   "someone": "Someone",
   "reviewsTitle": "Reviews",
   "reviewsEmpty": "No reviews yet",
-  "seeReviews": "See reviews"
+  "seeReviews": "See reviews",
+  "dealStatusAwaitingPayment": "Waiting for payment",
+  "dealStatusDisputed": "In dispute",
+  "cardPaid": "Paid. The money is held by FitWear",
+  "cardDisputed": "A dispute was opened",
+  "cardDisputeWithdrawn": "The dispute was withdrawn",
+  "cardDisputeResolved": "The dispute was decided",
+  "actionPay": "Pay securely",
+  "actionPayAmount": "Pay {amount} securely",
+  "@actionPayAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "actionDispute": "Report a problem",
+  "actionWithdrawDispute": "Withdraw dispute",
+  "withdrawDisputeTitle": "Withdraw your dispute?",
+  "doneDisputed": "Dispute opened. The money stays held until our team decides.",
+  "doneDisputeWithdrawn": "Dispute withdrawn.",
+  "paymentTitle": "Payment",
+  "paymentProtection": "Buyer protection",
+  "paymentTotal": "Total",
+  "paymentRefundedAmount": "Refunded",
+  "paymentHeldPayer": "Paid. FitWear holds the money until you confirm you received the item.",
+  "paymentHeldPayee": "Paid. You get the money once the buyer confirms.",
+  "paymentReleased": "The money was paid to the seller's wallet.",
+  "paymentRefunded": "The payment was refunded.",
+  "paymentPending": "Waiting for the payment to go through.",
+  "disputeTitle": "What went wrong?",
+  "disputeNote": "The money stays held while our team reviews the chat and photos.",
+  "disputeNotReceived": "Not received",
+  "disputeNotAsDescribed": "Not as described",
+  "disputeWrongSize": "Wrong size",
+  "disputeCounterfeit": "Counterfeit",
+  "disputeOther": "Something else",
+  "disputeDetailsHint": "What happened?",
+  "disputeSend": "Open dispute",
+  "disputeUnderReview": "Our team is reviewing this.",
+  "notifPaid": "Payment for {item} is held safely",
+  "@notifPaid": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDisputed": "{name} opened a dispute on {item}",
+  "@notifDisputed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDisputeWithdrawn": "{name} withdrew the dispute on {item}",
+  "@notifDisputeWithdrawn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDisputeResolved": "The dispute on {item} was decided",
+  "@notifDisputeResolved": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "walletTitle": "Wallet",
+  "walletAvailable": "Available",
+  "walletPending": "{amount} held until buyers confirm",
+  "@walletPending": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletWithdraw": "Withdraw",
+  "walletMinimum": "You can withdraw from {amount}.",
+  "@walletMinimum": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "walletPayouts": "Payouts",
+  "walletHistory": "History",
+  "walletHistoryEmpty": "No movements yet.",
+  "walletMore": "Show more",
+  "walletEntrySale": "Sale paid",
+  "walletEntryPayout": "Withdrawal",
+  "walletEntryPayoutReturned": "Withdrawal returned",
+  "walletEntryOther": "Adjustment",
+  "walletAvailableAmount": "Available: {amount}",
+  "@walletAvailableAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payoutRequested": "Requested",
+  "payoutApproved": "Approved",
+  "payoutPaid": "Sent",
+  "payoutRejected": "Rejected",
+  "payoutFailed": "Failed",
+  "payoutAmount": "Amount",
+  "payoutAll": "All",
+  "payoutAmountError": "From {minimum}, up to your available balance.",
+  "@payoutAmountError": {
+    "placeholders": {
+      "minimum": {
+        "type": "String"
+      }
+    }
+  },
+  "payoutYouReceive": "You receive {net} after a {fee} fee.",
+  "@payoutYouReceive": {
+    "placeholders": {
+      "net": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "payoutMobileWallet": "Mobile wallet",
+  "payoutBank": "Bank account",
+  "payoutAccountName": "Account holder name",
+  "payoutWalletPhone": "Wallet number",
+  "payoutBankName": "Bank",
+  "payoutIban": "IBAN",
+  "payoutRequired": "Required",
+  "payoutPhoneError": "Enter an Egyptian mobile number.",
+  "payoutIbanError": "An Egyptian IBAN starts with EG and has 29 characters.",
+  "payoutReviewNote": "Your first payouts are checked by our team before they are sent.",
+  "payoutSent": "Payout requested. We'll tell you when it is sent.",
+  "invoicesTitle": "Receipts and invoices",
+  "invoicesEmpty": "No receipts yet",
+  "invoiceReceipt": "Payment receipt",
+  "invoiceCommission": "Commission invoice"
 }

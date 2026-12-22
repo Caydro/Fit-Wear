@@ -30,6 +30,11 @@ abstract interface class DealsRepository {
   Future<Result<Deal>> confirmReceived(String id);
   Future<Result<void>> review(String id, {required int rating, String? comment});
 
+  /// Opens the provider's hosted checkout for the member who pays.
+  Future<Result<CheckoutLink>> pay(String id);
+  Future<Result<Deal>> openDispute(String id, {required DisputeReason reason, String? details});
+  Future<Result<Deal>> withdrawDispute(String id);
+
   Future<Result<CursorPage<Review>>> userReviews(
     String userId,
     String? cursor, {

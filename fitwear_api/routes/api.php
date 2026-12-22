@@ -35,6 +35,8 @@ use App\Http\Controllers\Api\V1\Me\PhoneController;
 use App\Http\Controllers\Api\V1\Me\ProfileController;
 use App\Http\Controllers\Api\V1\Me\SizeController;
 use App\Http\Controllers\Api\V1\MeController;
+use App\Http\Controllers\Api\V1\Money\PaymentController;
+use App\Http\Controllers\Api\V1\Money\WalletController;
 use App\Http\Controllers\Api\V1\Places\PlaceController;
 use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Controllers\Api\V1\Users\BlockController;
@@ -133,7 +135,18 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
             Route::post('ship', [DealController::class, 'ship'])->name('ship');
             Route::post('received', [DealController::class, 'received'])->name('received');
             Route::post('review', [DealController::class, 'review'])->name('review');
+            Route::post('pay', [PaymentController::class, 'pay'])->name('pay');
+            Route::post('dispute', [PaymentController::class, 'dispute'])->name('dispute');
+            Route::post('dispute/withdraw', [PaymentController::class, 'withdrawDispute'])->name('dispute.withdraw');
         });
+
+        // Wallet, payouts and invoices.
+        Route::get('me/wallet', [WalletController::class, 'show'])->name('me.wallet.show');
+        Route::get('me/wallet/transactions', [WalletController::class, 'transactions'])->name('me.wallet.transactions');
+        Route::get('me/payouts', [WalletController::class, 'payouts'])->name('me.payouts.index');
+        Route::post('me/payouts', [WalletController::class, 'requestPayout'])->middleware(['throttle:payouts', 'idempotent'])->name('me.payouts.store');
+        Route::get('me/invoices', [WalletController::class, 'invoices'])->name('me.invoices.index');
+        Route::get('me/invoices/{invoice}/link', [WalletController::class, 'invoiceLink'])->name('me.invoices.link');
 
         // Chat.
         Route::post('items/{item}/conversation', [ConversationController::class, 'store'])->name('items.conversation');
@@ -162,6 +175,15 @@ Route::prefix('v1')->name('v1.')->group(function (): void {
             Route::get('{placeId}', [PlaceController::class, 'show'])->name('show');
         });
     });
+
+    // Payment providers call this; it is verified by signature, not by token.
+    Route::post('payments/webhooks/{gateway}', [PaymentController::class, 'webhook'])
+        ->middleware('throttle:webhooks')
+        ->name('payments.webhook');
+    Route::get('payments/return', [PaymentController::class, 'return'])->name('payments.return');
+    Route::get('payments/fake/{payment}', [PaymentController::class, 'fakeShow'])->middleware('signed')->name('payments.fake.show');
+    Route::post('payments/fake/{payment}', [PaymentController::class, 'fakeComplete'])->middleware('signed')->name('payments.fake.complete');
+    Route::get('invoices/{invoice}/download', [WalletController::class, 'download'])->middleware(['signed', 'throttle:api'])->name('invoices.download');
 
     // Signed, expiring link (no token) so the export can be opened in a browser.
     Route::get('me/export/{export}/download', [AccountController::class, 'download'])

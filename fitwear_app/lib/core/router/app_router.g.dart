@@ -790,6 +790,23 @@ RouteBase get $mainShellRoute => StatefulShellRouteData.$route(
               factory: $MyListingsRoute._fromState,
             ),
             GoRouteData.$route(
+              path: 'wallet',
+              hasOverriddenOnExit: false,
+              factory: $WalletRoute._fromState,
+              routes: [
+                GoRouteData.$route(
+                  path: 'withdraw',
+                  hasOverriddenOnExit: false,
+                  factory: $PayoutRoute._fromState,
+                ),
+              ],
+            ),
+            GoRouteData.$route(
+              path: 'invoices',
+              hasOverriddenOnExit: false,
+              factory: $InvoicesRoute._fromState,
+            ),
+            GoRouteData.$route(
               path: 'sizes',
               hasOverriddenOnExit: false,
               factory: $MySizesRoute._fromState,
@@ -946,6 +963,67 @@ mixin $MyListingsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/profile/listings');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $WalletRoute on GoRouteData {
+  static WalletRoute _fromState(GoRouterState state) => const WalletRoute();
+
+  @override
+  String get location => GoRouteData.$location('/profile/wallet');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) => context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $PayoutRoute on GoRouteData {
+  static PayoutRoute _fromState(GoRouterState state) =>
+      PayoutRoute($extra: state.extra as WalletSummary?);
+
+  PayoutRoute get _self => this as PayoutRoute;
+
+  @override
+  String get location => GoRouteData.$location('/profile/wallet/withdraw');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) => context.replace(location, extra: _self.$extra);
+}
+
+mixin $InvoicesRoute on GoRouteData {
+  static InvoicesRoute _fromState(GoRouterState state) => const InvoicesRoute();
+
+  @override
+  String get location => GoRouteData.$location('/profile/invoices');
 
   @override
   void go(BuildContext context) => context.go(location);

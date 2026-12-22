@@ -10,7 +10,17 @@ import 'package:fit_wear/features/deals/domain/repositories/deals_repository.dar
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// A finished action the View confirms with a snackbar.
-enum DealActionDone { accepted, declined, cancelled, scheduled, shipped, received, reviewed }
+enum DealActionDone {
+  accepted,
+  declined,
+  cancelled,
+  scheduled,
+  shipped,
+  received,
+  reviewed,
+  disputed,
+  disputeWithdrawn,
+}
 
 class DealDetailsState extends Equatable {
   const DealDetailsState({
@@ -20,6 +30,7 @@ class DealDetailsState extends Equatable {
     this.busy,
     this.actionFailure,
     this.done,
+    this.checkout,
     this.effectId = 0,
   });
 
@@ -33,6 +44,9 @@ class DealDetailsState extends Equatable {
   /// One-off results for the View, told apart by [effectId].
   final Failure? actionFailure;
   final DealActionDone? done;
+
+  /// Set once: the View opens it in an in-app browser tab.
+  final CheckoutLink? checkout;
   final int effectId;
 
   DealDetailsState copyWith({
@@ -43,6 +57,7 @@ class DealDetailsState extends Equatable {
     bool clearBusy = false,
     Failure? actionFailure,
     DealActionDone? done,
+    CheckoutLink? checkout,
     bool newEffect = false,
   }) => DealDetailsState(
     status: status ?? this.status,
@@ -52,11 +67,12 @@ class DealDetailsState extends Equatable {
     // Effects stay until the next one; the View reacts to effectId changes only.
     actionFailure: newEffect ? actionFailure : this.actionFailure,
     done: newEffect ? done : this.done,
+    checkout: newEffect ? checkout : null,
     effectId: newEffect ? effectId + 1 : effectId,
   );
 
   @override
-  List<Object?> get props => [status, deal, failure, busy, actionFailure, done, effectId];
+  List<Object?> get props => [status, deal, failure, busy, actionFailure, done, checkout, effectId];
 }
 
 /// S31 deal details: terms, timeline and exactly the buttons the server allows.
@@ -118,6 +134,32 @@ class DealDetailsViewModel extends Cubit<DealDetailsState> {
     DealAction.confirmReceived,
     () => _deals.confirmReceived(dealId),
     DealActionDone.received,
+  );
+
+  /// Gets a checkout link for the payer; the View opens it.
+  Future<void> pay() async {
+    if (state.busy != null) return;
+    emit(state.copyWith(busy: DealAction.pay));
+    final result = await _deals.pay(dealId);
+    if (isClosed) return;
+    switch (result) {
+      case Ok(:final value):
+        emit(state.copyWith(clearBusy: true, checkout: value, newEffect: true));
+      case Err(:final failure):
+        emit(state.copyWith(clearBusy: true, actionFailure: failure, newEffect: true));
+    }
+  }
+
+  Future<void> openDispute({required DisputeReason reason, String? details}) => _run(
+    DealAction.dispute,
+    () => _deals.openDispute(dealId, reason: reason, details: details),
+    DealActionDone.disputed,
+  );
+
+  Future<void> withdrawDispute() => _run(
+    DealAction.withdrawDispute,
+    () => _deals.withdrawDispute(dealId),
+    DealActionDone.disputeWithdrawn,
   );
 
   Future<void> review({required int rating, String? comment}) async {

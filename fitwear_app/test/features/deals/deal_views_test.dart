@@ -64,6 +64,7 @@ void main() {
           onOpenChat: (_, _) {},
           onCounter: (_, _) async => false,
           shouldShowSafetyTips: () async => false,
+          onOpenCheckout: (_, _) async {},
         ),
       ),
     );

@@ -12,8 +12,12 @@ enum DealStatus: string
     case Pending = 'pending';
     case Countered = 'countered';
     case Accepted = 'accepted';
+    /** Paying in the app: waiting for the gateway to confirm. */
+    case AwaitingPayment = 'awaiting_payment';
     case Scheduled = 'scheduled';
     case Shipped = 'shipped';
+    /** Paid deal on hold until an admin decides. */
+    case Disputed = 'disputed';
     case Completed = 'completed';
     case Declined = 'declined';
     case Expired = 'expired';
@@ -36,7 +40,7 @@ enum DealStatus: string
      */
     public static function inProgress(): array
     {
-        return [self::Accepted, self::Scheduled, self::Shipped];
+        return [self::Accepted, self::AwaitingPayment, self::Scheduled, self::Shipped, self::Disputed];
     }
 
     /**

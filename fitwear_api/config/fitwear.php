@@ -75,6 +75,26 @@ return [
         'message_max' => 2000,
     ],
 
+    'payments' => [
+        // fake: local checkout page (development and tests). paymob: Paymob Egypt.
+        'gateway' => env('PAYMENTS_GATEWAY', 'fake'),
+        'checkout_ttl_seconds' => (int) env('PAYMENTS_CHECKOUT_TTL', 3600),
+        // Paymob needs an email; members who signed up by phone use this address.
+        'fallback_email' => env('PAYMENTS_FALLBACK_EMAIL', 'payments@fitwear.app'),
+        // A paid meet-up sale the buyer never confirms completes after this many days.
+        'meetup_auto_confirm_days' => (int) env('PAYMENTS_MEETUP_AUTO_CONFIRM_DAYS', 7),
+        // A member's first payouts wait for an admin; later ones are approved at once.
+        'manual_payouts' => (int) env('PAYOUTS_MANUAL_COUNT', 3),
+        'paymob' => [
+            'base_url' => env('PAYMOB_BASE_URL', 'https://accept.paymob.com'),
+            'secret_key' => env('PAYMOB_SECRET_KEY'),
+            'public_key' => env('PAYMOB_PUBLIC_KEY'),
+            'hmac_secret' => env('PAYMOB_HMAC_SECRET'),
+            // Comma-separated integration IDs (card, wallet...) offered at checkout.
+            'integration_ids' => env('PAYMOB_INTEGRATION_IDS', ''),
+        ],
+    ],
+
     'push' => [
         // log: write to the log (development). fcm: Firebase Cloud Messaging HTTP v1.
         'driver' => env('FITWEAR_PUSH_DRIVER', 'log'),

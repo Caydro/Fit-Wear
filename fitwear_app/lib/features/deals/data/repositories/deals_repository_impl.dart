@@ -102,6 +102,20 @@ class DealsRepositoryImpl with RepositoryGuard implements DealsRepository {
     );
   });
 
+  @override
+  Future<Result<CheckoutLink>> pay(String id) =>
+      guard(() async => DealMappers.checkout(await _api.action(id, 'pay')));
+
+  @override
+  Future<Result<Deal>> openDispute(String id, {required DisputeReason reason, String? details}) =>
+      _act(id, 'dispute', {
+        'reason': enumToApi(reason),
+        if (details != null && details.trim().isNotEmpty) 'details': details.trim(),
+      });
+
+  @override
+  Future<Result<Deal>> withdrawDispute(String id) => _act(id, 'dispute/withdraw');
+
   Future<Result<Deal>> _act(String id, String action, [Map<String, dynamic>? body]) =>
       guard(() async => DealMappers.deal(await _api.action(id, action, body)));
 }

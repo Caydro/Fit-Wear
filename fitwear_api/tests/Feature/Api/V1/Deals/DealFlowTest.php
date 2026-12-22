@@ -134,7 +134,7 @@ class DealFlowTest extends TestCase
         $this->assertSame(ItemStatus::Sold, $item->refresh()->status);
     }
 
-    public function test_in_app_payment_is_accepted_once_payments_are_enabled(): void
+    public function test_in_app_payment_waits_for_the_gateway_before_shipping(): void
     {
         app(AppSettings::class)->set('payments_enabled', true);
         $item = Item::factory()->active()->create(['delivery_shipping' => true, 'shipping_paid_by' => 'buyer']);
@@ -142,8 +142,10 @@ class DealFlowTest extends TestCase
         $dealId = $this->as($buyer)->postJson("/api/v1/items/{$item->ulid}/deals", ['kind' => 'purchase'])->json('data.id');
         $this->as($item->user)->postJson("/api/v1/deals/{$dealId}/accept");
 
-        $this->as($buyer)->postJson("/api/v1/deals/{$dealId}/arrange", ['delivery_method' => 'shipping', 'payment_method' => 'in_app'])->assertOk();
-        $this->as($item->user)->postJson("/api/v1/deals/{$dealId}/ship")->assertJsonPath('data.status', 'shipped');
+        $this->as($buyer)->postJson("/api/v1/deals/{$dealId}/arrange", ['delivery_method' => 'shipping', 'payment_method' => 'in_app'])
+            ->assertOk()
+            ->assertJsonPath('data.status', 'awaiting_payment');
+        $this->as($item->user)->postJson("/api/v1/deals/{$dealId}/ship")->assertStatus(409);
     }
 
     public function test_guard_rails(): void

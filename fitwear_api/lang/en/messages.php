@@ -168,9 +168,38 @@ return [
         'deal_completed' => ['title' => 'Deal completed', 'body' => 'How did it go? Rate your deal for :item.'],
         'deal_expired' => ['title' => 'Offer expired', 'body' => 'The offer for :item expired without an answer.'],
         'deal_unavailable' => ['title' => 'Item no longer available', 'body' => ':item went to another deal.'],
+        'deal_paid' => ['title' => 'Payment received', 'body' => 'The payment for :item is held safely until the buyer confirms.'],
+        'deal_disputed' => ['title' => 'Dispute opened', 'body' => ':name opened a dispute on :item. The money stays held.'],
+        'deal_dispute_withdrawn' => ['title' => 'Dispute withdrawn', 'body' => ':name withdrew the dispute on :item.'],
+        'deal_dispute_resolved' => ['title' => 'Dispute decided', 'body' => 'Our team decided the dispute on :item.'],
         'saved_search' => [
             'title' => 'New for ":name"',
             'body' => '{1} 1 new item matches your search.|[2,*] :count new items match your search.',
         ],
+    ],
+
+    'payments' => [
+        'not_payer' => 'Only the member who pays can open this checkout.',
+        'already_paid' => 'This deal is already paid.',
+        'gateway_down' => 'Payments are not available right now. Please try again shortly.',
+        'not_refundable' => 'There is nothing to refund for this deal.',
+        'refund_failed' => 'The refund could not be started. Please try again or contact support.',
+        'return_title' => 'Payment received',
+        'return_body' => 'You can go back to FitWear now.',
+    ],
+
+    'payouts' => [
+        'below_minimum' => 'The minimum payout is :minimum (in piastres) and must be more than the fee.',
+        'insufficient' => 'Your available balance is not enough for this payout.',
+        'requested' => 'Payout requested. We will tell you when it is sent.',
+        'invalid_transition' => 'This payout can no longer be changed.',
+    ],
+
+    'disputes' => [
+        'opened' => 'Dispute opened. The money stays held until our team decides.',
+        'withdrawn' => 'Dispute withdrawn.',
+        'not_allowed' => 'You can open a dispute on a paid deal before it completes.',
+        'split_amount' => 'The refund must be more than zero and less than the held amount.',
+        'bad_outcome' => 'Unknown decision.',
     ],
 ];

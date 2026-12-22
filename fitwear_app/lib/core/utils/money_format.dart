@@ -12,6 +12,14 @@ String formatMoney(int amountMinor, String currency, String languageCode, {int m
   return format.format(amount);
 }
 
+/// Minor units as an editable number ("450" or "450.50"), the inverse of [parseMoneyInput].
+String formatMoneyInput(int amountMinor, {int minorUnit = 2}) {
+  final unit = _pow10(minorUnit);
+  final whole = amountMinor ~/ unit;
+  final fraction = amountMinor % unit;
+  return fraction == 0 ? '$whole' : '$whole.${'$fraction'.padLeft(minorUnit, '0')}';
+}
+
 /// What the member typed ("450", "450.5", "٤٥٠") as minor units, or null.
 int? parseMoneyInput(String input, {int minorUnit = 2}) {
   const arabic = '٠١٢٣٤٥٦٧٨٩';

@@ -12,6 +12,9 @@ abstract final class DealMappers {
     'counter' => DealAction.counter,
     'cancel' => DealAction.cancel,
     'arrange' => DealAction.arrange,
+    'pay' => DealAction.pay,
+    'dispute' => DealAction.dispute,
+    'withdraw_dispute' => DealAction.withdrawDispute,
     'mark_shipped' => DealAction.markShipped,
     'confirm_received' => DealAction.confirmReceived,
     'review' => DealAction.review,
@@ -67,8 +70,46 @@ abstract final class DealMappers {
           ),
       ],
       updatedAt: _date(json['updated_at']),
+      payment: _payment(json['payment']),
+      dispute: _dispute(json['dispute']),
     );
   }
+
+  static DealPayment? _payment(Object? json) {
+    if (json is! Map) return null;
+    final total = ListingMappers.money(json['total']);
+    if (total == null) return null;
+    Money? nonZero(Object? value) {
+      final money = ListingMappers.money(value);
+      return money == null || money.amountMinor == 0 ? null : money;
+    }
+
+    return DealPayment(
+      status: enumFromApi(PaymentStatus.values, json['status']) ?? PaymentStatus.pending,
+      payerIsMe: json['payer_is_me'] as bool? ?? false,
+      total: total,
+      item: nonZero(json['item']),
+      topUp: nonZero(json['top_up']),
+      protectionFee: nonZero(json['protection_fee']),
+      refunded: nonZero(json['refunded']),
+    );
+  }
+
+  static DealDispute? _dispute(Object? json) {
+    if (json is! Map) return null;
+    return DealDispute(
+      status: json['status'] as String? ?? 'open',
+      reason: enumFromApi(DisputeReason.values, json['reason']) ?? DisputeReason.other,
+      openedByMe: json['opened_by_me'] as bool? ?? false,
+      resolutionNote: json['resolution_note'] as String?,
+    );
+  }
+
+  static CheckoutLink checkout(Map<String, dynamic> json) => CheckoutLink(
+    url: Uri.parse(json['checkout_url'] as String),
+    returnUrl: Uri.parse(json['return_url'] as String),
+    total: ListingMappers.money(json['total'])!,
+  );
 
   static Review review(Map<String, dynamic> json) {
     final reviewer = (json['reviewer'] as Map?)?.cast<String, dynamic>() ?? const {};

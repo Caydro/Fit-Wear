@@ -1933,4 +1933,247 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seeReviews => 'See reviews';
+
+  @override
+  String get dealStatusAwaitingPayment => 'Waiting for payment';
+
+  @override
+  String get dealStatusDisputed => 'In dispute';
+
+  @override
+  String get cardPaid => 'Paid. The money is held by FitWear';
+
+  @override
+  String get cardDisputed => 'A dispute was opened';
+
+  @override
+  String get cardDisputeWithdrawn => 'The dispute was withdrawn';
+
+  @override
+  String get cardDisputeResolved => 'The dispute was decided';
+
+  @override
+  String get actionPay => 'Pay securely';
+
+  @override
+  String actionPayAmount(String amount) {
+    return 'Pay $amount securely';
+  }
+
+  @override
+  String get actionDispute => 'Report a problem';
+
+  @override
+  String get actionWithdrawDispute => 'Withdraw dispute';
+
+  @override
+  String get withdrawDisputeTitle => 'Withdraw your dispute?';
+
+  @override
+  String get doneDisputed => 'Dispute opened. The money stays held until our team decides.';
+
+  @override
+  String get doneDisputeWithdrawn => 'Dispute withdrawn.';
+
+  @override
+  String get paymentTitle => 'Payment';
+
+  @override
+  String get paymentProtection => 'Buyer protection';
+
+  @override
+  String get paymentTotal => 'Total';
+
+  @override
+  String get paymentRefundedAmount => 'Refunded';
+
+  @override
+  String get paymentHeldPayer =>
+      'Paid. FitWear holds the money until you confirm you received the item.';
+
+  @override
+  String get paymentHeldPayee => 'Paid. You get the money once the buyer confirms.';
+
+  @override
+  String get paymentReleased => 'The money was paid to the seller\'s wallet.';
+
+  @override
+  String get paymentRefunded => 'The payment was refunded.';
+
+  @override
+  String get paymentPending => 'Waiting for the payment to go through.';
+
+  @override
+  String get disputeTitle => 'What went wrong?';
+
+  @override
+  String get disputeNote => 'The money stays held while our team reviews the chat and photos.';
+
+  @override
+  String get disputeNotReceived => 'Not received';
+
+  @override
+  String get disputeNotAsDescribed => 'Not as described';
+
+  @override
+  String get disputeWrongSize => 'Wrong size';
+
+  @override
+  String get disputeCounterfeit => 'Counterfeit';
+
+  @override
+  String get disputeOther => 'Something else';
+
+  @override
+  String get disputeDetailsHint => 'What happened?';
+
+  @override
+  String get disputeSend => 'Open dispute';
+
+  @override
+  String get disputeUnderReview => 'Our team is reviewing this.';
+
+  @override
+  String notifPaid(String item) {
+    return 'Payment for $item is held safely';
+  }
+
+  @override
+  String notifDisputed(String name, String item) {
+    return '$name opened a dispute on $item';
+  }
+
+  @override
+  String notifDisputeWithdrawn(String name, String item) {
+    return '$name withdrew the dispute on $item';
+  }
+
+  @override
+  String notifDisputeResolved(String item) {
+    return 'The dispute on $item was decided';
+  }
+
+  @override
+  String get walletTitle => 'Wallet';
+
+  @override
+  String get walletAvailable => 'Available';
+
+  @override
+  String walletPending(String amount) {
+    return '$amount held until buyers confirm';
+  }
+
+  @override
+  String get walletWithdraw => 'Withdraw';
+
+  @override
+  String walletMinimum(String amount) {
+    return 'You can withdraw from $amount.';
+  }
+
+  @override
+  String get walletPayouts => 'Payouts';
+
+  @override
+  String get walletHistory => 'History';
+
+  @override
+  String get walletHistoryEmpty => 'No movements yet.';
+
+  @override
+  String get walletMore => 'Show more';
+
+  @override
+  String get walletEntrySale => 'Sale paid';
+
+  @override
+  String get walletEntryPayout => 'Withdrawal';
+
+  @override
+  String get walletEntryPayoutReturned => 'Withdrawal returned';
+
+  @override
+  String get walletEntryOther => 'Adjustment';
+
+  @override
+  String walletAvailableAmount(String amount) {
+    return 'Available: $amount';
+  }
+
+  @override
+  String get payoutRequested => 'Requested';
+
+  @override
+  String get payoutApproved => 'Approved';
+
+  @override
+  String get payoutPaid => 'Sent';
+
+  @override
+  String get payoutRejected => 'Rejected';
+
+  @override
+  String get payoutFailed => 'Failed';
+
+  @override
+  String get payoutAmount => 'Amount';
+
+  @override
+  String get payoutAll => 'All';
+
+  @override
+  String payoutAmountError(String minimum) {
+    return 'From $minimum, up to your available balance.';
+  }
+
+  @override
+  String payoutYouReceive(String net, String fee) {
+    return 'You receive $net after a $fee fee.';
+  }
+
+  @override
+  String get payoutMobileWallet => 'Mobile wallet';
+
+  @override
+  String get payoutBank => 'Bank account';
+
+  @override
+  String get payoutAccountName => 'Account holder name';
+
+  @override
+  String get payoutWalletPhone => 'Wallet number';
+
+  @override
+  String get payoutBankName => 'Bank';
+
+  @override
+  String get payoutIban => 'IBAN';
+
+  @override
+  String get payoutRequired => 'Required';
+
+  @override
+  String get payoutPhoneError => 'Enter an Egyptian mobile number.';
+
+  @override
+  String get payoutIbanError => 'An Egyptian IBAN starts with EG and has 29 characters.';
+
+  @override
+  String get payoutReviewNote => 'Your first payouts are checked by our team before they are sent.';
+
+  @override
+  String get payoutSent => 'Payout requested. We\'ll tell you when it is sent.';
+
+  @override
+  String get invoicesTitle => 'Receipts and invoices';
+
+  @override
+  String get invoicesEmpty => 'No receipts yet';
+
+  @override
+  String get invoiceReceipt => 'Payment receipt';
+
+  @override
+  String get invoiceCommission => 'Commission invoice';
 }

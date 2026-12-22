@@ -7,15 +7,33 @@ enum DealStatus {
   pending,
   countered,
   accepted,
+  awaitingPayment,
   scheduled,
   shipped,
+  disputed,
   completed,
   declined,
   expired,
   cancelled,
 }
 
-enum DealAction { accept, decline, counter, cancel, arrange, markShipped, confirmReceived, review }
+enum DealAction {
+  accept,
+  decline,
+  counter,
+  cancel,
+  arrange,
+  pay,
+  markShipped,
+  confirmReceived,
+  dispute,
+  withdrawDispute,
+  review,
+}
+
+enum DisputeReason { notReceived, notAsDescribed, wrongSize, counterfeit, other }
+
+enum PaymentStatus { pending, paid, failed, released, refunded, partiallyRefunded }
 
 enum DealRole { buyer, seller }
 
@@ -31,7 +49,11 @@ extension DealStatusX on DealStatus {
   bool get isNegotiating => this == DealStatus.pending || this == DealStatus.countered;
 
   bool get isInProgress =>
-      this == DealStatus.accepted || this == DealStatus.scheduled || this == DealStatus.shipped;
+      this == DealStatus.accepted ||
+      this == DealStatus.awaitingPayment ||
+      this == DealStatus.scheduled ||
+      this == DealStatus.shipped ||
+      this == DealStatus.disputed;
 
   bool get isOpen => isNegotiating || isInProgress;
 }
@@ -66,6 +88,59 @@ class ItemDelivery extends Equatable {
   List<Object?> get props => [meetup, shipping, allowCashMeetup, shippingPaidBy];
 }
 
+/// The in-app payment of a deal, as the API shows it.
+class DealPayment extends Equatable {
+  const DealPayment({
+    required this.status,
+    required this.payerIsMe,
+    required this.total,
+    this.item,
+    this.topUp,
+    this.protectionFee,
+    this.refunded,
+  });
+
+  final PaymentStatus status;
+  final bool payerIsMe;
+  final Money total;
+  final Money? item;
+  final Money? topUp;
+  final Money? protectionFee;
+  final Money? refunded;
+
+  @override
+  List<Object?> get props => [status, payerIsMe, total, item, topUp, protectionFee, refunded];
+}
+
+class DealDispute extends Equatable {
+  const DealDispute({
+    required this.status,
+    required this.reason,
+    required this.openedByMe,
+    this.resolutionNote,
+  });
+
+  final String status;
+  final DisputeReason reason;
+  final bool openedByMe;
+  final String? resolutionNote;
+
+  @override
+  List<Object?> get props => [status, reason, openedByMe, resolutionNote];
+}
+
+/// Where to send the payer to pay, and the page that means "done".
+class CheckoutLink extends Equatable {
+  const CheckoutLink({required this.url, required this.returnUrl, required this.total});
+
+  final Uri url;
+  final Uri returnUrl;
+  final Money total;
+
+  @override
+  List<Object?> get props => [url, returnUrl, total];
+}
+
 class Deal extends Equatable {
   const Deal({
     required this.id,
@@ -93,7 +168,12 @@ class Deal extends Equatable {
     this.cancelReason,
     this.events = const [],
     this.updatedAt,
+    this.payment,
+    this.dispute,
   });
+
+  final DealPayment? payment;
+  final DealDispute? dispute;
 
   final String id;
   final String conversationId;
@@ -153,6 +233,8 @@ class Deal extends Equatable {
     cancelReason,
     events,
     updatedAt,
+    payment,
+    dispute,
   ];
 }
 

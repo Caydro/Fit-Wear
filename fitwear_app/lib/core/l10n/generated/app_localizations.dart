@@ -3650,6 +3650,450 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See reviews'**
   String get seeReviews;
+
+  /// No description provided for @dealStatusAwaitingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for payment'**
+  String get dealStatusAwaitingPayment;
+
+  /// No description provided for @dealStatusDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'In dispute'**
+  String get dealStatusDisputed;
+
+  /// No description provided for @cardPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid. The money is held by FitWear'**
+  String get cardPaid;
+
+  /// No description provided for @cardDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'A dispute was opened'**
+  String get cardDisputed;
+
+  /// No description provided for @cardDisputeWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'The dispute was withdrawn'**
+  String get cardDisputeWithdrawn;
+
+  /// No description provided for @cardDisputeResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'The dispute was decided'**
+  String get cardDisputeResolved;
+
+  /// No description provided for @actionPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay securely'**
+  String get actionPay;
+
+  /// No description provided for @actionPayAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount} securely'**
+  String actionPayAmount(String amount);
+
+  /// No description provided for @actionDispute.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get actionDispute;
+
+  /// No description provided for @actionWithdrawDispute.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw dispute'**
+  String get actionWithdrawDispute;
+
+  /// No description provided for @withdrawDisputeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw your dispute?'**
+  String get withdrawDisputeTitle;
+
+  /// No description provided for @doneDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispute opened. The money stays held until our team decides.'**
+  String get doneDisputed;
+
+  /// No description provided for @doneDisputeWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispute withdrawn.'**
+  String get doneDisputeWithdrawn;
+
+  /// No description provided for @paymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get paymentTitle;
+
+  /// No description provided for @paymentProtection.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer protection'**
+  String get paymentProtection;
+
+  /// No description provided for @paymentTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get paymentTotal;
+
+  /// No description provided for @paymentRefundedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get paymentRefundedAmount;
+
+  /// No description provided for @paymentHeldPayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid. FitWear holds the money until you confirm you received the item.'**
+  String get paymentHeldPayer;
+
+  /// No description provided for @paymentHeldPayee.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid. You get the money once the buyer confirms.'**
+  String get paymentHeldPayee;
+
+  /// No description provided for @paymentReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'The money was paid to the seller\'s wallet.'**
+  String get paymentReleased;
+
+  /// No description provided for @paymentRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was refunded.'**
+  String get paymentRefunded;
+
+  /// No description provided for @paymentPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the payment to go through.'**
+  String get paymentPending;
+
+  /// No description provided for @disputeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What went wrong?'**
+  String get disputeTitle;
+
+  /// No description provided for @disputeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The money stays held while our team reviews the chat and photos.'**
+  String get disputeNote;
+
+  /// No description provided for @disputeNotReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Not received'**
+  String get disputeNotReceived;
+
+  /// No description provided for @disputeNotAsDescribed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not as described'**
+  String get disputeNotAsDescribed;
+
+  /// No description provided for @disputeWrongSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong size'**
+  String get disputeWrongSize;
+
+  /// No description provided for @disputeCounterfeit.
+  ///
+  /// In en, this message translates to:
+  /// **'Counterfeit'**
+  String get disputeCounterfeit;
+
+  /// No description provided for @disputeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get disputeOther;
+
+  /// No description provided for @disputeDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened?'**
+  String get disputeDetailsHint;
+
+  /// No description provided for @disputeSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Open dispute'**
+  String get disputeSend;
+
+  /// No description provided for @disputeUnderReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team is reviewing this.'**
+  String get disputeUnderReview;
+
+  /// No description provided for @notifPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment for {item} is held safely'**
+  String notifPaid(String item);
+
+  /// No description provided for @notifDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} opened a dispute on {item}'**
+  String notifDisputed(String name, String item);
+
+  /// No description provided for @notifDisputeWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} withdrew the dispute on {item}'**
+  String notifDisputeWithdrawn(String name, String item);
+
+  /// No description provided for @notifDisputeResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'The dispute on {item} was decided'**
+  String notifDisputeResolved(String item);
+
+  /// No description provided for @walletTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get walletTitle;
+
+  /// No description provided for @walletAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get walletAvailable;
+
+  /// No description provided for @walletPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} held until buyers confirm'**
+  String walletPending(String amount);
+
+  /// No description provided for @walletWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get walletWithdraw;
+
+  /// No description provided for @walletMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'You can withdraw from {amount}.'**
+  String walletMinimum(String amount);
+
+  /// No description provided for @walletPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get walletPayouts;
+
+  /// No description provided for @walletHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get walletHistory;
+
+  /// No description provided for @walletHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No movements yet.'**
+  String get walletHistoryEmpty;
+
+  /// No description provided for @walletMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get walletMore;
+
+  /// No description provided for @walletEntrySale.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale paid'**
+  String get walletEntrySale;
+
+  /// No description provided for @walletEntryPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal'**
+  String get walletEntryPayout;
+
+  /// No description provided for @walletEntryPayoutReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal returned'**
+  String get walletEntryPayoutReturned;
+
+  /// No description provided for @walletEntryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment'**
+  String get walletEntryOther;
+
+  /// No description provided for @walletAvailableAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Available: {amount}'**
+  String walletAvailableAmount(String amount);
+
+  /// No description provided for @payoutRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get payoutRequested;
+
+  /// No description provided for @payoutApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get payoutApproved;
+
+  /// No description provided for @payoutPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get payoutPaid;
+
+  /// No description provided for @payoutRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get payoutRejected;
+
+  /// No description provided for @payoutFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get payoutFailed;
+
+  /// No description provided for @payoutAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get payoutAmount;
+
+  /// No description provided for @payoutAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get payoutAll;
+
+  /// No description provided for @payoutAmountError.
+  ///
+  /// In en, this message translates to:
+  /// **'From {minimum}, up to your available balance.'**
+  String payoutAmountError(String minimum);
+
+  /// No description provided for @payoutYouReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'You receive {net} after a {fee} fee.'**
+  String payoutYouReceive(String net, String fee);
+
+  /// No description provided for @payoutMobileWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile wallet'**
+  String get payoutMobileWallet;
+
+  /// No description provided for @payoutBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account'**
+  String get payoutBank;
+
+  /// No description provided for @payoutAccountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account holder name'**
+  String get payoutAccountName;
+
+  /// No description provided for @payoutWalletPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet number'**
+  String get payoutWalletPhone;
+
+  /// No description provided for @payoutBankName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get payoutBankName;
+
+  /// No description provided for @payoutIban.
+  ///
+  /// In en, this message translates to:
+  /// **'IBAN'**
+  String get payoutIban;
+
+  /// No description provided for @payoutRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get payoutRequired;
+
+  /// No description provided for @payoutPhoneError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an Egyptian mobile number.'**
+  String get payoutPhoneError;
+
+  /// No description provided for @payoutIbanError.
+  ///
+  /// In en, this message translates to:
+  /// **'An Egyptian IBAN starts with EG and has 29 characters.'**
+  String get payoutIbanError;
+
+  /// No description provided for @payoutReviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first payouts are checked by our team before they are sent.'**
+  String get payoutReviewNote;
+
+  /// No description provided for @payoutSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout requested. We\'ll tell you when it is sent.'**
+  String get payoutSent;
+
+  /// No description provided for @invoicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts and invoices'**
+  String get invoicesTitle;
+
+  /// No description provided for @invoicesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No receipts yet'**
+  String get invoicesEmpty;
+
+  /// No description provided for @invoiceReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment receipt'**
+  String get invoiceReceipt;
+
+  /// No description provided for @invoiceCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission invoice'**
+  String get invoiceCommission;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

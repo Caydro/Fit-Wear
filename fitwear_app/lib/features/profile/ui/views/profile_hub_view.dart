@@ -134,6 +134,11 @@ class _MemberBody extends StatelessWidget {
               onTap: () => const MyListingsRoute().push<void>(context),
             ),
             SectionTile(
+              icon: Icons.account_balance_wallet_outlined,
+              title: l10n.walletTitle,
+              onTap: () => const WalletRoute().push<void>(context),
+            ),
+            SectionTile(
               icon: Icons.favorite_border_rounded,
               title: l10n.favorites,
               onTap: () => const FavoritesRoute().push<void>(context),

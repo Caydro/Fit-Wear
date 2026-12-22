@@ -7,15 +7,20 @@ use App\Enums\DealParty;
 use App\Enums\DealStatus;
 use App\Enums\DealType;
 use App\Enums\DeliveryMethod;
+use App\Enums\DisputeReason;
+use App\Enums\DisputeStatus;
 use App\Enums\ItemStatus;
 use App\Enums\PaymentMethod;
 use App\Events\DealUpdated;
 use App\Exceptions\ApiException;
 use App\Models\Deal;
+use App\Models\Dispute;
 use App\Models\Item;
+use App\Models\Payment;
 use App\Models\User;
 use App\Notifications\DealActivity;
 use App\Services\Chat\ChatService;
+use App\Services\Money\PaymentService;
 use App\Services\Settings\AppSettings;
 use App\Support\Realtime\Realtime;
 use BackedEnum;
@@ -30,7 +35,11 @@ use Illuminate\Validation\ValidationException;
  */
 class DealService
 {
-    public function __construct(private ChatService $chat, private AppSettings $settings) {}
+    public function __construct(
+        private ChatService $chat,
+        private AppSettings $settings,
+        private PaymentService $payments,
+    ) {}
 
     /**
      * Starts a purchase, offer, exchange or free-item request.
@@ -181,12 +190,18 @@ class DealService
             $deal = $this->locked($actor, $deal);
             $negotiating = in_array($deal->status, DealStatus::negotiating(), true);
             $allowed = ($negotiating && $deal->buyer_id === $actor->id)
-                || in_array($deal->status, DealStatus::inProgress(), true);
+                || (in_array($deal->status, DealStatus::inProgress(), true) && $deal->status !== DealStatus::Disputed);
             if (! $allowed) {
                 throw new ApiException(409, __('messages.deals.not_allowed_now'), 'invalid_transition');
             }
 
             if (! $negotiating) {
+                // Held money goes back to the payer first; if the gateway refuses, nothing changes.
+                $held = $this->payments->heldPayment($deal);
+                if ($held !== null) {
+                    $this->payments->refund($held, null, $reason, $actor);
+                }
+                $this->payments->abandonPending($deal);
                 $this->releaseItems($deal);
             }
 
@@ -213,9 +228,11 @@ class DealService
     {
         $deal = DB::transaction(function () use ($actor, $deal, $delivery, $payment, $note): Deal {
             $deal = $this->locked($actor, $deal);
-            if ($deal->buyer_id !== $actor->id || ! in_array($deal->status, [DealStatus::Accepted, DealStatus::Scheduled], true)) {
+            $arrangeable = [DealStatus::Accepted, DealStatus::AwaitingPayment, DealStatus::Scheduled];
+            if ($deal->buyer_id !== $actor->id || ! in_array($deal->status, $arrangeable, true)) {
                 throw new ApiException(409, __('messages.deals.not_allowed_now'), 'invalid_transition');
             }
+            $alreadyPaid = $this->payments->heldPayment($deal) !== null;
 
             $item = $deal->item;
             $supported = $delivery === DeliveryMethod::Meetup ? $item->delivery_meetup : $item->delivery_shipping;
@@ -224,10 +241,18 @@ class DealService
             }
 
             $needsPayment = ($deal->amount_minor ?? 0) > 0 || ($deal->top_up_minor ?? 0) > 0;
-            $payment = $needsPayment ? $this->checkPayment($payment, $delivery, $item) : null;
+            if ($alreadyPaid) {
+                // Paid money stays in escrow; only the handover details can change.
+                $payment = PaymentMethod::InApp;
+            } else {
+                $payment = $needsPayment ? $this->checkPayment($payment, $delivery, $item) : null;
+                if ($payment !== PaymentMethod::InApp) {
+                    $this->payments->abandonPending($deal);
+                }
+            }
 
             $deal->forceFill([
-                'status' => DealStatus::Scheduled,
+                'status' => $payment === PaymentMethod::InApp && ! $alreadyPaid ? DealStatus::AwaitingPayment : DealStatus::Scheduled,
                 'delivery_method' => $delivery,
                 'payment_method' => $payment,
                 'arrangement_note' => filled($note) ? trim((string) $note) : null,
@@ -334,7 +359,7 @@ class DealService
         $count = 0;
 
         Deal::query()->where('kind', DealKind::Exchange->value)
-            ->whereIn('status', DealStatus::values(DealStatus::inProgress()))
+            ->whereIn('status', DealStatus::values([DealStatus::Scheduled, DealStatus::Shipped]))
             ->where(fn ($q) => $q
                 ->where(fn ($a) => $a->whereNull('seller_received_at')->where('buyer_received_at', '<', $cutoff))
                 ->orWhere(fn ($b) => $b->whereNull('buyer_received_at')->where('seller_received_at', '<', $cutoff)))
@@ -354,7 +379,169 @@ class DealService
                 }
             });
 
+        return $count + $this->autoConfirmPaidSales();
+    }
+
+    /**
+     * Paid sales the buyer never confirmed: shipped ones after the auto-confirm period,
+     * meet-ups some days after payment. Disputes stop this.
+     */
+    private function autoConfirmPaidSales(): int
+    {
+        $shippedCutoff = now()->subHours((int) config('fitwear.deals.auto_confirm_hours'));
+        $meetupCutoff = now()->subDays((int) config('fitwear.payments.meetup_auto_confirm_days'));
+        $count = 0;
+
+        Deal::query()->where('kind', '!=', DealKind::Exchange->value)
+            ->whereNull('buyer_received_at')
+            ->whereIn('id', Payment::query()->where('status', 'paid')->select('deal_id'))
+            ->where(fn ($q) => $q
+                ->where(fn ($s) => $s->where('status', DealStatus::Shipped->value)->where('shipped_at', '<', $shippedCutoff))
+                ->orWhere(fn ($m) => $m->where('status', DealStatus::Scheduled->value)
+                    ->whereIn('id', Payment::query()->where('status', 'paid')->where('paid_at', '<', $meetupCutoff)->select('deal_id'))))
+            ->chunkById(100, function (Collection $deals) use (&$count): void {
+                foreach ($deals as $deal) {
+                    $done = DB::transaction(function () use ($deal): bool {
+                        $fresh = Deal::query()->lockForUpdate()->findOrFail($deal->id);
+                        if (! in_array($fresh->status, [DealStatus::Scheduled, DealStatus::Shipped], true)) {
+                            return false;
+                        }
+                        $fresh->forceFill(['buyer_received_at' => now()])->save();
+                        $this->record($fresh, null, 'auto_confirmed');
+                        $this->complete($fresh, null);
+
+                        return true;
+                    });
+                    if ($done) {
+                        $count++;
+                        $this->announce($deal->refresh(), null, 'completed');
+                    }
+                }
+            });
+
         return $count;
+    }
+
+    /**
+     * The gateway confirmed payment: the handover can go ahead.
+     */
+    public function paymentReceived(Payment $payment): void
+    {
+        $deal = DB::transaction(function () use ($payment): ?Deal {
+            $deal = Deal::query()->lockForUpdate()->find($payment->deal_id);
+            if ($deal === null || $deal->status !== DealStatus::AwaitingPayment) {
+                return null;
+            }
+            $deal->forceFill(['status' => DealStatus::Scheduled])->save();
+            $this->record($deal, $payment->payer, 'paid', ['total_minor' => $payment->total_minor]);
+
+            return $deal;
+        });
+
+        if ($deal !== null) {
+            $this->announce($deal, $payment->payer, 'paid', notifyBoth: true);
+        }
+    }
+
+    /**
+     * A member says something is wrong with a paid deal. The money stays held until an admin decides.
+     */
+    public function openDispute(User $actor, Deal $deal, DisputeReason $reason, ?string $details): Deal
+    {
+        $deal = DB::transaction(function () use ($actor, $deal, $reason, $details): Deal {
+            $deal = $this->locked($actor, $deal);
+            $allowed = in_array($deal->status, [DealStatus::Scheduled, DealStatus::Shipped], true)
+                && $this->payments->heldPayment($deal) !== null;
+            if (! $allowed) {
+                throw new ApiException(409, __('messages.disputes.not_allowed'), 'invalid_transition');
+            }
+
+            Dispute::query()->create([
+                'deal_id' => $deal->id,
+                'opened_by' => $actor->id,
+                'reason' => $reason,
+                'details' => filled($details) ? trim((string) $details) : null,
+                'status' => DisputeStatus::Open,
+                'previous_deal_status' => $deal->status->value,
+            ]);
+            $deal->forceFill(['status' => DealStatus::Disputed])->save();
+            $this->record($deal, $actor, 'disputed', ['reason' => $reason]);
+
+            return $deal;
+        });
+
+        return $this->announce($deal, $actor, 'disputed');
+    }
+
+    public function withdrawDispute(User $actor, Deal $deal): Deal
+    {
+        $deal = DB::transaction(function () use ($actor, $deal): Deal {
+            $deal = $this->locked($actor, $deal);
+            $dispute = $this->openDisputeOf($deal);
+            if ($deal->status !== DealStatus::Disputed || $dispute === null || $dispute->opened_by !== $actor->id) {
+                throw new ApiException(409, __('messages.deals.not_allowed_now'), 'invalid_transition');
+            }
+            $dispute->forceFill(['status' => DisputeStatus::Withdrawn, 'resolved_at' => now()])->save();
+            $deal->forceFill(['status' => DealStatus::from($dispute->previous_deal_status)])->save();
+            $this->record($deal, $actor, 'dispute_withdrawn');
+
+            return $deal;
+        });
+
+        return $this->announce($deal, $actor, 'dispute_withdrawn');
+    }
+
+    /**
+     * An admin's decision: refund the payer, release to the payee, or split ([refundMinor] back).
+     */
+    public function resolveDispute(User $admin, Deal $deal, DisputeStatus $outcome, ?int $refundMinor, ?string $note): Deal
+    {
+        $deal = DB::transaction(function () use ($admin, $deal, $outcome, $refundMinor, $note): Deal {
+            $deal = Deal::query()->lockForUpdate()->findOrFail($deal->id);
+            $dispute = $this->openDisputeOf($deal);
+            $held = $this->payments->heldPayment($deal);
+            if ($deal->status !== DealStatus::Disputed || $dispute === null || $held === null) {
+                throw new ApiException(409, __('messages.deals.not_allowed_now'), 'invalid_transition');
+            }
+
+            switch ($outcome) {
+                case DisputeStatus::ResolvedRefund:
+                    $this->payments->refund($held, null, $note, $admin);
+                    $this->releaseItems($deal);
+                    $deal->forceFill(['status' => DealStatus::Cancelled, 'cancelled_at' => now(), 'cancel_reason' => $note])->save();
+                    break;
+                case DisputeStatus::ResolvedSplit:
+                    if ($refundMinor === null || $refundMinor <= 0 || $refundMinor >= $held->escrowMinor() - $held->refunded_minor) {
+                        throw ValidationException::withMessages(['refund_minor' => __('messages.disputes.split_amount')]);
+                    }
+                    $this->payments->refund($held, $refundMinor, $note, $admin);
+                    $this->complete($deal, null);
+                    break;
+                case DisputeStatus::ResolvedRelease:
+                    $this->complete($deal, null);
+                    break;
+                default:
+                    throw new ApiException(422, __('messages.disputes.bad_outcome'), 'bad_outcome');
+            }
+
+            $dispute->forceFill([
+                'status' => $outcome,
+                'refund_minor' => $outcome === DisputeStatus::ResolvedSplit ? $refundMinor : null,
+                'resolution_note' => $note,
+                'resolved_by' => $admin->id,
+                'resolved_at' => now(),
+            ])->save();
+            $this->record($deal, null, 'dispute_resolved', ['outcome' => $outcome]);
+
+            return $deal;
+        });
+
+        return $this->announce($deal, null, 'dispute_resolved');
+    }
+
+    public function openDisputeOf(Deal $deal): ?Dispute
+    {
+        return Dispute::query()->where('deal_id', $deal->id)->where('status', DisputeStatus::Open->value)->latest('id')->first();
     }
 
     /**
@@ -383,16 +570,29 @@ class DealService
             }
         }
 
-        if (in_array($deal->status, DealStatus::inProgress(), true)) {
-            if ($isBuyer && in_array($deal->status, [DealStatus::Accepted, DealStatus::Scheduled], true)) {
+        if ($deal->status === DealStatus::Disputed) {
+            if ($this->openDisputeOf($deal)?->opened_by === $user->id) {
+                $actions[] = 'withdraw_dispute';
+            }
+        } elseif (in_array($deal->status, DealStatus::inProgress(), true)) {
+            $paid = $this->payments->heldPayment($deal) !== null;
+            if ($deal->status === DealStatus::AwaitingPayment && $this->payments->payerOf($deal)?->id === $user->id) {
+                $actions[] = 'pay';
+            }
+            $arrangeable = [DealStatus::Accepted, DealStatus::AwaitingPayment, DealStatus::Scheduled];
+            if ($isBuyer && in_array($deal->status, $arrangeable, true)) {
                 $actions[] = 'arrange';
             }
             if (! $isBuyer && $deal->status === DealStatus::Scheduled && $deal->delivery_method === DeliveryMethod::Shipping) {
                 $actions[] = 'mark_shipped';
             }
             $mine = $isBuyer ? $deal->buyer_received_at : $deal->seller_received_at;
-            if ($deal->status !== DealStatus::Accepted && $mine === null && ($isBuyer || $deal->kind === DealKind::Exchange)) {
+            $handingOver = in_array($deal->status, [DealStatus::Scheduled, DealStatus::Shipped], true);
+            if ($handingOver && $mine === null && ($isBuyer || $deal->kind === DealKind::Exchange)) {
                 $actions[] = 'confirm_received';
+            }
+            if ($handingOver && $paid) {
+                $actions[] = 'dispute';
             }
             $actions[] = 'cancel';
         }
@@ -410,6 +610,11 @@ class DealService
     private function complete(Deal $deal, ?User $actor): void
     {
         $deal->forceFill(['status' => DealStatus::Completed, 'completed_at' => now(), 'turn_user_id' => null])->save();
+
+        $held = $this->payments->heldPayment($deal);
+        if ($held !== null) {
+            $this->payments->release($held);
+        }
 
         Item::query()->whereKey($deal->item_id)->update(['status' => $deal->kind->completedItemStatus()->value]);
         $offered = $deal->offeredItems()->pluck('items.id');

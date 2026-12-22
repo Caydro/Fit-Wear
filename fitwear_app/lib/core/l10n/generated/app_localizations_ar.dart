@@ -1935,4 +1935,246 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get seeReviews => 'عرض التقييمات';
+
+  @override
+  String get dealStatusAwaitingPayment => 'في انتظار الدفع';
+
+  @override
+  String get dealStatusDisputed => 'قيد النزاع';
+
+  @override
+  String get cardPaid => 'تم الدفع. المبلغ محجوز لدى FitWear';
+
+  @override
+  String get cardDisputed => 'تم فتح نزاع';
+
+  @override
+  String get cardDisputeWithdrawn => 'تم سحب النزاع';
+
+  @override
+  String get cardDisputeResolved => 'تم الفصل في النزاع';
+
+  @override
+  String get actionPay => 'ادفع بأمان';
+
+  @override
+  String actionPayAmount(String amount) {
+    return 'ادفع $amount بأمان';
+  }
+
+  @override
+  String get actionDispute => 'الإبلاغ عن مشكلة';
+
+  @override
+  String get actionWithdrawDispute => 'سحب النزاع';
+
+  @override
+  String get withdrawDisputeTitle => 'سحب النزاع؟';
+
+  @override
+  String get doneDisputed => 'تم فتح النزاع. يبقى المبلغ محجوزًا حتى يقرر فريقنا.';
+
+  @override
+  String get doneDisputeWithdrawn => 'تم سحب النزاع.';
+
+  @override
+  String get paymentTitle => 'الدفع';
+
+  @override
+  String get paymentProtection => 'حماية المشتري';
+
+  @override
+  String get paymentTotal => 'الإجمالي';
+
+  @override
+  String get paymentRefundedAmount => 'المسترد';
+
+  @override
+  String get paymentHeldPayer => 'تم الدفع. يحتفظ FitWear بالمبلغ حتى تؤكد استلام القطعة.';
+
+  @override
+  String get paymentHeldPayee => 'تم الدفع. ستحصل على المبلغ بعد تأكيد المشتري.';
+
+  @override
+  String get paymentReleased => 'تم تحويل المبلغ إلى محفظة البائع.';
+
+  @override
+  String get paymentRefunded => 'تم استرداد المبلغ.';
+
+  @override
+  String get paymentPending => 'في انتظار إتمام الدفع.';
+
+  @override
+  String get disputeTitle => 'ما المشكلة؟';
+
+  @override
+  String get disputeNote => 'يبقى المبلغ محجوزًا بينما يراجع فريقنا المحادثة والصور.';
+
+  @override
+  String get disputeNotReceived => 'لم أستلمها';
+
+  @override
+  String get disputeNotAsDescribed => 'ليست كما في الوصف';
+
+  @override
+  String get disputeWrongSize => 'مقاس خاطئ';
+
+  @override
+  String get disputeCounterfeit => 'مقلدة';
+
+  @override
+  String get disputeOther => 'شيء آخر';
+
+  @override
+  String get disputeDetailsHint => 'ماذا حدث؟';
+
+  @override
+  String get disputeSend => 'فتح نزاع';
+
+  @override
+  String get disputeUnderReview => 'يراجع فريقنا الأمر.';
+
+  @override
+  String notifPaid(String item) {
+    return 'مبلغ $item محجوز بأمان';
+  }
+
+  @override
+  String notifDisputed(String name, String item) {
+    return 'فتح $name نزاعًا على $item';
+  }
+
+  @override
+  String notifDisputeWithdrawn(String name, String item) {
+    return 'سحب $name النزاع على $item';
+  }
+
+  @override
+  String notifDisputeResolved(String item) {
+    return 'تم الفصل في النزاع على $item';
+  }
+
+  @override
+  String get walletTitle => 'المحفظة';
+
+  @override
+  String get walletAvailable => 'المتاح';
+
+  @override
+  String walletPending(String amount) {
+    return '$amount محجوز حتى يؤكد المشترون';
+  }
+
+  @override
+  String get walletWithdraw => 'سحب';
+
+  @override
+  String walletMinimum(String amount) {
+    return 'يمكنك السحب بدءًا من $amount.';
+  }
+
+  @override
+  String get walletPayouts => 'عمليات السحب';
+
+  @override
+  String get walletHistory => 'السجل';
+
+  @override
+  String get walletHistoryEmpty => 'لا توجد حركات بعد.';
+
+  @override
+  String get walletMore => 'عرض المزيد';
+
+  @override
+  String get walletEntrySale => 'دفعة مبيعات';
+
+  @override
+  String get walletEntryPayout => 'سحب';
+
+  @override
+  String get walletEntryPayoutReturned => 'استرجاع سحب';
+
+  @override
+  String get walletEntryOther => 'تسوية';
+
+  @override
+  String walletAvailableAmount(String amount) {
+    return 'المتاح: $amount';
+  }
+
+  @override
+  String get payoutRequested => 'مطلوب';
+
+  @override
+  String get payoutApproved => 'معتمد';
+
+  @override
+  String get payoutPaid => 'تم التحويل';
+
+  @override
+  String get payoutRejected => 'مرفوض';
+
+  @override
+  String get payoutFailed => 'فشل';
+
+  @override
+  String get payoutAmount => 'المبلغ';
+
+  @override
+  String get payoutAll => 'الكل';
+
+  @override
+  String payoutAmountError(String minimum) {
+    return 'من $minimum وحتى رصيدك المتاح.';
+  }
+
+  @override
+  String payoutYouReceive(String net, String fee) {
+    return 'ستستلم $net بعد رسوم $fee.';
+  }
+
+  @override
+  String get payoutMobileWallet => 'محفظة هاتف';
+
+  @override
+  String get payoutBank => 'حساب بنكي';
+
+  @override
+  String get payoutAccountName => 'اسم صاحب الحساب';
+
+  @override
+  String get payoutWalletPhone => 'رقم المحفظة';
+
+  @override
+  String get payoutBankName => 'البنك';
+
+  @override
+  String get payoutIban => 'رقم الآيبان';
+
+  @override
+  String get payoutRequired => 'مطلوب';
+
+  @override
+  String get payoutPhoneError => 'أدخل رقم هاتف مصري.';
+
+  @override
+  String get payoutIbanError => 'الآيبان المصري يبدأ بـ EG ومكوّن من 29 خانة.';
+
+  @override
+  String get payoutReviewNote => 'تتم مراجعة أول عمليات سحب من فريقنا قبل التحويل.';
+
+  @override
+  String get payoutSent => 'تم طلب السحب. سنخبرك عند التحويل.';
+
+  @override
+  String get invoicesTitle => 'الإيصالات والفواتير';
+
+  @override
+  String get invoicesEmpty => 'لا توجد إيصالات بعد';
+
+  @override
+  String get invoiceReceipt => 'إيصال دفع';
+
+  @override
+  String get invoiceCommission => 'فاتورة عمولة';
 }

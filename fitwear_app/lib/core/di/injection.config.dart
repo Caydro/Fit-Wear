@@ -125,6 +125,7 @@ import 'package:fit_wear/features/settings/data/repositories/settings_repository
     as _i625;
 import 'package:fit_wear/features/settings/domain/repositories/settings_repository.dart'
     as _i886;
+import 'package:fit_wear/features/wallet/data/wallet_repository.dart' as _i967;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
@@ -228,6 +229,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i685.RealtimeAuthorizer>(
       () => _i685.RealtimeAuthorizer(gh<_i202.ApiClient>()),
+    );
+    gh.lazySingleton<_i967.WalletRepository>(
+      () => _i967.WalletRepositoryImpl(
+        gh<_i202.ApiClient>(),
+        gh<_i145.ErrorMapper>(),
+      ),
     );
     gh.factory<_i842.LocationPermissionViewModel>(
       () => _i842.LocationPermissionViewModel(

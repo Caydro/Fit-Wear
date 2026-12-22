@@ -35,6 +35,11 @@ Laravel 13 REST API for **FitWear, Clothes Exchange**. The Flutter app is in `..
 | `FCM_PROJECT_ID` / `FCM_CREDENTIALS_PATH` | empty | Firebase project and the service-account JSON path (keep it outside the web root) |
 | `FITWEAR_OFFER_TTL_HOURS` | 48 | Unanswered offers expire after this |
 | `FITWEAR_AUTO_CONFIRM_HOURS` | 72 | An exchange confirmed by one side completes after this |
+| `PAYMENTS_GATEWAY` | fake | `fake` (local test checkout, refused in production) or `paymob` |
+| `PAYMOB_SECRET_KEY` / `PAYMOB_PUBLIC_KEY` / `PAYMOB_HMAC_SECRET` | empty | Paymob credentials (dashboard) |
+| `PAYMOB_INTEGRATION_IDS` | empty | Comma-separated integration IDs offered at checkout |
+| `PAYMENTS_FALLBACK_EMAIL` | payments@fitwear.app | Sent to Paymob for members without an email |
+| `PAYOUTS_MANUAL_COUNT` | 3 | A member's first payouts wait for admin approval |
 | `MAIL_MAILER` | log | Password reset codes go to `storage/logs/laravel.log` while this is `log` |
 
 All other tunables are in `config/fitwear.php`. Fees and feature flags live in the database (`fee_settings`, `app_settings`).
@@ -59,6 +64,8 @@ Member: `GET|PUT|DELETE /me`, `POST|DELETE /me/avatar`, `GET|PUT /me/sizes`, `GE
 Items: `GET /items` (filters, `sort=nearest|newest|price_asc|price_desc|popular`, `lat`/`lng`/`radius_km`, cursor), `/items/count`, `/items/map?bbox=s,w,n,e`, `/items/{id}`, `/items/{id}/similar`, `/search/suggestions?q=`, `/users/{id}`, `/users/{id}/items`. Member: `POST /items`, `PUT|DELETE /items/{id}`, publish, status, photos, `GET /me/items`, `POST|DELETE /items/{id}/favorite`, `GET /me/favorites`, `GET|POST /me/saved-searches`, `PUT|DELETE /me/saved-searches/{id}`, `GET /fees/preview`.
 
 Deals: `POST /items/{id}/deals`, `GET /deals?role=buying|selling&state=open|closed`, `GET /deals/{id}`, `POST /deals/{id}/counter|accept|decline|cancel|arrange|ship|received|review`. Chat: `POST /items/{id}/conversation`, `GET /conversations`, `GET /conversations/unread`, `GET /conversations/{id}`, `GET|POST /conversations/{id}/messages`, `POST /conversations/{id}/read|typing`. Safety: `GET /me/blocks`, `POST|DELETE /users/{id}/block`. Notifications: `GET /me/notifications`, `POST /me/notifications/read`, `POST|DELETE /me/devices`. Public: `GET /users/{id}/reviews`. Realtime auth: `POST /broadcasting/auth` (private channels `users.{id}` and `conversations.{id}`).
+
+Money: `POST /deals/{id}/pay` (hosted checkout link), `POST /deals/{id}/dispute`, `POST /deals/{id}/dispute/withdraw`, `GET /me/wallet`, `GET /me/wallet/transactions`, `GET|POST /me/payouts`, `GET /me/invoices`, `GET /me/invoices/{number}/link`. Provider callback: `POST /payments/webhooks/{gateway}` (signature-verified, no token).
 
 Run `php artisan storage:link` once so profile photos are served from `public/storage`.
 
