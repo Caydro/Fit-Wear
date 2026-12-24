@@ -12,6 +12,9 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class EnsureAccountActive
 {
+    /**
+     * Stops a suspended member, even with a token that is still valid.
+     */
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();

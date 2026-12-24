@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Log;
  */
 class LogSmsProvider implements SmsProvider
 {
+    /**
+     * Writes the SMS to the log instead of sending it. Refused in production.
+     */
     public function send(string $phoneE164, string $message): void
     {
         Log::channel(config('logging.default'))->info('SMS (log driver)', [

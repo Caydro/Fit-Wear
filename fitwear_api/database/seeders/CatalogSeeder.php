@@ -29,6 +29,9 @@ class CatalogSeeder extends Seeder
 
     private const ONE_SIZE = ['letter'];
 
+    /**
+     * Categories, materials, colours and tags. Safe to run again.
+     */
     public function run(): void
     {
         $this->seedCategories();

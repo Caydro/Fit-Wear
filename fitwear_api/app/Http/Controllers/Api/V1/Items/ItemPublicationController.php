@@ -14,6 +14,9 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Putting a listing online, pausing it and bringing it back.
+ */
 class ItemPublicationController extends Controller
 {
     public function __construct(private ListingService $listings) {}

@@ -40,6 +40,9 @@ class AdminActions
         private LookupCache $lookups,
     ) {}
 
+    /**
+     * Suspends or restores a member. Suspending signs them out everywhere.
+     */
     public function setUserStatus(User $staff, User $member, UserStatus $status, ?string $note = null): User
     {
         $this->assertStaff($staff);
@@ -58,6 +61,9 @@ class AdminActions
         return $member;
     }
 
+    /**
+     * Makes someone staff, or a normal member again.
+     */
     public function setUserRole(User $admin, User $member, UserRole $role): User
     {
         $this->assertAdmin($admin);
@@ -90,6 +96,9 @@ class AdminActions
         return $item;
     }
 
+    /**
+     * Closes a report with a decision.
+     */
     public function resolveReport(User $staff, Report $report, ReportStatus $outcome, ?string $resolution): Report
     {
         $this->assertStaff($staff);
@@ -104,6 +113,9 @@ class AdminActions
         return $report;
     }
 
+    /**
+     * Allows a withdrawal to be paid.
+     */
     public function approvePayout(User $admin, Payout $payout): Payout
     {
         $this->assertAdmin($admin);
@@ -113,6 +125,9 @@ class AdminActions
         return $result;
     }
 
+    /**
+     * Records that the bank transfer was made.
+     */
     public function markPayoutPaid(User $admin, Payout $payout, ?string $reference): Payout
     {
         $this->assertAdmin($admin);
@@ -123,6 +138,9 @@ class AdminActions
         return $result;
     }
 
+    /**
+     * Refuses a withdrawal and returns the money to the wallet.
+     */
     public function reversePayout(User $admin, Payout $payout, PayoutStatus $outcome, ?string $note): Payout
     {
         $this->assertAdmin($admin);
@@ -133,6 +151,9 @@ class AdminActions
         return $result;
     }
 
+    /**
+     * Decides who gets the held money.
+     */
     public function resolveDispute(User $admin, Deal $deal, DisputeStatus $outcome, ?int $refundMinor, ?string $note): Deal
     {
         $this->assertAdmin($admin);
@@ -159,6 +180,9 @@ class AdminActions
         $this->audit->record($admin, 'fee.set', null, [$key->value => $before], [$key->value => $value]);
     }
 
+    /**
+     * Changes an app switch and records it.
+     */
     public function setSetting(User $admin, string $key, mixed $value): void
     {
         $this->assertAdmin($admin);

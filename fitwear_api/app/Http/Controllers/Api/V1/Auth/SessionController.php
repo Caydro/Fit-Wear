@@ -13,8 +13,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Signing in with email and password, and signing out.
+ */
 class SessionController extends Controller
 {
+    /** A valid bcrypt hash (cost 12, like real ones) of a random string that was thrown away. */
+    private const NO_MATCH_HASH = '$2y$12$osoa1if2XMLpfP3nN6D7He420TdBszLMLTutW9OK4GOmiaMcCEVNi';
+
     public function __construct(private TokenService $tokens) {}
 
     /**
@@ -24,7 +30,11 @@ class SessionController extends Controller
     {
         $user = User::query()->where('email', $request->validated('email'))->first();
 
-        if ($user === null || ! Hash::check($request->validated('password'), (string) $user->password)) {
+        // An unknown email is compared too, against a hash nothing matches: answering faster
+        // would tell an attacker which emails have an account.
+        $matches = Hash::check($request->validated('password'), $user?->password ?? self::NO_MATCH_HASH);
+
+        if ($user === null || $user->password === null || ! $matches) {
             throw ValidationException::withMessages(['email' => __('auth.failed')]);
         }
 

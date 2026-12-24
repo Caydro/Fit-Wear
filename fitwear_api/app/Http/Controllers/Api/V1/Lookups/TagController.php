@@ -10,8 +10,14 @@ use App\Support\Lookups\LookupCache;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * Tags that describe style and season.
+ */
 class TagController extends Controller
 {
+    /**
+     * All active tags.
+     */
     public function index(Request $request, LookupCache $cache): JsonResponse
     {
         $items = $cache->remember('tags', fn (): array => LookupResource::collection(

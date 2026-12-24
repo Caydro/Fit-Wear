@@ -4,6 +4,9 @@ namespace App\Http\Requests\Me;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * A saved place. Changes may send only some fields.
+ */
 class AddressRequest extends FormRequest
 {
     public const MAX_ADDRESSES = 10;

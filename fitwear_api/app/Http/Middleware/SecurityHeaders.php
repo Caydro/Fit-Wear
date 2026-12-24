@@ -6,8 +6,14 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * Tells browsers not to guess file types, not to show the site in a frame, and to use HTTPS.
+ */
 class SecurityHeaders
 {
+    /**
+     * Adds the headers to every answer.
+     */
     public function handle(Request $request, Closure $next): Response
     {
         $response = $next($request);

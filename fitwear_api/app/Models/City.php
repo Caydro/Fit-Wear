@@ -8,11 +8,17 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * A city with its position, used for distances.
+ */
 #[Fillable(['slug', 'name_en', 'name_ar', 'governorate_en', 'governorate_ar', 'latitude', 'longitude', 'is_active', 'sort'])]
 class City extends Model
 {
     use FlushesLookupCache, HasLocalizedName;
 
+    /**
+     * The governorate in the current language.
+     */
     public function localizedGovernorate(?string $locale = null): string
     {
         return ($locale ?? app()->getLocale()) === 'ar' ? $this->governorate_ar : $this->governorate_en;

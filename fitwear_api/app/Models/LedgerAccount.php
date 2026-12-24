@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * An account in the books: a member's wallet or one of ours.
+ */
 #[Fillable(['code', 'type', 'user_id', 'currency'])]
 class LedgerAccount extends Model
 {

@@ -12,6 +12,9 @@ use Illuminate\Database\Seeder;
  */
 class SizeSystemSeeder extends Seeder
 {
+    /**
+     * All sizes for clothes and shoes. Safe to run again.
+     */
     public function run(): void
     {
         $systems = [

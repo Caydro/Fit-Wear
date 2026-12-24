@@ -28,6 +28,9 @@ class NewMessage extends Notification
         return [PushChannel::class];
     }
 
+    /**
+     * The sender's name and the start of the message. Hidden contact details stay hidden.
+     */
     public function toPush(User $notifiable): PushMessage
     {
         $locale = $notifiable->locale ?? config('app.locale');

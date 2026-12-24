@@ -18,8 +18,14 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
+/**
+ * The admin panel at /admin.
+ */
 class AdminPanelProvider extends PanelProvider
 {
+    /**
+     * Sign-in, colours and pages of the panel.
+     */
     public function panel(Panel $panel): Panel
     {
         return $panel
@@ -27,6 +33,8 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            // Staff start with a one-time password; here they choose their own.
+            ->profile()
             ->brandName('FitWear admin')
             ->colors([
                 // FitWear crimson from the logo.

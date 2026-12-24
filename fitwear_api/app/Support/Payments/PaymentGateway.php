@@ -13,8 +13,14 @@ use Illuminate\Http\Request;
  */
 interface PaymentGateway
 {
+    /**
+     * The name used in the webhook address.
+     */
     public function name(): string;
 
+    /**
+     * Opens a payment page at the provider.
+     */
     public function createCheckout(Payment $payment, User $payer, string $description): CheckoutSession;
 
     /**
@@ -23,5 +29,8 @@ interface PaymentGateway
      */
     public function parseWebhook(Request $request): ?GatewayEvent;
 
+    /**
+     * Gives money back to the buyer.
+     */
     public function refund(Payment $payment, int $amountMinor): RefundResult;
 }

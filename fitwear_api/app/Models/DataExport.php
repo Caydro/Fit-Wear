@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * A copy of a member's data. The file expires.
+ */
 #[Fillable(['user_id', 'status', 'path', 'expires_at'])]
 #[Hidden(['path'])]
 class DataExport extends Model

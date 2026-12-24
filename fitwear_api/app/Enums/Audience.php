@@ -2,6 +2,9 @@
 
 namespace App\Enums;
 
+/**
+ * Who a piece of clothing is for.
+ */
 enum Audience: string
 {
     case Men = 'men';

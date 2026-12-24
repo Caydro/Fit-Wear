@@ -27,6 +27,9 @@ class BrandFactory extends Factory
         ];
     }
 
+    /**
+     * An Egyptian brand.
+     */
     public function local(): static
     {
         return $this->state(fn (): array => ['is_local' => true]);

@@ -17,6 +17,9 @@ class ContactMasker
 
     private const URL = '/\b(?:https?:\/\/|www\.)\S+|\b[a-z0-9\-]+\.(?:com|net|org|me|io|co|eg|app|link|ly|gl|to)(?:\/\S*)?/iu';
 
+    /**
+     * Replaces emails, links and phone numbers with dots.
+     */
     public function mask(string $text): string
     {
         foreach ([self::EMAIL, self::URL, self::PHONE] as $pattern) {
@@ -26,6 +29,9 @@ class ContactMasker
         return $text;
     }
 
+    /**
+     * Whether there is anything to hide.
+     */
     public function containsContact(string $text): bool
     {
         return $this->mask($text) !== $text;

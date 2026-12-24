@@ -13,6 +13,9 @@ use App\Support\Http\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * The inbox and the messages in a chat.
+ */
 class ConversationController extends Controller
 {
     public const RELATIONS = ['item.media', 'item.sizeValue', 'item.city', 'buyer.profile.city', 'buyer.media', 'seller.profile.city', 'seller.media', 'latestMessage.sender', 'latestMessage.deal', 'latestMessage.meetingPlace.proposer', 'openMeetingPlaces.proposer'];
@@ -56,6 +59,9 @@ class ConversationController extends Controller
         return ApiResponse::success($this->present($request, $conversation));
     }
 
+    /**
+     * One chat, for its two members only.
+     */
     public function show(Request $request, Conversation $conversation): JsonResponse
     {
         abort_unless($conversation->involves($request->user()), 404);
@@ -96,12 +102,16 @@ class ConversationController extends Controller
         ]);
     }
 
+    /**
+     * Sends a text or a photo.
+     */
     public function send(Request $request, Conversation $conversation): JsonResponse
     {
         abort_unless($conversation->involves($request->user()), 404);
         $data = $request->validate([
             'body' => ['required_without:photo', 'nullable', 'string', 'max:'.config('fitwear.deals.message_max')],
-            'photo' => ['required_without:body', 'nullable', 'image', 'mimes:jpeg,png,webp,heic', 'max:10240'],
+            // The size in pixels is checked first: opening a huge picture would exhaust the server's memory.
+            'photo' => ['required_without:body', 'nullable', 'image', 'mimes:jpeg,png,webp', 'max:10240', 'dimensions:max_width=8000,max_height=8000'],
         ]);
 
         $message = $request->hasFile('photo')
@@ -113,6 +123,9 @@ class ConversationController extends Controller
         return ApiResponse::success((new MessageResource($message))->resolve($request), status: 201);
     }
 
+    /**
+     * Marks everything in the chat as read.
+     */
     public function read(Request $request, Conversation $conversation): JsonResponse
     {
         abort_unless($conversation->involves($request->user()), 404);
@@ -121,6 +134,9 @@ class ConversationController extends Controller
         return ApiResponse::success(null);
     }
 
+    /**
+     * Tells the other member that this one is writing.
+     */
     public function typing(Request $request, Conversation $conversation): JsonResponse
     {
         abort_unless($conversation->involves($request->user()), 404);

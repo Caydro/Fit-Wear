@@ -11,6 +11,9 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SetLocaleFromHeader
 {
+    /**
+     * Answers in Arabic or English, as the app asked.
+     */
     public function handle(Request $request, Closure $next): Response
     {
         /** @var list<string> $supported */

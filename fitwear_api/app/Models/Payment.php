@@ -10,6 +10,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
+/**
+ * What a buyer paid for a deal, split into item, fees and VAT.
+ */
 #[Hidden(['checkout_url'])]
 #[Fillable(['deal_id', 'payer_id', 'payee_id', 'gateway', 'status', 'currency', 'item_minor', 'top_up_minor', 'protection_fee_minor', 'protection_vat_minor', 'total_minor', 'refunded_minor', 'gateway_reference', 'gateway_transaction_id', 'checkout_url', 'expires_at', 'paid_at', 'failed_at', 'released_at'])]
 class Payment extends Model

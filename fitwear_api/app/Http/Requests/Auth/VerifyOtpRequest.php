@@ -4,6 +4,9 @@ namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * The code from the SMS.
+ */
 class VerifyOtpRequest extends FormRequest
 {
     public function authorize(): bool

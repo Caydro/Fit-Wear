@@ -28,6 +28,9 @@ class MessageSent implements ShouldBroadcastNow
         ];
     }
 
+    /**
+     * The event name the app listens for.
+     */
     public function broadcastAs(): string
     {
         return 'message.sent';

@@ -4,6 +4,9 @@ namespace App\Http\Requests\Auth;
 
 use Illuminate\Validation\Rules\Password;
 
+/**
+ * Setting a new password with the emailed code.
+ */
 class ResetPasswordRequest extends ForgotPasswordRequest
 {
     /**

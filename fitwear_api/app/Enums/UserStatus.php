@@ -2,6 +2,9 @@
 
 namespace App\Enums;
 
+/**
+ * Whether an account may be used.
+ */
 enum UserStatus: string
 {
     case Active = 'active';

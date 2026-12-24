@@ -11,8 +11,14 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
+/**
+ * Reporting an item, a member or a message.
+ */
 class ReportController extends Controller
 {
+    /**
+     * Files a report. Reporting the same thing again changes nothing.
+     */
     public function store(Request $request, ReportService $reports): JsonResponse
     {
         $data = $request->validate([

@@ -15,6 +15,9 @@ class NearestCityResolver
     /** Points further than this from every known city get no city. */
     private const MAX_DISTANCE_KM = 60.0;
 
+    /**
+     * The closest known city, or null when all are too far away.
+     */
     public function resolve(float $latitude, float $longitude): ?City
     {
         $best = null;

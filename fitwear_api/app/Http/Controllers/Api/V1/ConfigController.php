@@ -15,6 +15,9 @@ use Illuminate\Http\JsonResponse;
  */
 class ConfigController extends Controller
 {
+    /**
+     * What the app needs at startup: versions, limits, fees and switches.
+     */
     public function __invoke(LookupCache $cache, AppSettings $settings, FeeSettings $fees): JsonResponse
     {
         $data = $cache->remember('config', fn (): array => [

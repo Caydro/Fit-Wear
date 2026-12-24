@@ -12,6 +12,9 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
+/**
+ * One entry in a chat: text, photo, deal or meeting place.
+ */
 #[Fillable(['conversation_id', 'sender_id', 'type', 'body', 'deal_id', 'meeting_place_id'])]
 class Message extends Model implements HasMedia
 {
@@ -56,11 +59,17 @@ class Message extends Model implements HasMedia
         return $this->belongsTo(MeetingPlace::class);
     }
 
+    /**
+     * One photo per message.
+     */
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('photo')->singleFile();
     }
 
+    /**
+     * Smaller copies for the chat and for full screen.
+     */
     public function registerMediaConversions(?Media $media = null): void
     {
         $this->addMediaConversion('medium')->fit(Fit::Max, 1200, 1200)->format('webp')->nonQueued();

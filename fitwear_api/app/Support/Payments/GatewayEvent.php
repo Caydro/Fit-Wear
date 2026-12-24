@@ -20,6 +20,9 @@ final readonly class GatewayEvent
         public array $payload,
     ) {}
 
+    /**
+     * The same event always gives the same key, so a repeat is ignored.
+     */
     public function eventKey(string $gateway): string
     {
         return $gateway.':'.$this->transactionId.':'.($this->isRefund ? 'refund' : ($this->success ? 'paid' : 'failed'));

@@ -9,6 +9,9 @@ use App\Models\User;
  */
 trait AdminOnly
 {
+    /**
+     * Moderators don't see these pages at all.
+     */
     public static function canViewAny(): bool
     {
         $user = auth()->user();

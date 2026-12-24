@@ -16,6 +16,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 
+/**
+ * Finding items, for members and guests.
+ */
 class ItemSearchController extends Controller
 {
     private const MAP_LIMIT = 300;

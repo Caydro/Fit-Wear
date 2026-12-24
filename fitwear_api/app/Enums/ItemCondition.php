@@ -2,6 +2,9 @@
 
 namespace App\Enums;
 
+/**
+ * How worn an item is.
+ */
 enum ItemCondition: string
 {
     case NewWithTags = 'new_with_tags';

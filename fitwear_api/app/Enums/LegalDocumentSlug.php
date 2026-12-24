@@ -2,6 +2,9 @@
 
 namespace App\Enums;
 
+/**
+ * The legal texts members can read and accept.
+ */
 enum LegalDocumentSlug: string
 {
     case Terms = 'terms';

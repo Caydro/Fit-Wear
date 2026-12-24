@@ -29,6 +29,9 @@ class LookupCache
         return $this->cache->remember($fullKey, config('fitwear.lookups.cache_ttl_seconds'), $callback);
     }
 
+    /**
+     * Forgets all saved lists.
+     */
     public function flush(): void
     {
         $version = (int) $this->cache->get(self::VERSION_KEY, 1);

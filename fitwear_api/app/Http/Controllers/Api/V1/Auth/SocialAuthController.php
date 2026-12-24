@@ -12,8 +12,14 @@ use App\Services\Auth\TokenService;
 use App\Support\Http\ApiResponse;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * Signing in with Google or Apple.
+ */
 class SocialAuthController extends Controller
 {
+    /**
+     * Checks the provider's token, then finds or creates the member.
+     */
     public function __invoke(
         SocialSignInRequest $request,
         SocialTokenVerifier $verifier,

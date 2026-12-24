@@ -7,6 +7,9 @@ namespace App\Filament\Support;
  */
 final class Money
 {
+    /**
+     * Smallest units as a readable amount, e.g. 45050 as 450.50 EGP.
+     */
     public static function format(?int $minor, ?string $currency = null): string
     {
         $currency ??= (string) config('fitwear.currency.code');

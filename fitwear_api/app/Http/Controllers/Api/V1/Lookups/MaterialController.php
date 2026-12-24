@@ -10,8 +10,14 @@ use App\Support\Lookups\LookupCache;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * Materials to choose from.
+ */
 class MaterialController extends Controller
 {
+    /**
+     * All active materials.
+     */
     public function index(Request $request, LookupCache $cache): JsonResponse
     {
         $items = $cache->remember('materials', fn (): array => LookupResource::collection(

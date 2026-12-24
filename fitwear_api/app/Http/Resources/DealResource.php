@@ -7,6 +7,7 @@ use App\Models\Deal;
 use App\Models\Dispute;
 use App\Models\Payment;
 use App\Models\User;
+use App\Services\Chat\ContactMasker;
 use App\Services\Deals\DealService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -49,7 +50,10 @@ class DealResource extends JsonResource
                 ...$money($this->top_up_minor),
                 'payer' => $this->top_up_payer?->value,
             ],
-            'message' => $this->message,
+            // Contact details stay hidden until both agree, as in the chat.
+            'message' => $this->accepted_at === null && $this->message !== null
+                ? app(ContactMasker::class)->mask($this->message)
+                : $this->message,
             'payment' => $this->paymentSummary($viewer),
             'dispute' => $this->disputeSummary($viewer),
             'other_party' => new UserSummaryResource($isBuyer ? $this->seller : $this->buyer),

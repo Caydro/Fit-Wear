@@ -16,6 +16,9 @@ use Illuminate\Support\Str;
 #[Description('Create or promote an admin panel account')]
 class CreateStaff extends Command
 {
+    /**
+     * Creates the staff account, or makes an existing one staff, and prints a one-time password.
+     */
     public function handle(): int
     {
         $role = UserRole::tryFrom((string) $this->option('role'));

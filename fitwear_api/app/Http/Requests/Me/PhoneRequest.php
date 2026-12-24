@@ -6,6 +6,9 @@ use App\Http\Requests\Auth\SendOtpRequest;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * A new phone number, and its code in the second step.
+ */
 class PhoneRequest extends FormRequest
 {
     public function authorize(): bool

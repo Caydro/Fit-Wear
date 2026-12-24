@@ -51,6 +51,9 @@ enum DealStatus: string
         return [...self::negotiating(), ...self::inProgress()];
     }
 
+    /**
+     * Still going: being negotiated or carried out.
+     */
     public function isOpen(): bool
     {
         return in_array($this, self::open(), true);

@@ -4,6 +4,9 @@ namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * Signing in with email and password.
+ */
 class LoginRequest extends FormRequest
 {
     public function authorize(): bool
@@ -23,6 +26,9 @@ class LoginRequest extends FormRequest
         ];
     }
 
+    /**
+     * Emails are compared in lower case.
+     */
     protected function prepareForValidation(): void
     {
         if (is_string($this->input('email'))) {

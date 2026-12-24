@@ -2,6 +2,9 @@
 
 namespace App\Enums;
 
+/**
+ * What was reported.
+ */
 enum ReportTarget: string
 {
     case Item = 'item';

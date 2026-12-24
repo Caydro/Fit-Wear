@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * A receipt or commission invoice. Numbers run without gaps, as tax rules ask.
+ */
 #[Fillable(['number', 'type', 'user_id', 'payment_id', 'deal_id', 'currency', 'lines', 'subtotal_minor', 'vat_minor', 'total_minor', 'issued_at'])]
 class Invoice extends Model
 {

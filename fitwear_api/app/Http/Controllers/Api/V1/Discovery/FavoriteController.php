@@ -12,6 +12,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Items a member saved.
+ */
 class FavoriteController extends Controller
 {
     /**
@@ -40,6 +43,9 @@ class FavoriteController extends Controller
         return ApiResponse::success(['is_favorite' => true, 'favorites_count' => $item->refresh()->favorites_count], __('messages.discovery.saved'));
     }
 
+    /**
+     * Removes an item from the saved ones. Fine to repeat.
+     */
     public function destroy(Request $request, Item $item): JsonResponse
     {
         DB::transaction(function () use ($request, $item): void {

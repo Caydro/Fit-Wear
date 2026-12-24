@@ -92,21 +92,33 @@ class Deal extends Model
         return $this->hasMany(Review::class);
     }
 
+    /**
+     * Whether this member is one of the two in the deal.
+     */
     public function involves(?User $user): bool
     {
         return $user !== null && in_array($user->id, [$this->buyer_id, $this->seller_id], true);
     }
 
+    /**
+     * Which side this member is on.
+     */
     public function partyOf(User $user): DealParty
     {
         return $user->id === $this->buyer_id ? DealParty::Buyer : DealParty::Seller;
     }
 
+    /**
+     * The member on the other side.
+     */
     public function otherPartyId(User $user): int
     {
         return $user->id === $this->buyer_id ? $this->seller_id : $this->buyer_id;
     }
 
+    /**
+     * Whether this member has to answer now.
+     */
     public function isTurnOf(User $user): bool
     {
         return $this->turn_user_id === $user->id;

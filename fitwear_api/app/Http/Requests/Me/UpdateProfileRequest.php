@@ -5,6 +5,9 @@ namespace App\Http\Requests\Me;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * The profile fields a member may change.
+ */
 class UpdateProfileRequest extends FormRequest
 {
     public function authorize(): bool

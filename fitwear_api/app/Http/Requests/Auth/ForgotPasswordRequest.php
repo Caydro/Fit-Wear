@@ -4,6 +4,9 @@ namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * Asking for a password code.
+ */
 class ForgotPasswordRequest extends FormRequest
 {
     public function authorize(): bool
@@ -21,6 +24,9 @@ class ForgotPasswordRequest extends FormRequest
         ];
     }
 
+    /**
+     * Emails are compared in lower case.
+     */
     protected function prepareForValidation(): void
     {
         if (is_string($this->input('email'))) {

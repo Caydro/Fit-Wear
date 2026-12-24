@@ -6,6 +6,9 @@ use App\Models\Concerns\FlushesLookupCache;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * One switch or value that is changed without a new release.
+ */
 #[Fillable(['key', 'value'])]
 class AppSetting extends Model
 {

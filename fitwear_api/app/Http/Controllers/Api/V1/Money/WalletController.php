@@ -17,10 +17,16 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * A member's money, withdrawals and invoices.
+ */
 class WalletController extends Controller
 {
     public function __construct(private PayoutService $payouts, private Ledger $ledger) {}
 
+    /**
+     * What can be withdrawn and what is still held.
+     */
     public function show(Request $request): JsonResponse
     {
         return ApiResponse::success($this->payouts->summary($request->user()));
@@ -51,6 +57,9 @@ class WalletController extends Controller
         ]);
     }
 
+    /**
+     * This member's withdrawals.
+     */
     public function payouts(Request $request): JsonResponse
     {
         $items = Payout::query()->where('user_id', $request->user()->id)->latest('id')->limit(50)->get();
@@ -58,6 +67,9 @@ class WalletController extends Controller
         return ApiResponse::success($items->map(fn (Payout $payout): array => $this->presentPayout($payout))->values());
     }
 
+    /**
+     * Asks to withdraw money. The first ones are checked by an admin.
+     */
     public function requestPayout(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -82,6 +94,9 @@ class WalletController extends Controller
         return ApiResponse::success($this->presentPayout($payout), __('messages.payouts.requested'), 201);
     }
 
+    /**
+     * This member's receipts and invoices.
+     */
     public function invoices(Request $request): JsonResponse
     {
         $page = Invoice::query()->where('user_id', $request->user()->id)->orderByDesc('id')
@@ -111,6 +126,9 @@ class WalletController extends Controller
         ]);
     }
 
+    /**
+     * The PDF, through a signed link that expires.
+     */
     public function download(Invoice $invoice): Response
     {
         $invoice->load('user');

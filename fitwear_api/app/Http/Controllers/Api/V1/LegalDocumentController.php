@@ -10,6 +10,9 @@ use App\Support\Http\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * Terms, privacy policy and prohibited items.
+ */
 class LegalDocumentController extends Controller
 {
     /**

@@ -13,6 +13,9 @@ enum PayoutStatus: string
     case Rejected = 'rejected';
     case Failed = 'failed';
 
+    /**
+     * Money has left the wallet but hasn't arrived yet.
+     */
     public function isOpen(): bool
     {
         return in_array($this, [self::Requested, self::Approved], true);

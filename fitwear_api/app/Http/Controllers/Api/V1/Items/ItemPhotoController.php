@@ -14,10 +14,16 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\File;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
+/**
+ * The photos of a listing.
+ */
 class ItemPhotoController extends Controller
 {
     public function __construct(private ListingService $listings) {}
 
+    /**
+     * Adds a photo.
+     */
     public function store(Request $request, Item $item): JsonResponse
     {
         Gate::authorize('update', $item);
@@ -32,6 +38,9 @@ class ItemPhotoController extends Controller
         return ApiResponse::success(ItemPhotoResource::make($media)->resolve($request), __('messages.listing.photo_added'), 201);
     }
 
+    /**
+     * Removes a photo. A live listing keeps at least one.
+     */
     public function destroy(Request $request, Item $item, Media $media): JsonResponse
     {
         Gate::authorize('update', $item);
@@ -40,6 +49,9 @@ class ItemPhotoController extends Controller
         return ApiResponse::success(null, __('messages.listing.photo_removed'));
     }
 
+    /**
+     * Changes the order; the first photo is the cover.
+     */
     public function order(Request $request, Item $item): JsonResponse
     {
         Gate::authorize('update', $item);

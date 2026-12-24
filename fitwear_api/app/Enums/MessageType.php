@@ -2,6 +2,9 @@
 
 namespace App\Enums;
 
+/**
+ * What kind of entry a chat message is.
+ */
 enum MessageType: string
 {
     case Text = 'text';

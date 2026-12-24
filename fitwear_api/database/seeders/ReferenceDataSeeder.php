@@ -18,6 +18,9 @@ use Illuminate\Support\Str;
  */
 class ReferenceDataSeeder extends Seeder
 {
+    /**
+     * Cities, brands, fees and app settings. Safe to run again.
+     */
     public function run(): void
     {
         $this->seedCities();

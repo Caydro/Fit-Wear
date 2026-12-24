@@ -16,6 +16,9 @@ use Illuminate\Support\Facades\DB;
  */
 class ReviewService
 {
+    /**
+     * Saves a review and updates the other member's rating.
+     */
     public function create(User $reviewer, Deal $deal, int $rating, ?string $comment): Review
     {
         if (! $deal->involves($reviewer)) {

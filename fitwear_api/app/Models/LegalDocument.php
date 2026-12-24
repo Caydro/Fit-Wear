@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * One version of a legal text. New versions are added, old ones stay.
+ */
 #[Fillable(['slug', 'locale', 'version', 'title', 'body', 'published_at'])]
 class LegalDocument extends Model
 {

@@ -20,6 +20,9 @@ class PasswordResetService
 
     public function __construct(private TokenService $tokens) {}
 
+    /**
+     * Emails a code, or quietly does nothing when there is no such account.
+     */
     public function sendCode(string $email): void
     {
         $user = User::query()->where('email', $email)->first();

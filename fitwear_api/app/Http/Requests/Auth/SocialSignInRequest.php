@@ -6,6 +6,9 @@ use App\Enums\SocialProvider;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * The token from Google or Apple.
+ */
 class SocialSignInRequest extends FormRequest
 {
     public function authorize(): bool

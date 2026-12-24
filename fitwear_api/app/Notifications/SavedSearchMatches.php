@@ -42,6 +42,9 @@ class SavedSearchMatches extends Notification
         ];
     }
 
+    /**
+     * How many new items match, and which search it was.
+     */
     public function toPush(User $notifiable): PushMessage
     {
         $locale = $notifiable->locale ?? config('app.locale');

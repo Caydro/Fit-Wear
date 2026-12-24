@@ -54,6 +54,9 @@ class FeeCalculator
         return ['fee_minor' => $fee, 'vat_minor' => self::percent($fee, $fees[FeeKey::VatRateBps->value])];
     }
 
+    /**
+     * A percentage of an amount in whole piastres.
+     */
     public static function percent(int $amountMinor, int $basisPoints): int
     {
         return intdiv($amountMinor * $basisPoints + 5_000, 10_000);

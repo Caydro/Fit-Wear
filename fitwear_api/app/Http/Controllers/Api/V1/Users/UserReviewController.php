@@ -10,8 +10,14 @@ use App\Support\Http\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * What others wrote about a member.
+ */
 class UserReviewController extends Controller
 {
+    /**
+     * A member's reviews, newest first.
+     */
     public function index(Request $request, User $user): JsonResponse
     {
         $page = Review::query()

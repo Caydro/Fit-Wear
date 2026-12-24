@@ -10,8 +10,14 @@ use App\Services\Auth\TokenService;
 use App\Support\Http\ApiResponse;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * Creating an account with email and password.
+ */
 class RegisterController extends Controller
 {
+    /**
+     * Creates the account and signs it in.
+     */
     public function __invoke(RegisterRequest $request, TokenService $tokens): JsonResponse
     {
         $user = User::query()->create([

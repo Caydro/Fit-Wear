@@ -20,6 +20,9 @@ class ReconciliationService
 {
     public function __construct(private Ledger $ledger) {}
 
+    /**
+     * Compares payments, withdrawals and the books, and saves what doesn't match.
+     */
     public function run(): ReconciliationRun
     {
         $currency = (string) config('fitwear.currency.code');

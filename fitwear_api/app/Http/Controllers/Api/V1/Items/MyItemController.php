@@ -10,6 +10,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
+/**
+ * A member's own listings by status.
+ */
 class MyItemController extends Controller
 {
     /**

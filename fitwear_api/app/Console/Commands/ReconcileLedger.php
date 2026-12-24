@@ -8,10 +8,16 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * Checks that the books balance and match the payments. Run daily by the scheduler.
+ */
 #[Signature('ledger:reconcile')]
 #[Description('Check the ledger against payments and payouts and record any difference')]
 class ReconcileLedger extends Command
 {
+    /**
+     * Prints the result and fails when something doesn't add up, so monitoring notices.
+     */
     public function handle(ReconciliationService $reconciliation): int
     {
         $run = $reconciliation->run();

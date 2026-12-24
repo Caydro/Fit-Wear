@@ -2,6 +2,9 @@
 
 namespace App\Enums;
 
+/**
+ * Where a suggested meeting place stands.
+ */
 enum MeetingPlaceStatus: string
 {
     /** Suggested by one member, waiting for the other. */

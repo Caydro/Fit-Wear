@@ -16,6 +16,9 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
+/**
+ * A copy of the member's data, and deleting the account.
+ */
 class AccountController extends Controller
 {
     private const EXPORT_COOLDOWN_HOURS = 24;
@@ -42,6 +45,9 @@ class AccountController extends Controller
         return ApiResponse::success(null, __('messages.account.deleted'));
     }
 
+    /**
+     * Prepares a copy of the member's data, at most once a day.
+     */
     public function requestExport(Request $request): JsonResponse
     {
         $user = $request->user();
@@ -59,6 +65,9 @@ class AccountController extends Controller
         return ApiResponse::success($this->present($export->refresh()), __('messages.account.export_requested'), 202);
     }
 
+    /**
+     * Whether the copy is ready, with a short-lived link.
+     */
     public function showExport(Request $request): JsonResponse
     {
         $export = DataExport::query()->where('user_id', $request->user()->id)->latest('id')->first();

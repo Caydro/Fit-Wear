@@ -13,6 +13,9 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class OptionalSanctumAuth
 {
+    /**
+     * Recognises the member if a token is sent, and lets guests pass.
+     */
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->bearerToken() !== null && ($user = Auth::guard('sanctum')->user()) !== null) {

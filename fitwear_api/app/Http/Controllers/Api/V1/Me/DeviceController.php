@@ -14,6 +14,9 @@ use Illuminate\Validation\Rule;
  */
 class DeviceController extends Controller
 {
+    /**
+     * Remembers this phone for notifications.
+     */
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -29,6 +32,9 @@ class DeviceController extends Controller
         return ApiResponse::success(null, status: 201);
     }
 
+    /**
+     * Stops notifications on this phone, e.g. when signing out.
+     */
     public function destroy(Request $request): JsonResponse
     {
         $data = $request->validate(['token' => ['required', 'string', 'max:512']]);

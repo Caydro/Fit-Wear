@@ -17,6 +17,9 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
 
+/**
+ * Everything staff did, and when. Read only.
+ */
 class AuditLogResource extends Resource
 {
     use AdminOnly;
@@ -32,6 +35,9 @@ class AuditLogResource extends Resource
 
     protected static ?string $navigationLabel = 'Audit log';
 
+    /**
+     * One action with its details.
+     */
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
@@ -46,6 +52,9 @@ class AuditLogResource extends Resource
         ]);
     }
 
+    /**
+     * All actions, newest first.
+     */
     public static function table(Table $table): Table
     {
         return $table

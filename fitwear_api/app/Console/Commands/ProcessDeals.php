@@ -14,6 +14,9 @@ use Illuminate\Console\Command;
 #[Description('Expire stale offers and auto-confirm finished exchanges')]
 class ProcessDeals extends Command
 {
+    /**
+     * Expires unanswered offers and completes deals nobody objected to.
+     */
     public function handle(DealService $deals): int
     {
         $expired = $deals->expireStale();

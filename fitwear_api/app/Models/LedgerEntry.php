@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * One side of a booking. Never changed after it is written.
+ */
 #[Fillable(['transaction_id', 'account_id', 'debit_minor', 'credit_minor'])]
 class LedgerEntry extends Model
 {

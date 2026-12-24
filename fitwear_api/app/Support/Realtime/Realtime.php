@@ -11,6 +11,9 @@ use Throwable;
  */
 final class Realtime
 {
+    /**
+     * Sends the event live. A failure is recorded, never shown to the member.
+     */
     public static function send(ShouldBroadcast $event): void
     {
         try {

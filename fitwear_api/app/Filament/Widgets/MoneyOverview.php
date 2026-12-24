@@ -13,6 +13,9 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
  */
 class MoneyOverview extends StatsOverviewWidget
 {
+    /**
+     * Money is for admins only.
+     */
     public static function canView(): bool
     {
         $user = auth()->user();
@@ -20,6 +23,9 @@ class MoneyOverview extends StatsOverviewWidget
         return $user instanceof User && $user->isAdmin();
     }
 
+    /**
+     * The main numbers on the dashboard.
+     */
     protected function getStats(): array
     {
         $summary = app(FinancialReport::class)->summary(now()->subDays(30), now());

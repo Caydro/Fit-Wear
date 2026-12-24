@@ -20,6 +20,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
+/**
+ * Everything two members do with a deal. The rules are in DealService.
+ */
 class DealController extends Controller
 {
     private const RELATIONS = ['conversation', 'item.media', 'item.sizeValue', 'item.city', 'buyer.profile.city', 'buyer.media', 'seller.profile.city', 'seller.media', 'reviews'];
@@ -56,6 +59,9 @@ class DealController extends Controller
         ]);
     }
 
+    /**
+     * One deal, for its two members only.
+     */
     public function show(Request $request, Deal $deal): JsonResponse
     {
         abort_unless($deal->involves($request->user()), 404);
@@ -63,6 +69,9 @@ class DealController extends Controller
         return ApiResponse::success($this->present($request, $deal));
     }
 
+    /**
+     * Starts a deal for an item.
+     */
     public function store(Request $request, Item $item): JsonResponse
     {
         $data = $request->validate([
@@ -80,6 +89,9 @@ class DealController extends Controller
         return ApiResponse::success($this->present($request, $deal), __('messages.deals.sent'), 201);
     }
 
+    /**
+     * Answers with different terms.
+     */
     public function counter(Request $request, Deal $deal): JsonResponse
     {
         $data = $request->validate([
@@ -93,16 +105,25 @@ class DealController extends Controller
         return ApiResponse::success($this->present($request, $this->deals->counter($request->user(), $deal, $data)), __('messages.deals.countered'));
     }
 
+    /**
+     * Agrees to the terms and reserves the items.
+     */
     public function accept(Request $request, Deal $deal): JsonResponse
     {
         return ApiResponse::success($this->present($request, $this->deals->accept($request->user(), $deal)), __('messages.deals.accepted'));
     }
 
+    /**
+     * Refuses the terms.
+     */
     public function decline(Request $request, Deal $deal): JsonResponse
     {
         return ApiResponse::success($this->present($request, $this->deals->decline($request->user(), $deal)), __('messages.deals.declined'));
     }
 
+    /**
+     * Withdraws an offer or stops an agreed deal. Paid money goes back.
+     */
     public function cancel(Request $request, Deal $deal): JsonResponse
     {
         $data = $request->validate(['reason' => ['nullable', 'string', 'max:300']]);
@@ -110,6 +131,9 @@ class DealController extends Controller
         return ApiResponse::success($this->present($request, $this->deals->cancel($request->user(), $deal, $data['reason'] ?? null)), __('messages.deals.cancelled'));
     }
 
+    /**
+     * Chooses how the item changes hands and how it is paid.
+     */
     public function arrange(Request $request, Deal $deal): JsonResponse
     {
         $data = $request->validate([
@@ -129,16 +153,25 @@ class DealController extends Controller
         return ApiResponse::success($this->present($request, $deal), __('messages.deals.scheduled'));
     }
 
+    /**
+     * The seller sent the item.
+     */
     public function ship(Request $request, Deal $deal): JsonResponse
     {
         return ApiResponse::success($this->present($request, $this->deals->markShipped($request->user(), $deal)), __('messages.deals.shipped'));
     }
 
+    /**
+     * The item arrived; this releases the money to the seller.
+     */
     public function received(Request $request, Deal $deal): JsonResponse
     {
         return ApiResponse::success($this->present($request, $this->deals->confirmReceived($request->user(), $deal)), __('messages.deals.received'));
     }
 
+    /**
+     * Stars and a comment about the other member.
+     */
     public function review(Request $request, Deal $deal, ReviewService $reviews): JsonResponse
     {
         $data = $request->validate([

@@ -57,6 +57,9 @@ class UserFactory extends Factory
         ]);
     }
 
+    /**
+     * An account that may not be used.
+     */
     public function suspended(): static
     {
         return $this->state(fn (array $attributes) => [

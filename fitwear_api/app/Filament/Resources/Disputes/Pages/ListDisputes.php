@@ -5,6 +5,9 @@ namespace App\Filament\Resources\Disputes\Pages;
 use App\Filament\Resources\Disputes\DisputeResource;
 use Filament\Resources\Pages\ListRecords;
 
+/**
+ * The list of disputes.
+ */
 class ListDisputes extends ListRecords
 {
     protected static string $resource = DisputeResource::class;

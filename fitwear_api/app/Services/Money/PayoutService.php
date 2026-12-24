@@ -87,6 +87,9 @@ class PayoutService
         });
     }
 
+    /**
+     * An admin allows the withdrawal.
+     */
     public function approve(Payout $payout, User $admin): Payout
     {
         return $this->transition($payout, [PayoutStatus::Requested], function (Payout $p) use ($admin): void {

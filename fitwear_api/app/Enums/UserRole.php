@@ -12,6 +12,9 @@ enum UserRole: string
     case Moderator = 'moderator';
     case Admin = 'admin';
 
+    /**
+     * May open the admin panel.
+     */
     public function isStaff(): bool
     {
         return $this !== self::Member;

@@ -23,6 +23,9 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use UnitEnum;
 
+/**
+ * Members and staff.
+ */
 class UserResource extends Resource
 {
     use StaffResource;
@@ -37,6 +40,9 @@ class UserResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'name';
 
+    /**
+     * One member's account and activity.
+     */
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
@@ -52,6 +58,9 @@ class UserResource extends Resource
         ]);
     }
 
+    /**
+     * The members, searchable.
+     */
     public static function table(Table $table): Table
     {
         return $table

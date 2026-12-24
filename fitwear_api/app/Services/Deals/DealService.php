@@ -166,6 +166,9 @@ class DealService
         return $this->announce($deal, $actor, 'accepted');
     }
 
+    /**
+     * Ends a negotiation without a deal.
+     */
     public function decline(User $actor, Deal $deal): Deal
     {
         $deal = DB::transaction(function () use ($actor, $deal): Deal {
@@ -265,6 +268,9 @@ class DealService
         return $this->announce($deal, $actor, 'scheduled');
     }
 
+    /**
+     * The seller sent the item.
+     */
     public function markShipped(User $actor, Deal $deal): Deal
     {
         $deal = DB::transaction(function () use ($actor, $deal): Deal {
@@ -473,6 +479,9 @@ class DealService
         return $this->announce($deal, $actor, 'disputed');
     }
 
+    /**
+     * The buyer takes the complaint back and the deal goes on.
+     */
     public function withdrawDispute(User $actor, Deal $deal): Deal
     {
         $deal = DB::transaction(function () use ($actor, $deal): Deal {
@@ -539,6 +548,9 @@ class DealService
         return $this->announce($deal, null, 'dispute_resolved');
     }
 
+    /**
+     * The dispute still waiting for a decision, if any.
+     */
     public function openDisputeOf(Deal $deal): ?Dispute
     {
         return Dispute::query()->where('deal_id', $deal->id)->where('status', DisputeStatus::Open->value)->latest('id')->first();

@@ -43,11 +43,17 @@ class ItemFactory extends Factory
         ];
     }
 
+    /**
+     * A listing others can see.
+     */
     public function active(): static
     {
         return $this->state(fn (): array => ['status' => ItemStatus::Active, 'published_at' => now()]);
     }
 
+    /**
+     * A listing that isn't published yet.
+     */
     public function draft(): static
     {
         return $this->state(fn (): array => ['status' => ItemStatus::Draft]);

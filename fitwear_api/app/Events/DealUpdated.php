@@ -24,6 +24,9 @@ class DealUpdated implements ShouldBroadcastNow
         ];
     }
 
+    /**
+     * The event name the app listens for.
+     */
     public function broadcastAs(): string
     {
         return 'deal.updated';

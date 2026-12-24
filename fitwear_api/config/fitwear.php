@@ -13,6 +13,9 @@
 
 return [
 
+    // Addresses of our own load balancer, comma separated. Empty when clients connect directly.
+    'trusted_proxies' => array_values(array_filter(array_map('trim', explode(',', (string) env('TRUSTED_PROXIES', ''))))),
+
     'supported_locales' => ['ar', 'en'],
 
     'currency' => [

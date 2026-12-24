@@ -10,6 +10,9 @@ use App\Services\Auth\PasswordResetService;
 use App\Support\Http\ApiResponse;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * A forgotten password, solved with a code sent by email.
+ */
 class PasswordResetController extends Controller
 {
     public function __construct(private PasswordResetService $passwords) {}
@@ -28,6 +31,9 @@ class PasswordResetController extends Controller
         );
     }
 
+    /**
+     * Sets the new password and signs out every other device.
+     */
     public function reset(ResetPasswordRequest $request): JsonResponse
     {
         ['user' => $user, 'tokens' => $tokens] = $this->passwords->reset(

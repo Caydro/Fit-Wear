@@ -2,6 +2,9 @@
 
 namespace App\Enums;
 
+/**
+ * Where a listing stands. Only active ones can be found and dealt for.
+ */
 enum ItemStatus: string
 {
     case Draft = 'draft';

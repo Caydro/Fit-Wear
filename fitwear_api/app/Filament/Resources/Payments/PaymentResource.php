@@ -20,6 +20,9 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use UnitEnum;
 
+/**
+ * What buyers paid. Read only; admins only.
+ */
 class PaymentResource extends Resource
 {
     use AdminOnly;
@@ -33,6 +36,9 @@ class PaymentResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
+    /**
+     * One payment split into item, fees and VAT.
+     */
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
@@ -50,6 +56,9 @@ class PaymentResource extends Resource
         ]);
     }
 
+    /**
+     * The payments, newest first.
+     */
     public static function table(Table $table): Table
     {
         return $table

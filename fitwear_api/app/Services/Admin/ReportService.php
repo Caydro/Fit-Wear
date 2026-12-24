@@ -19,6 +19,9 @@ use Illuminate\Support\Facades\DB;
  */
 class ReportService
 {
+    /**
+     * Files a report and hides the item once enough members reported it.
+     */
     public function create(User $reporter, ReportTarget $type, string $targetId, ReportReason $reason, ?string $details): Report
     {
         $target = match ($type) {

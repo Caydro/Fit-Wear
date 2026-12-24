@@ -4,6 +4,9 @@ namespace App\Http\Requests\Lookups;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * Searching brands.
+ */
 class BrandIndexRequest extends FormRequest
 {
     public function authorize(): bool
@@ -24,6 +27,9 @@ class BrandIndexRequest extends FormRequest
         ];
     }
 
+    /**
+     * The page size, within the allowed limit.
+     */
     public function perPage(): int
     {
         return (int) $this->validated('per_page', config('fitwear.pagination.default_per_page'));

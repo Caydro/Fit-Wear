@@ -6,6 +6,9 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\File;
 
+/**
+ * A profile photo. Pixel size is limited, so a huge picture can't exhaust the memory.
+ */
 class UploadAvatarRequest extends FormRequest
 {
     public function authorize(): bool

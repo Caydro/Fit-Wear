@@ -16,6 +16,9 @@ use Illuminate\Validation\ValidationException;
  */
 class BlockController extends Controller
 {
+    /**
+     * Members this member blocked.
+     */
     public function index(Request $request): JsonResponse
     {
         $users = $request->user()->blockedUsers()->with('profile.city')->orderByDesc('user_blocks.created_at')->get();
@@ -23,6 +26,9 @@ class BlockController extends Controller
         return ApiResponse::success(UserSummaryResource::collection($users)->resolve($request));
     }
 
+    /**
+     * Blocks a member: no chats or deals between the two any more.
+     */
     public function store(Request $request, User $user): JsonResponse
     {
         if ($user->id === $request->user()->id) {
@@ -38,6 +44,9 @@ class BlockController extends Controller
         return ApiResponse::success(['is_blocked' => true], __('messages.blocks.blocked'));
     }
 
+    /**
+     * Unblocks a member.
+     */
     public function destroy(Request $request, User $user): JsonResponse
     {
         DB::table('user_blocks')->where('blocker_id', $request->user()->id)->where('blocked_id', $user->id)->delete();

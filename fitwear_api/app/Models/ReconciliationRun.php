@@ -5,6 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * The result of one check of the books.
+ */
 #[Fillable(['status', 'issues', 'totals'])]
 class ReconciliationRun extends Model
 {

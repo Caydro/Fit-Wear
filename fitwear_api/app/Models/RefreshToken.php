@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * Swaps for new tokens once. Only its hash is stored.
+ */
 #[Fillable(['user_id', 'family', 'token_hash', 'device_name', 'created_ip', 'expires_at'])]
 #[Hidden(['token_hash'])]
 class RefreshToken extends Model
@@ -19,6 +22,9 @@ class RefreshToken extends Model
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * Not used, revoked or expired.
+     */
     public function isUsable(): bool
     {
         return $this->revoked_at === null && $this->expires_at->isFuture();

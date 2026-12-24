@@ -100,6 +100,9 @@ class Ledger
         });
     }
 
+    /**
+     * One of our own accounts, e.g. the held money.
+     */
     public function system(string $code, string $currency): LedgerAccount
     {
         $type = self::TYPES[$code] ?? throw new InvalidArgumentException("Unknown ledger account [{$code}].");
@@ -110,6 +113,9 @@ class Ledger
         );
     }
 
+    /**
+     * A member's wallet, created on first use.
+     */
     public function wallet(User $user, string $currency): LedgerAccount
     {
         return LedgerAccount::query()->firstOrCreate(
@@ -132,6 +138,9 @@ class Ledger
         return $account->type === LedgerAccountType::Asset ? $debits - $credits : $credits - $debits;
     }
 
+    /**
+     * How much is on one of our accounts.
+     */
     public function systemBalance(string $code, string $currency): int
     {
         return $this->balance($this->system($code, $currency));

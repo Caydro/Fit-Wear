@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * What clothes are made of.
+ */
 #[Fillable(['slug', 'name_en', 'name_ar', 'is_active', 'sort'])]
 class Material extends Model
 {

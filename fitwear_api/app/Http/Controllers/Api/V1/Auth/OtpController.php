@@ -13,10 +13,16 @@ use App\Services\Auth\TokenService;
 use App\Support\Http\ApiResponse;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * Signing in with a code sent by SMS.
+ */
 class OtpController extends Controller
 {
     public function __construct(private OtpService $otp, private TokenService $tokens) {}
 
+    /**
+     * Sends a code. The answer is the same whether or not the number has an account.
+     */
     public function send(SendOtpRequest $request): JsonResponse
     {
         $result = $this->otp->send($request->validated('phone'), $request->purpose(), $request->ip());

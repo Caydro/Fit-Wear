@@ -4,6 +4,9 @@ namespace App\Services\Auth;
 
 use Carbon\CarbonImmutable;
 
+/**
+ * A fresh pair of tokens. The only moment they exist in readable form.
+ */
 final readonly class IssuedTokens
 {
     public function __construct(

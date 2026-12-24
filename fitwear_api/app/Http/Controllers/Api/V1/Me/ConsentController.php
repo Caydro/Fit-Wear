@@ -9,8 +9,14 @@ use App\Services\Legal\ConsentService;
 use App\Support\Http\ApiResponse;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * Agreeing to the legal texts.
+ */
 class ConsentController extends Controller
 {
+    /**
+     * Records which version was accepted, and when.
+     */
     public function store(AcceptConsentsRequest $request, ConsentService $consents): JsonResponse
     {
         $consents->accept($request->user(), $request->validated('documents'), $request->ip());

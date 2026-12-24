@@ -26,6 +26,9 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use UnitEnum;
 
+/**
+ * What members reported.
+ */
 class ReportResource extends Resource
 {
     use StaffResource;
@@ -38,6 +41,9 @@ class ReportResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
+    /**
+     * How many reports wait, shown in the menu.
+     */
     public static function getNavigationBadge(): ?string
     {
         $open = Report::query()->where('status', ReportStatus::Open->value)->count();
@@ -45,6 +51,9 @@ class ReportResource extends Resource
         return $open > 0 ? (string) $open : null;
     }
 
+    /**
+     * One report and what it is about.
+     */
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
@@ -60,6 +69,9 @@ class ReportResource extends Resource
         ]);
     }
 
+    /**
+     * The reports, with the open ones easy to find.
+     */
     public static function table(Table $table): Table
     {
         return $table

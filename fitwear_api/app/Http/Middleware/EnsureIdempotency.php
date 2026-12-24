@@ -6,6 +6,7 @@ use App\Support\Http\ApiResponse;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -14,6 +15,9 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class EnsureIdempotency
 {
+    /**
+     * Answers a repeated request from memory instead of doing it twice.
+     */
     public function handle(Request $request, Closure $next, string $mode = 'optional'): Response
     {
         $key = (string) $request->header('Idempotency-Key', '');
@@ -45,7 +49,7 @@ class EnsureIdempotency
                     return ApiResponse::error(__('messages.idempotency.reused'), 422, code: 'idempotency_key_reused');
                 }
 
-                return response()->json($cached['body'], $cached['status'], ['Idempotent-Replayed' => 'true']);
+                return response()->json(json_decode(Crypt::decryptString($cached['body']), true), $cached['status'], ['Idempotent-Replayed' => 'true']);
             }
 
             $response = $next($request);
@@ -54,7 +58,8 @@ class EnsureIdempotency
                 Cache::put($cacheKey, [
                     'fingerprint' => $fingerprint,
                     'status' => $response->getStatusCode(),
-                    'body' => json_decode((string) $response->getContent(), true),
+                    // Encrypted: the answer to a sign-up holds access tokens.
+                    'body' => Crypt::encryptString((string) $response->getContent()),
                 ], now()->addHours(config('fitwear.idempotency.ttl_hours')));
             }
 

@@ -6,6 +6,9 @@ use App\Enums\Audience;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * The full set of sizes a member wears.
+ */
 class UpdateSizesRequest extends FormRequest
 {
     public const MAX_SIZES = 30;

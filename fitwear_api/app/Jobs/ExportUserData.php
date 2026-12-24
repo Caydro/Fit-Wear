@@ -28,6 +28,9 @@ class ExportUserData implements ShouldQueue
 
     public function __construct(public DataExport $export) {}
 
+    /**
+     * Collects the member's data into one file.
+     */
     public function handle(): void
     {
         if ($this->export->status === DataExportStatus::Ready) {
@@ -80,6 +83,9 @@ class ExportUserData implements ShouldQueue
         ]);
     }
 
+    /**
+     * Marks the export as failed so the member can ask again.
+     */
     public function failed(?Throwable $exception): void
     {
         $this->export->update(['status' => DataExportStatus::Failed]);

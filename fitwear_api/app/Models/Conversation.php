@@ -110,16 +110,25 @@ class Conversation extends Model
         );
     }
 
+    /**
+     * Whether this member is one of the two in the chat.
+     */
     public function involves(?User $user): bool
     {
         return $user !== null && in_array($user->id, [$this->buyer_id, $this->seller_id], true);
     }
 
+    /**
+     * The member on the other side.
+     */
     public function otherParty(User $user): User
     {
         return $user->id === $this->buyer_id ? $this->seller : $this->buyer;
     }
 
+    /**
+     * When this member last read the chat.
+     */
     public function lastReadAtFor(User $user): ?CarbonInterface
     {
         return $user->id === $this->buyer_id ? $this->buyer_last_read_at : $this->seller_last_read_at;

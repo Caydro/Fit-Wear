@@ -29,6 +29,9 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
     'negotiable', 'allow_cash_meetup', 'wanted_text', 'wanted_category_ids', 'wanted_size_value_ids',
     'area', 'delivery_meetup', 'delivery_shipping', 'shipping_paid_by',
 ])]
+/**
+ * A listing. Its exact place is stored but only ever sent to its owner.
+ */
 #[Hidden(['exact_latitude', 'exact_longitude'])]
 class Item extends Model implements HasMedia
 {
@@ -143,6 +146,9 @@ class Item extends Model implements HasMedia
         return $this->belongsToMany(User::class, 'favorites')->withPivot('created_at');
     }
 
+    /**
+     * The name of the search index.
+     */
     public function searchableAs(): string
     {
         return 'items';
@@ -187,11 +193,17 @@ class Item extends Model implements HasMedia
         ];
     }
 
+    /**
+     * Whether this member listed it.
+     */
     public function isOwnedBy(?User $user): bool
     {
         return $user !== null && $this->user_id === $user->id;
     }
 
+    /**
+     * Where the photos are kept.
+     */
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('photos')

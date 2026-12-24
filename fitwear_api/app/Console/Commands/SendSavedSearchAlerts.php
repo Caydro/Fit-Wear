@@ -19,6 +19,9 @@ class SendSavedSearchAlerts extends Command
 {
     private const MAX_PER_RUN = 500;
 
+    /**
+     * Tells members about new items that match a search they saved.
+     */
     public function handle(ItemSearch $search): int
     {
         $sent = 0;

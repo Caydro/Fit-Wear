@@ -9,6 +9,9 @@ use App\Models\Brand;
 use App\Support\Http\ApiResponse;
 use Illuminate\Http\JsonResponse;
 
+/**
+ * Brands to choose from.
+ */
 class BrandController extends Controller
 {
     /**

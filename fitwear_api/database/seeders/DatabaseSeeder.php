@@ -4,6 +4,9 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 
+/**
+ * Fills a new database with what the app can't work without.
+ */
 class DatabaseSeeder extends Seeder
 {
     /**

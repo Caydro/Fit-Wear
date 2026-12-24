@@ -28,6 +28,9 @@ class ConsentService
             ->all();
     }
 
+    /**
+     * Whether the member agreed to the latest required texts.
+     */
     public function hasAcceptedRequired(User $user): bool
     {
         $current = $this->currentVersions();

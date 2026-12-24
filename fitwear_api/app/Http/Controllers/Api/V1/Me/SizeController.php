@@ -10,8 +10,14 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * The sizes a member wears, used to filter items.
+ */
 class SizeController extends Controller
 {
+    /**
+     * This member's sizes.
+     */
     public function index(Request $request): JsonResponse
     {
         return ApiResponse::success($this->sizes($request));

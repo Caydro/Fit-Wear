@@ -15,12 +15,18 @@ use App\Models\MeetingPlace;
 use App\Models\Message;
 use App\Models\User;
 use App\Notifications\NewMessage;
+use App\Support\Media\PhotoCleaner;
 use App\Support\Realtime\Realtime;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * Sending, reading and hiding contact details in chats.
+ */
 class ChatService
 {
+    private const PHOTO_MAX_EDGE = 2048;
+
     public function __construct(private ContactMasker $masker) {}
 
     /**
@@ -40,6 +46,9 @@ class ChatService
         );
     }
 
+    /**
+     * Sends a text and tells the other member.
+     */
     public function sendText(Conversation $conversation, User $sender, string $body): Message
     {
         $this->assertCanSend($conversation, $sender);
@@ -53,6 +62,9 @@ class ChatService
         return $this->delivered($conversation, $message, $sender, $this->preview($conversation, $message->body));
     }
 
+    /**
+     * Sends a photo, without the place it was taken.
+     */
     public function sendPhoto(Conversation $conversation, User $sender, UploadedFile $photo): Message
     {
         $this->assertCanSend($conversation, $sender);
@@ -62,7 +74,9 @@ class ChatService
                 'sender_id' => $sender->id,
                 'type' => MessageType::Photo,
             ]);
-            $message->addMedia($photo)->usingFileName($message->ulid.'.'.$photo->extension())->toMediaCollection('photo');
+            PhotoCleaner::using($photo, self::PHOTO_MAX_EDGE, fn (string $path) => $message->addMedia($path)
+                ->usingFileName($message->ulid.'.jpg')
+                ->toMediaCollection('photo'));
 
             return $message;
         });
@@ -125,6 +139,9 @@ class ChatService
         return $this->delivered($conversation, $message, $actor, $preview);
     }
 
+    /**
+     * Everything so far is read; the other member sees it live.
+     */
     public function markRead(Conversation $conversation, User $reader): void
     {
         $column = $reader->id === $conversation->buyer_id ? 'buyer_last_read_at' : 'seller_last_read_at';
@@ -133,6 +150,9 @@ class ChatService
         Realtime::send(new ConversationRead($conversation->ulid, $reader->ulid, $now->toIso8601String()));
     }
 
+    /**
+     * Shows "typing..." to the other member.
+     */
     public function typing(Conversation $conversation, User $user): void
     {
         Realtime::send(new UserTyping($conversation->ulid, $user->ulid));
@@ -150,6 +170,9 @@ class ChatService
         return $this->masker->mask($body);
     }
 
+    /**
+     * Messages from the other side since this member last looked.
+     */
     public function unreadCountFor(Conversation $conversation, User $user): int
     {
         $lastRead = $conversation->lastReadAtFor($user);

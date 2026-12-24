@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * A colour with its shade.
+ */
 #[Fillable(['slug', 'name_en', 'name_ar', 'hex', 'is_active', 'sort'])]
 class Color extends Model
 {

@@ -15,6 +15,9 @@ class PushChannel
 {
     public function __construct(private PushSender $sender) {}
 
+    /**
+     * Sends to every phone of the member.
+     */
     public function send(object $notifiable, Notification $notification): void
     {
         if (! $notifiable instanceof User || ! method_exists($notification, 'toPush')) {

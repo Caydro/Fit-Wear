@@ -10,8 +10,14 @@ use App\Support\Lookups\LookupCache;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * Cities members can choose.
+ */
 class CityController extends Controller
 {
+    /**
+     * All active cities.
+     */
     public function index(Request $request, LookupCache $cache): JsonResponse
     {
         $items = $cache->remember('cities', fn (): array => CityResource::collection(

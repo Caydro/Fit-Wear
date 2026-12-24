@@ -22,6 +22,9 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Validation\Rule;
 
+/**
+ * Paying for a deal, disputes, and messages from the payment provider.
+ */
 class PaymentController extends Controller
 {
     public function __construct(private PaymentService $payments, private DealService $deals) {}
@@ -47,6 +50,9 @@ class PaymentController extends Controller
         ]);
     }
 
+    /**
+     * Reports a problem; the money stays held until an admin decides.
+     */
     public function dispute(Request $request, Deal $deal): JsonResponse
     {
         $data = $request->validate([
@@ -59,6 +65,9 @@ class PaymentController extends Controller
         return ApiResponse::success((new DealResource($deal))->resolve($request), __('messages.disputes.opened'));
     }
 
+    /**
+     * The problem is solved, so the deal continues.
+     */
     public function withdrawDispute(Request $request, Deal $deal): JsonResponse
     {
         $deal = $this->deals->withdrawDispute($request->user(), $deal);

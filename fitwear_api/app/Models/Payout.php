@@ -10,6 +10,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
+/**
+ * A withdrawal from a member's wallet. The bank details are encrypted.
+ */
 #[Hidden(['destination'])]
 #[Fillable(['user_id', 'amount_minor', 'fee_minor', 'currency', 'method', 'destination', 'status', 'reviewed_by', 'reviewed_at', 'paid_at', 'reference', 'note'])]
 class Payout extends Model

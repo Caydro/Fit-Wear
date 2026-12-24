@@ -10,8 +10,14 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * A member's own profile.
+ */
 class ProfileController extends Controller
 {
+    /**
+     * Saves name, language, city and bio. Anything else that is sent is ignored.
+     */
     public function update(UpdateProfileRequest $request): JsonResponse
     {
         $user = $request->user();

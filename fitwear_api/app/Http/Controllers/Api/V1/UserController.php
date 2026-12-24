@@ -16,6 +16,9 @@ use Illuminate\Http\Request;
  */
 class UserController extends Controller
 {
+    /**
+     * A member's public profile. Never phone, email or exact place.
+     */
     public function show(Request $request, User $user): JsonResponse
     {
         $user->load(['profile.city', 'media']);
@@ -27,6 +30,9 @@ class UserController extends Controller
         ]);
     }
 
+    /**
+     * A member's live items.
+     */
     public function items(Request $request, User $user): JsonResponse
     {
         $perPage = min(max($request->integer('per_page', config('fitwear.pagination.default_per_page')), 1), config('fitwear.pagination.max_per_page'));

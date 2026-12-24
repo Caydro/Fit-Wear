@@ -13,6 +13,9 @@ use Illuminate\Http\Request;
  */
 class FeePreviewController extends Controller
 {
+    /**
+     * What the seller would get at this price.
+     */
     public function __invoke(Request $request, FeeCalculator $fees): JsonResponse
     {
         $data = $request->validate(['price_minor' => ['required', 'integer', 'min:100', 'max:10000000']]);

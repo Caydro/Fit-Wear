@@ -38,6 +38,9 @@ class MoneySettings extends Page
 
     protected static ?int $navigationSort = 9;
 
+    /**
+     * Money is for admins only.
+     */
     public static function canAccess(): bool
     {
         return self::canViewAny();
@@ -53,16 +56,25 @@ class MoneySettings extends Page
         return app(FeeSettings::class)->current();
     }
 
+    /**
+     * Whether members can pay in the app right now.
+     */
     public function getPaymentsEnabled(): bool
     {
         return (bool) app(AppSettings::class)->get('payments_enabled', false);
     }
 
+    /**
+     * The latest check of the books.
+     */
     public function getLastRun(): ?ReconciliationRun
     {
         return ReconciliationRun::query()->latest('id')->first();
     }
 
+    /**
+     * Changing fees, switching payments on or off, exporting a report and checking the books now.
+     */
     protected function getHeaderActions(): array
     {
         return [

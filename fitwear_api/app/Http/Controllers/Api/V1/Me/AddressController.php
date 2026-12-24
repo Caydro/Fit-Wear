@@ -14,10 +14,16 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * A member's saved places. Never shown to anyone else.
+ */
 class AddressController extends Controller
 {
     public function __construct(private NearestCityResolver $cities) {}
 
+    /**
+     * All places of this member.
+     */
     public function index(Request $request): JsonResponse
     {
         $addresses = $request->user()->addresses()->with('city')->orderByDesc('is_default')->orderBy('id')->get();
@@ -25,6 +31,9 @@ class AddressController extends Controller
         return ApiResponse::success(AddressResource::collection($addresses)->resolve($request));
     }
 
+    /**
+     * Saves a place, up to a limit.
+     */
     public function store(AddressRequest $request): JsonResponse
     {
         $user = $request->user();
@@ -52,6 +61,9 @@ class AddressController extends Controller
         return ApiResponse::success(AddressResource::make($address->load('city'))->resolve($request), __('messages.profile.address_saved'), 201);
     }
 
+    /**
+     * Changes a place.
+     */
     public function update(AddressRequest $request, Address $address): JsonResponse
     {
         Gate::authorize('update', $address);
@@ -73,6 +85,9 @@ class AddressController extends Controller
         return ApiResponse::success(AddressResource::make($address->refresh()->load('city'))->resolve($request), __('messages.profile.address_saved'));
     }
 
+    /**
+     * Removes a place.
+     */
     public function destroy(Request $request, Address $address): JsonResponse
     {
         Gate::authorize('delete', $address);

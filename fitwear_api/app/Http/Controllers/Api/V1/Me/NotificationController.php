@@ -13,6 +13,9 @@ use Illuminate\Notifications\DatabaseNotification;
  */
 class NotificationController extends Controller
 {
+    /**
+     * The member's notifications, newest first, with the number unread.
+     */
     public function index(Request $request): JsonResponse
     {
         $page = $request->user()->notifications()

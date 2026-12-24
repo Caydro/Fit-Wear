@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
+/**
+ * A problem the buyer reported on a paid deal.
+ */
 #[Fillable(['deal_id', 'opened_by', 'reason', 'details', 'status', 'previous_deal_status', 'resolution_note', 'refund_minor', 'resolved_by', 'resolved_at'])]
 class Dispute extends Model
 {

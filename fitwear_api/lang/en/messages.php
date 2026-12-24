@@ -65,6 +65,8 @@ return [
 
     'account' => [
         'deleted' => 'Your account has been deleted.',
+        'deals_in_progress' => 'Finish or cancel your deals in progress first, then delete your account.',
+        'wallet_not_empty' => 'Withdraw the money in your wallet first, then delete your account.',
         'export_requested' => 'We are preparing a copy of your data.',
     ],
 

@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Log;
  */
 class LogPushSender implements PushSender
 {
+    /**
+     * Writes the notification to the log instead of sending it.
+     */
     public function send(array $tokens, PushMessage $message): array
     {
         Log::info('Push (log driver)', ['devices' => count($tokens), 'type' => $message->data['type'] ?? null]);

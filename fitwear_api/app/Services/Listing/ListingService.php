@@ -11,12 +11,12 @@ use App\Services\Admin\ModerationService;
 use App\Services\Geo\NearestCityResolver;
 use App\Services\Geo\PublicLocation;
 use App\Services\Legal\ConsentService;
+use App\Support\Media\PhotoCleaner;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
-use Spatie\Image\Image;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 /**
@@ -82,6 +82,9 @@ class ListingService
         });
     }
 
+    /**
+     * Puts a complete listing online, or in the review queue.
+     */
     public function publish(Item $item, User $owner): Item
     {
         if (! $owner->isPhoneVerified()) {
@@ -119,25 +122,11 @@ class ListingService
             throw ValidationException::withMessages(['photo' => __('messages.listing.too_many_photos', ['max' => Item::MAX_PHOTOS])]);
         }
 
-        $cleanPath = tempnam(sys_get_temp_dir(), 'item').'.jpg';
-
-        try {
-            Image::load($file->getRealPath())
-                ->width(self::PHOTO_MAX_EDGE)
-                ->height(self::PHOTO_MAX_EDGE)
-                ->format('jpg')
-                ->save($cleanPath);
-
-            return $item->addMedia($cleanPath)
-                ->usingFileName('photo.jpg')
-                // Hash of the original upload: the same photo listed by someone else is a red flag.
-                ->withCustomProperties(['sha256' => hash_file('sha256', $file->getRealPath())])
-                ->toMediaCollection('photos');
-        } finally {
-            if (is_file($cleanPath)) {
-                @unlink($cleanPath);
-            }
-        }
+        return PhotoCleaner::using($file, self::PHOTO_MAX_EDGE, fn (string $path): Media => $item->addMedia($path)
+            ->usingFileName('photo.jpg')
+            // Hash of the original upload: the same photo listed by someone else is a red flag.
+            ->withCustomProperties(['sha256' => hash_file('sha256', $file->getRealPath())])
+            ->toMediaCollection('photos'));
     }
 
     /**
@@ -155,6 +144,9 @@ class ListingService
         Media::setNewOrder($mediaIds);
     }
 
+    /**
+     * Removes a photo of this item. A live listing keeps at least one.
+     */
     public function deletePhoto(Item $item, Media $media): void
     {
         abort_unless($media->model_type === $item->getMorphClass() && (int) $media->model_id === $item->id, 404);

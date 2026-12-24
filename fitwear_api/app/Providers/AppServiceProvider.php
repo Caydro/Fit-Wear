@@ -12,12 +12,16 @@ use App\Support\Sms\LogSmsProvider;
 use App\Support\Sms\SmsProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use RuntimeException;
 
+/**
+ * Chooses the SMS, payment and push services, and sets the rate limits.
+ */
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -83,6 +87,13 @@ class AppServiceProvider extends ServiceProvider
         Model::preventLazyLoading(! $this->app->isProduction());
 
         $this->configureRateLimiting();
+
+        // Behind a load balancer the real client address comes in a header. Only believe it from
+        // our own proxies, otherwise anyone could fake an address and escape the rate limits.
+        $proxies = config('fitwear.trusted_proxies');
+        if ($proxies !== []) {
+            TrustProxies::at($proxies);
+        }
     }
 
     /**
@@ -103,8 +114,11 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(20)->by('otp-verify-ip:'.$request->ip()),
         ]);
 
-        RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)
-            ->by(Str::transliterate(Str::lower($request->string('email')).'|'.$request->ip())));
+        RateLimiter::for('login', fn (Request $request) => [
+            Limit::perMinute(5)->by(Str::transliterate(Str::lower($request->string('email')).'|'.$request->ip())),
+            // One address trying leaked passwords on many accounts.
+            Limit::perMinute(30)->by('login-ip:'.$request->ip()),
+        ]);
 
         RateLimiter::for('register', fn (Request $request) => Limit::perHour(10)->by($request->ip()));
 

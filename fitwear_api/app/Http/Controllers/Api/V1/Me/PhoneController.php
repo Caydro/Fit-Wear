@@ -18,6 +18,9 @@ class PhoneController extends Controller
 {
     public function __construct(private OtpService $otp) {}
 
+    /**
+     * Sends a code to the new number.
+     */
     public function send(PhoneRequest $request): JsonResponse
     {
         $result = $this->otp->send($request->validated('phone'), OtpPurpose::VerifyPhone, $request->ip());
@@ -25,6 +28,9 @@ class PhoneController extends Controller
         return ApiResponse::success($result, __('messages.otp.sent'), 202);
     }
 
+    /**
+     * Checks the code and saves the number.
+     */
     public function verify(PhoneRequest $request): JsonResponse
     {
         $phone = $request->validated('phone');

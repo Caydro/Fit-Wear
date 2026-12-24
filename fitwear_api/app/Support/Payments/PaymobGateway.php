@@ -40,11 +40,17 @@ class PaymobGateway implements PaymentGateway
         private int $checkoutTtlSeconds,
     ) {}
 
+    /**
+     * The name used in the webhook address.
+     */
     public function name(): string
     {
         return 'paymob';
     }
 
+    /**
+     * Creates a payment at Paymob and returns its hosted page. Card data never reaches us.
+     */
     public function createCheckout(Payment $payment, User $payer, string $description): CheckoutSession
     {
         $name = trim((string) $payer->name);
@@ -96,6 +102,9 @@ class PaymobGateway implements PaymentGateway
         );
     }
 
+    /**
+     * Checks Paymob's signature first; anything unsigned is refused.
+     */
     public function parseWebhook(Request $request): ?GatewayEvent
     {
         $obj = $request->input('obj');
@@ -124,6 +133,9 @@ class PaymobGateway implements PaymentGateway
         );
     }
 
+    /**
+     * Asks Paymob to give money back.
+     */
     public function refund(Payment $payment, int $amountMinor): RefundResult
     {
         try {

@@ -14,6 +14,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
+/**
+ * A member's listings, and the public page of an item.
+ */
 class ItemController extends Controller
 {
     public const DETAIL_RELATIONS = [
@@ -35,6 +38,9 @@ class ItemController extends Controller
         return $this->present($request, $item, 201, __('messages.listing.draft_saved'));
     }
 
+    /**
+     * The item's page. Only its owner sees drafts and the exact place.
+     */
     public function show(Request $request, Item $item): JsonResponse
     {
         Gate::authorize('view', $item);
@@ -46,6 +52,9 @@ class ItemController extends Controller
         return $this->present($request, $item);
     }
 
+    /**
+     * Saves changes, field by field.
+     */
     public function update(SaveItemRequest $request, Item $item): JsonResponse
     {
         Gate::authorize('update', $item);
@@ -54,6 +63,9 @@ class ItemController extends Controller
         return $this->present($request, $item, 200, __('messages.listing.saved'));
     }
 
+    /**
+     * Removes a listing that isn't part of an agreed deal.
+     */
     public function destroy(Request $request, Item $item): JsonResponse
     {
         Gate::authorize('delete', $item);

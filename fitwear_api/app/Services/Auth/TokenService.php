@@ -18,6 +18,9 @@ use Laravel\Sanctum\PersonalAccessToken;
  */
 class TokenService
 {
+    /**
+     * A new pair of tokens for one device.
+     */
     public function issue(User $user, ?string $deviceName = null, ?string $ip = null, ?string $family = null): IssuedTokens
     {
         $family ??= (string) Str::uuid();
@@ -90,12 +93,18 @@ class TokenService
         return $outcome;
     }
 
+    /**
+     * Signs out one device.
+     */
     public function revokeFamily(string $family): void
     {
         RefreshToken::query()->where('family', $family)->whereNull('revoked_at')->update(['revoked_at' => now()]);
         PersonalAccessToken::query()->where('refresh_family', $family)->delete();
     }
 
+    /**
+     * Signs out every device.
+     */
     public function revokeAll(User $user): void
     {
         $user->refreshTokens()->whereNull('revoked_at')->update(['revoked_at' => now()]);

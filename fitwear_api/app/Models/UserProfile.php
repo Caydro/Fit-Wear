@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * Public details of a member, with their rating kept up to date.
+ */
 #[Fillable(['user_id', 'bio', 'city_id'])]
 class UserProfile extends Model
 {

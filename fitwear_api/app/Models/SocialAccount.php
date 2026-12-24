@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * A member's link to Google or Apple.
+ */
 #[Fillable(['user_id', 'provider', 'provider_user_id', 'email'])]
 class SocialAccount extends Model
 {

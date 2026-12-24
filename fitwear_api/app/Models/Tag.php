@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * A word that describes style or season.
+ */
 #[Fillable(['slug', 'group', 'name_en', 'name_ar', 'is_active', 'sort'])]
 class Tag extends Model
 {

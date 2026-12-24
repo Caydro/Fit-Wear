@@ -9,6 +9,9 @@ use App\Support\Lookups\LookupCache;
  */
 trait FlushesLookupCache
 {
+    /**
+     * Any change clears the saved lists, so the app sees it at once.
+     */
     protected static function bootFlushesLookupCache(): void
     {
         static::saved(fn () => app(LookupCache::class)->flush());

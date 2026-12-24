@@ -22,6 +22,9 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use UnitEnum;
 
+/**
+ * Listings, mainly those waiting for review.
+ */
 class ItemResource extends Resource
 {
     use StaffResource;
@@ -36,6 +39,9 @@ class ItemResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'title';
 
+    /**
+     * How many listings wait for review, shown in the menu.
+     */
     public static function getNavigationBadge(): ?string
     {
         $pending = Item::query()->where('status', ItemStatus::PendingReview->value)->count();
@@ -43,6 +49,9 @@ class ItemResource extends Resource
         return $pending > 0 ? (string) $pending : null;
     }
 
+    /**
+     * One listing with its photos, as a moderator needs it.
+     */
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
@@ -57,6 +66,9 @@ class ItemResource extends Resource
         ]);
     }
 
+    /**
+     * The listings, filtered by status.
+     */
     public static function table(Table $table): Table
     {
         return $table

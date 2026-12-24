@@ -47,6 +47,9 @@ class DealActivity extends Notification
         ];
     }
 
+    /**
+     * The notification text in the receiver's language.
+     */
     public function toPush(User $notifiable): PushMessage
     {
         $locale = $notifiable->locale ?? config('app.locale');

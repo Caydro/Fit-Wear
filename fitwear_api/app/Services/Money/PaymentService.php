@@ -197,6 +197,9 @@ class PaymentService
         });
     }
 
+    /**
+     * The payment didn't go through; the buyer can try again.
+     */
     public function markFailed(Payment $payment): bool
     {
         return Payment::query()->whereKey($payment->id)->where('status', PaymentStatus::Pending->value)

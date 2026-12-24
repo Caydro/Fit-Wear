@@ -11,13 +11,22 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Searches a member kept, with alerts for new items.
+ */
 class SavedSearchController extends Controller
 {
+    /**
+     * All saved searches of this member.
+     */
     public function index(Request $request): JsonResponse
     {
         return ApiResponse::success($request->user()->savedSearches()->latest('id')->get()->map($this->present(...))->values());
     }
 
+    /**
+     * Keeps a search, up to a limit.
+     */
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -40,6 +49,9 @@ class SavedSearchController extends Controller
         return ApiResponse::success($this->present($search), __('messages.discovery.search_saved'), 201);
     }
 
+    /**
+     * Renames it or switches its alerts on or off.
+     */
     public function update(Request $request, SavedSearch $savedSearch): JsonResponse
     {
         abort_unless($savedSearch->user_id === $request->user()->id, 404);
@@ -52,6 +64,9 @@ class SavedSearchController extends Controller
         return ApiResponse::success($this->present($savedSearch), __('messages.discovery.search_updated'));
     }
 
+    /**
+     * Forgets a saved search.
+     */
     public function destroy(Request $request, SavedSearch $savedSearch): JsonResponse
     {
         abort_unless($savedSearch->user_id === $request->user()->id, 404);

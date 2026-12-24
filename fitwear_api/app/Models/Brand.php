@@ -9,12 +9,18 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * A clothing brand. Members' own suggestions wait for approval.
+ */
 #[Fillable(['slug', 'name', 'name_ar', 'is_local', 'is_approved'])]
 class Brand extends Model
 {
     /** @use HasFactory<BrandFactory> */
     use FlushesLookupCache, HasFactory;
 
+    /**
+     * The name in the current language.
+     */
     public function localizedName(?string $locale = null): string
     {
         return ($locale ?? app()->getLocale()) === 'ar' && $this->name_ar ? $this->name_ar : $this->name;

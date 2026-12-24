@@ -2,6 +2,9 @@
 
 namespace App\Enums;
 
+/**
+ * Why something was reported.
+ */
 enum ReportReason: string
 {
     case FakeItem = 'fake_item';

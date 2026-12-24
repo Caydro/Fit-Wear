@@ -25,6 +25,9 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use UnitEnum;
 
+/**
+ * Money members asked to withdraw. Admins only.
+ */
 class PayoutResource extends Resource
 {
     use AdminOnly;
@@ -38,6 +41,9 @@ class PayoutResource extends Resource
 
     protected static ?int $navigationSort = 2;
 
+    /**
+     * How many withdrawals wait, shown in the menu.
+     */
     public static function getNavigationBadge(): ?string
     {
         $waiting = Payout::query()->whereIn('status', [PayoutStatus::Requested->value, PayoutStatus::Approved->value])->count();
@@ -45,6 +51,9 @@ class PayoutResource extends Resource
         return $waiting > 0 ? (string) $waiting : null;
     }
 
+    /**
+     * One withdrawal and where the money should go.
+     */
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
@@ -61,6 +70,9 @@ class PayoutResource extends Resource
         ]);
     }
 
+    /**
+     * The withdrawals, with the waiting ones easy to find.
+     */
     public static function table(Table $table): Table
     {
         return $table

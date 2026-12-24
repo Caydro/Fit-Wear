@@ -6,6 +6,9 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
+/**
+ * The email with the password code.
+ */
 class PasswordResetCode extends Notification
 {
     use Queueable;
@@ -20,6 +23,9 @@ class PasswordResetCode extends Notification
         return ['mail'];
     }
 
+    /**
+     * The email in the member's language.
+     */
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)

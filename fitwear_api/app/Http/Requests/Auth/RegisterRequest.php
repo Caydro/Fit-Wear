@@ -6,6 +6,9 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
+/**
+ * Creating an account.
+ */
 class RegisterRequest extends FormRequest
 {
     public function authorize(): bool
@@ -26,6 +29,9 @@ class RegisterRequest extends FormRequest
         ];
     }
 
+    /**
+     * Emails are stored in lower case.
+     */
     protected function prepareForValidation(): void
     {
         if (is_string($this->input('email'))) {

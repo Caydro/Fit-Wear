@@ -10,6 +10,9 @@ use App\Support\Lookups\LookupCache;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * Kinds of clothing and shoes.
+ */
 class CategoryController extends Controller
 {
     /**

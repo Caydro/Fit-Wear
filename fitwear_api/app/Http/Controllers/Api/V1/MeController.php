@@ -8,8 +8,14 @@ use App\Support\Http\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * The signed-in member.
+ */
 class MeController extends Controller
 {
+    /**
+     * This member's own account, with private details.
+     */
     public function show(Request $request): JsonResponse
     {
         return ApiResponse::success(MeResource::make($request->user())->resolve($request));

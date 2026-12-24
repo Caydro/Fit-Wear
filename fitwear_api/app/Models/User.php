@@ -25,6 +25,9 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
+/**
+ * A member or staff account.
+ */
 #[Fillable(['name', 'email', 'phone_e164', 'password', 'locale'])]
 #[Hidden(['id', 'password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser, HasMedia, HasName
@@ -75,9 +78,6 @@ class User extends Authenticatable implements FilamentUser, HasMedia, HasName
     }
 
     /**
-     * The profile row, created on first use.
-     */
-    /**
      * Only staff who can sign in open the admin panel.
      */
     public function canAccessPanel(Panel $panel): bool
@@ -85,16 +85,25 @@ class User extends Authenticatable implements FilamentUser, HasMedia, HasName
         return $this->role->isStaff() && $this->status->canAuthenticate() && $this->password !== null;
     }
 
+    /**
+     * The name shown in the admin panel.
+     */
     public function getFilamentName(): string
     {
         return $this->name ?? $this->email ?? 'Staff';
     }
 
+    /**
+     * Admins may also handle money and staff.
+     */
     public function isAdmin(): bool
     {
         return $this->role === UserRole::Admin;
     }
 
+    /**
+     * The profile, created on first use.
+     */
     public function ensureProfile(): UserProfile
     {
         return $this->profile ?? $this->profile()->create();
@@ -215,6 +224,9 @@ class User extends Authenticatable implements FilamentUser, HasMedia, HasName
         return $this->hasMany(UserConsent::class);
     }
 
+    /**
+     * One profile photo at a time.
+     */
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection('avatar')
@@ -222,6 +234,9 @@ class User extends Authenticatable implements FilamentUser, HasMedia, HasName
             ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
     }
 
+    /**
+     * A small square copy of the photo.
+     */
     public function registerMediaConversions(?Media $media = null): void
     {
         $this->addMediaConversion('thumb')
@@ -230,6 +245,9 @@ class User extends Authenticatable implements FilamentUser, HasMedia, HasName
             ->nonQueued();
     }
 
+    /**
+     * The small profile photo, if there is one.
+     */
     public function avatarUrl(): ?string
     {
         $media = $this->getFirstMedia('avatar');
@@ -237,6 +255,9 @@ class User extends Authenticatable implements FilamentUser, HasMedia, HasName
         return $media?->getUrl('thumb');
     }
 
+    /**
+     * Whether the phone number was confirmed with a code.
+     */
     public function isPhoneVerified(): bool
     {
         return $this->phone_verified_at !== null;

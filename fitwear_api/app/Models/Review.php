@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * Stars and a comment after a deal, one per side.
+ */
 #[Fillable(['deal_id', 'reviewer_id', 'reviewee_id', 'rating', 'comment'])]
 class Review extends Model
 {

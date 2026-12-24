@@ -4,6 +4,9 @@ namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * Asking for new tokens.
+ */
 class RefreshTokenRequest extends FormRequest
 {
     public function authorize(): bool

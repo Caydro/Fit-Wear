@@ -13,6 +13,9 @@ use App\Support\Http\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * Agreeing in a chat on where to meet.
+ */
 class MeetingPlaceController extends Controller
 {
     public function __construct(private MeetingPlaceService $meetings) {}
@@ -27,6 +30,9 @@ class MeetingPlaceController extends Controller
         return ApiResponse::success($this->meetings->suggestions($conversation, $request->user()));
     }
 
+    /**
+     * Suggests a place to the other member.
+     */
     public function store(Request $request, Conversation $conversation): JsonResponse
     {
         abort_unless($conversation->involves($request->user()), 404);
@@ -47,6 +53,9 @@ class MeetingPlaceController extends Controller
         return $this->respond($request, $conversation, $message, 201);
     }
 
+    /**
+     * Agrees to the other member's suggestion, which pins it.
+     */
     public function accept(Request $request, Conversation $conversation, MeetingPlace $meetingPlace): JsonResponse
     {
         abort_unless($conversation->involves($request->user()), 404);

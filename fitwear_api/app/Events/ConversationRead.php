@@ -12,11 +12,17 @@ class ConversationRead implements ShouldBroadcastNow
 {
     public function __construct(public string $conversationId, public string $readerId, public string $readAt) {}
 
+    /**
+     * Only the two members of the chat hear it.
+     */
     public function broadcastOn(): PrivateChannel
     {
         return new PrivateChannel('conversations.'.$this->conversationId);
     }
 
+    /**
+     * The event name the app listens for.
+     */
     public function broadcastAs(): string
     {
         return 'conversation.read';

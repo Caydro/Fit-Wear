@@ -8,10 +8,16 @@ use App\Support\Places\PlacesService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
+/**
+ * Searching places and naming points on the map, through Google.
+ */
 class PlaceController extends Controller
 {
     public function __construct(private PlacesService $places) {}
 
+    /**
+     * Places that match what is being typed.
+     */
     public function autocomplete(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -27,6 +33,9 @@ class PlaceController extends Controller
         ));
     }
 
+    /**
+     * The position of a chosen place.
+     */
     public function show(string $placeId): JsonResponse
     {
         abort_if(strlen($placeId) > 300, 404);
@@ -36,6 +45,9 @@ class PlaceController extends Controller
         return ApiResponse::success($place);
     }
 
+    /**
+     * The area and city at a point on the map.
+     */
     public function reverseGeocode(Request $request): JsonResponse
     {
         $data = $request->validate([

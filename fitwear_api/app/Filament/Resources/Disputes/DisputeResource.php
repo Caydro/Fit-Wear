@@ -25,6 +25,9 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use UnitEnum;
 
+/**
+ * Paid deals where the buyer reported a problem. An admin decides who gets the money.
+ */
 class DisputeResource extends Resource
 {
     use AdminOnly;
@@ -38,6 +41,9 @@ class DisputeResource extends Resource
 
     protected static ?int $navigationSort = 1;
 
+    /**
+     * How many disputes are waiting, shown in the menu.
+     */
     public static function getNavigationBadge(): ?string
     {
         $open = Dispute::query()->where('status', DisputeStatus::Open->value)->count();
@@ -45,6 +51,9 @@ class DisputeResource extends Resource
         return $open > 0 ? (string) $open : null;
     }
 
+    /**
+     * One dispute: the deal, both members and the money at stake.
+     */
     public static function infolist(Schema $schema): Schema
     {
         return $schema->components([
@@ -60,6 +69,9 @@ class DisputeResource extends Resource
         ]);
     }
 
+    /**
+     * The disputes, with the open ones easy to find.
+     */
     public static function table(Table $table): Table
     {
         return $table

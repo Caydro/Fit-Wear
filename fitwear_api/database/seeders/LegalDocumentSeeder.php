@@ -12,6 +12,9 @@ use Illuminate\Database\Seeder;
  */
 class LegalDocumentSeeder extends Seeder
 {
+    /**
+     * First versions of the legal texts. Drafts: a lawyer has to review them.
+     */
     public function run(): void
     {
         foreach ($this->documents() as [$slug, $locale, $title, $body]) {

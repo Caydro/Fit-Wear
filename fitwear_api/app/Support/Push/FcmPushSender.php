@@ -23,6 +23,9 @@ class FcmPushSender implements PushSender
 
     public function __construct(private string $projectId, private string $credentialsPath) {}
 
+    /**
+     * Sends through Firebase.
+     */
     public function send(array $tokens, PushMessage $message): array
     {
         $invalid = [];

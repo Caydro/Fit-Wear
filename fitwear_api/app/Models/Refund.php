@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
+/**
+ * Money given back to a buyer.
+ */
 #[Fillable(['payment_id', 'amount_minor', 'reason', 'status', 'gateway_reference', 'created_by'])]
 class Refund extends Model
 {

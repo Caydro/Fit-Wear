@@ -51,6 +51,9 @@ class MeetingPlaceService
         ];
     }
 
+    /**
+     * Suggests a place; an earlier open suggestion is closed.
+     */
     public function propose(Conversation $conversation, User $member, float $latitude, float $longitude, ?string $name): Message
     {
         $this->chat->assertCanSend($conversation, $member);
@@ -76,6 +79,9 @@ class MeetingPlaceService
         return $this->chat->postMeetingCard($conversation, $place, $member, 'proposed');
     }
 
+    /**
+     * Pins the place. Only the other member may accept.
+     */
     public function accept(Conversation $conversation, MeetingPlace $place, User $member): Message
     {
         $this->chat->assertCanSend($conversation, $member);
