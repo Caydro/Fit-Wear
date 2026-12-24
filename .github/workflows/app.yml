@@ -25,6 +25,8 @@ jobs:
         run: |
           dart run build_runner build
           flutter gen-l10n
+          # The saved copies are formatted like the rest of the code.
+          dart format lib
           git diff --exit-code -- .
       - name: Format
         run: dart format --output=none --set-exit-if-changed lib test
