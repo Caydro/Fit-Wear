@@ -7,8 +7,10 @@ import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/listing/domain/repositories/listing_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// What an owner can do on their item's page.
 enum ItemAction { pause, resume, delete }
 
+/// One item and the action in progress.
 class ItemDetailsState extends Equatable {
   const ItemDetailsState({
     this.status = LoadStatus.loading,

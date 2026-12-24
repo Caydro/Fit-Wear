@@ -100,6 +100,7 @@ class _OnboardingViewState extends State<OnboardingView> {
   }
 }
 
+/// Choosing Arabic or English.
 class _LanguagePage extends StatelessWidget {
   const _LanguagePage();
 
@@ -129,6 +130,7 @@ class _LanguagePage extends StatelessWidget {
   }
 }
 
+/// One page of the tour.
 class _InfoPage extends StatelessWidget {
   const _InfoPage({required this.icon, required this.title, required this.body});
 
@@ -140,6 +142,7 @@ class _InfoPage extends StatelessWidget {
   Widget build(BuildContext context) => _PageFrame(icon: icon, title: title, body: body);
 }
 
+/// The shared layout of the pages: picture, title, text.
 class _PageFrame extends StatelessWidget {
   const _PageFrame({required this.icon, required this.title, required this.body, this.footer});
 
@@ -189,6 +192,7 @@ class _PageFrame extends StatelessWidget {
   }
 }
 
+/// A large choice that can be on or off.
 class _ChoiceCard extends StatelessWidget {
   const _ChoiceCard({required this.label, required this.selected, required this.onTap});
 
@@ -232,6 +236,7 @@ class _ChoiceCard extends StatelessWidget {
   }
 }
 
+/// Which page of the tour this is.
 class _Dots extends StatelessWidget {
   const _Dots({required this.count, required this.index});
 

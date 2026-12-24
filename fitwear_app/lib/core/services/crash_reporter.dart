@@ -10,6 +10,7 @@ abstract interface class CrashReporter {
   Future<void> recordFlutterError(FlutterErrorDetails details);
 }
 
+/// Prints crashes while developing. Replace it with a real service before release.
 class DebugLogCrashReporter implements CrashReporter {
   const DebugLogCrashReporter();
 

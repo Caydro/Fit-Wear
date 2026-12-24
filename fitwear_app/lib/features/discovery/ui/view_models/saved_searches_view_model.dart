@@ -6,6 +6,7 @@ import 'package:fit_wear/features/discovery/domain/models/discovery_models.dart'
 import 'package:fit_wear/features/discovery/domain/repositories/discovery_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// The saved searches and the change in progress.
 class SavedSearchesState extends Equatable {
   const SavedSearchesState({
     this.status = LoadStatus.loading,

@@ -98,6 +98,7 @@ class PhotosStep extends StatelessWidget {
   }
 }
 
+/// Adds a photo.
 class _AddTile extends StatelessWidget {
   const _AddTile({required this.onTap});
 
@@ -128,6 +129,7 @@ class _AddTile extends StatelessWidget {
   );
 }
 
+/// One photo with its upload state; can be moved or removed.
 class _PhotoTile extends StatelessWidget {
   const _PhotoTile({
     required this.photo,

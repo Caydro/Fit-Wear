@@ -1,7 +1,9 @@
 import 'dart:developer' as developer;
 
+/// Closed: requests pass. Open: they fail at once. Half open: one test request is let through.
 enum CircuitState { closed, open, halfOpen }
 
+/// Thrown instead of sending a request while the server is known to be down.
 class CircuitOpenException implements Exception {
   const CircuitOpenException();
 

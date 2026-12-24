@@ -17,8 +17,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// What is being reported.
 enum ReportTarget { item, user, message }
 
+/// Why something is reported.
 enum ReportReason { fakeItem, wrongDetails, scam, offensive, prohibited, spam, other }
 
 /// Reports and blocks: the member's safety tools.
@@ -33,6 +35,7 @@ abstract interface class SafetyRepository {
   Future<Result<void>> unblock(String userId);
 }
 
+/// Reports and blocks through the API.
 @LazySingleton(as: SafetyRepository)
 class SafetyRepositoryImpl with RepositoryGuard implements SafetyRepository {
   SafetyRepositoryImpl(this._api, this.errorMapper);
@@ -118,6 +121,7 @@ Future<void> reportFlow(
   );
 }
 
+/// Choosing a reason and adding details.
 class _ReportSheet extends StatefulWidget {
   const _ReportSheet({required this.target});
 
@@ -194,6 +198,7 @@ class _ReportSheetState extends State<_ReportSheet> {
   }
 }
 
+/// The blocked members and the change in progress.
 class BlockedState extends Equatable {
   const BlockedState({this.status = LoadStatus.loading, this.members = const [], this.failure});
 
@@ -236,6 +241,7 @@ class BlockedViewModel extends Cubit<BlockedState> {
   }
 }
 
+/// Blocked members, each with a button to unblock.
 class BlockedView extends StatelessWidget {
   const BlockedView({super.key});
 

@@ -9,6 +9,7 @@ abstract interface class AppInfoService {
   String get platformKey;
 }
 
+/// Reads the version from the installed app.
 @LazySingleton(as: AppInfoService)
 class PackageInfoService implements AppInfoService {
   @override

@@ -50,6 +50,7 @@ class SectionCard extends StatelessWidget {
   }
 }
 
+/// One row of a [SectionCard]: icon, title and usually an arrow.
 class SectionTile extends StatelessWidget {
   const SectionTile({
     required this.icon,

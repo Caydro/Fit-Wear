@@ -4,10 +4,12 @@ import 'package:flutter/widgets.dart';
 
 export 'package:fit_wear/core/l10n/generated/app_localizations.dart';
 
+/// Shorthand for the translated texts: `context.l10n.save`.
 extension AppLocalizationsX on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
 }
 
+/// Turns a failure into a sentence for the member, in their language.
 extension FailureMessageX on Failure {
   /// A friendly, localized message. Server messages (already localized by the
   /// API) win for validation, auth and rate-limit answers.

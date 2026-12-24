@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Two steps on one page: ask for a code, then set the new password.
 class ForgotPasswordView extends StatelessWidget {
   const ForgotPasswordView({super.key});
 

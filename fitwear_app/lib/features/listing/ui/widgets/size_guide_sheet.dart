@@ -16,6 +16,7 @@ Future<void> showSizeGuide(BuildContext context, List<SizeSystem> systems) =>
       ),
     );
 
+/// How the size systems compare.
 class _SizeGuide extends StatelessWidget {
   const _SizeGuide({required this.systems, required this.controller});
 

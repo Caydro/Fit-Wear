@@ -5,8 +5,10 @@ import 'package:fit_wear/features/onboarding/domain/repositories/onboarding_repo
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+/// Where the member is in deciding about location.
 enum PermissionStep { asking, requesting, granted, denied }
 
+/// The state of the location page.
 class LocationPermissionState extends Equatable {
   const LocationPermissionState({this.step = PermissionStep.asking, this.deniedForever = false});
 

@@ -63,6 +63,7 @@ class SignInHubView extends StatelessWidget {
   }
 }
 
+/// "By continuing you agree...", with links to the documents.
 class _LegalNote extends StatefulWidget {
   const _LegalNote();
 

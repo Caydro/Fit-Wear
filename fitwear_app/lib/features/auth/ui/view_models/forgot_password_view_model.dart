@@ -7,8 +7,10 @@ import 'package:fit_wear/features/auth/ui/view_models/form_status.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+/// First the email address, then the code with a new password.
 enum ForgotStep { email, code }
 
+/// Where the member is in setting a new password.
 class ForgotPasswordState extends Equatable {
   const ForgotPasswordState({
     this.step = ForgotStep.email,

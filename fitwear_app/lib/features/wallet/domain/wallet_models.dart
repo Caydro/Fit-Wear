@@ -1,10 +1,13 @@
 import 'package:equatable/equatable.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 
+/// Where a withdrawal stands.
 enum PayoutStatus { requested, approved, paid, rejected, failed }
 
+/// Where a withdrawal goes.
 enum PayoutMethod { bankAccount, mobileWallet }
 
+/// What can be withdrawn now, and what is still held.
 class WalletSummary extends Equatable {
   const WalletSummary({
     required this.available,
@@ -27,6 +30,7 @@ class WalletSummary extends Equatable {
   List<Object?> get props => [available, pending, payoutMinimum, payoutFee];
 }
 
+/// One movement in the wallet.
 class WalletEntry extends Equatable {
   const WalletEntry({required this.id, required this.type, required this.amount, this.at});
 
@@ -41,6 +45,7 @@ class WalletEntry extends Equatable {
   List<Object?> get props => [id, type, amount, at];
 }
 
+/// One withdrawal.
 class Payout extends Equatable {
   const Payout({
     required this.id,
@@ -66,6 +71,7 @@ class Payout extends Equatable {
   List<Object?> get props => [id, status, method, amount, fee, net, destinationHint, createdAt];
 }
 
+/// What the member filled in to withdraw money.
 class PayoutRequest extends Equatable {
   const PayoutRequest({
     required this.amountMinor,
@@ -98,6 +104,7 @@ class PayoutRequest extends Equatable {
   List<Object?> get props => [amountMinor, method, accountName, bankName, iban, walletPhone];
 }
 
+/// One receipt or invoice in the list.
 class InvoiceSummary extends Equatable {
   const InvoiceSummary({
     required this.number,

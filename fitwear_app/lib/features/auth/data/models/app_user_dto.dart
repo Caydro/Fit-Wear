@@ -3,6 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'app_user_dto.g.dart';
 
+/// The signed-in member as the API sends it.
 @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 class AppUserDto {
   const AppUserDto({
@@ -76,6 +77,7 @@ class AppUserDto {
   );
 }
 
+/// A city as the API sends it; also used to save the home city on the phone.
 @JsonSerializable(fieldRename: FieldRename.snake)
 class CityDto {
   const CityDto({

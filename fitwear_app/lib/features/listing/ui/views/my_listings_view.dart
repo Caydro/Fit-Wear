@@ -66,6 +66,7 @@ class MyListingsView extends StatelessWidget {
   }
 }
 
+/// The items of one group.
 class _TabBody extends StatelessWidget {
   const _TabBody({required this.tab, required this.onOpen, required this.onAdd});
 

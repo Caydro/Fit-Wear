@@ -4,6 +4,7 @@ import 'package:fit_wear/features/listing/data/services/listing_mappers.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/location/domain/models/location_models.dart';
 
+/// Turns the API's chat answers, and realtime events, into app models.
 abstract final class ChatMappers {
   static DateTime? _date(Object? value) => value is String ? DateTime.tryParse(value) : null;
 

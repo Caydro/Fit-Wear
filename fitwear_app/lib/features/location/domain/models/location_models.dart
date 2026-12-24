@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:fit_wear/features/auth/domain/models/app_user.dart';
 
+/// A point on the map.
 class GeoPoint extends Equatable {
   const GeoPoint(this.latitude, this.longitude);
 
@@ -18,6 +19,7 @@ class GeoPoint extends Equatable {
   List<Object?> get props => [latitude, longitude];
 }
 
+/// A place found while typing; its position is looked up when chosen.
 class PlaceSuggestion extends Equatable {
   const PlaceSuggestion({required this.placeId, required this.title, this.subtitle});
 
@@ -56,4 +58,5 @@ class PlaceIdeas extends Equatable {
   List<Object?> get props => [center, places];
 }
 
+/// What the member allowed, or whether location is off on the phone.
 enum LocationAccess { granted, denied, deniedForever, serviceDisabled }

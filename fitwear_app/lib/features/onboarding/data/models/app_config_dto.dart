@@ -3,6 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'app_config_dto.g.dart';
 
+/// The server's settings for the app, as sent.
 @JsonSerializable(fieldRename: FieldRename.snake, createToJson: false)
 class AppConfigDto {
   const AppConfigDto({
@@ -78,6 +79,7 @@ class AppConfigDto {
       json is Map ? json.map((key, value) => MapEntry('$key', value as String?)) : const {};
 }
 
+/// The currency and its number of decimals.
 @JsonSerializable(fieldRename: FieldRename.snake, createToJson: false)
 class CurrencyDto {
   const CurrencyDto({required this.code, required this.minorUnit});
@@ -88,6 +90,7 @@ class CurrencyDto {
   final int minorUnit;
 }
 
+/// The oldest version still allowed, and the newest.
 @JsonSerializable(fieldRename: FieldRename.snake, createToJson: false)
 class AppVersionDto {
   const AppVersionDto({required this.minimum, required this.latest});
@@ -98,6 +101,7 @@ class AppVersionDto {
   final Map<String, String> latest;
 }
 
+/// Limits the forms must respect.
 @JsonSerializable(fieldRename: FieldRename.snake, createToJson: false)
 class LimitsDto {
   const LimitsDto({required this.listing, required this.pageSize});
@@ -108,6 +112,7 @@ class LimitsDto {
   final int pageSize;
 }
 
+/// Limits for photos, titles and descriptions.
 @JsonSerializable(fieldRename: FieldRename.snake, createToJson: false)
 class ListingLimitsDto {
   const ListingLimitsDto({
@@ -125,6 +130,7 @@ class ListingLimitsDto {
   final int descriptionMax;
 }
 
+/// Distances offered in the filters.
 @JsonSerializable(fieldRename: FieldRename.snake, createToJson: false)
 class SearchDto {
   const SearchDto({required this.distanceOptionsKm});

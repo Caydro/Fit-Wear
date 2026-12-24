@@ -8,6 +8,7 @@ import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/wallet/domain/wallet_models.dart';
 import 'package:injectable/injectable.dart';
 
+/// The member's money: balance, history, withdrawals and invoices.
 abstract interface class WalletRepository {
   Future<Result<WalletSummary>> summary();
   Future<Result<CursorPage<WalletEntry>>> entries(String? cursor, {CancelToken? cancelToken});
@@ -21,6 +22,7 @@ abstract interface class WalletRepository {
   Future<Result<Uri>> invoiceLink(String number);
 }
 
+/// The wallet through the API. The app never works out money itself.
 @LazySingleton(as: WalletRepository)
 class WalletRepositoryImpl with RepositoryGuard implements WalletRepository {
   WalletRepositoryImpl(this._api, this.errorMapper);

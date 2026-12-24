@@ -8,11 +8,13 @@ import 'package:fit_wear/features/auth/ui/view_models/form_status.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+/// Signing in to an account, or creating one.
 enum EmailAuthMode { signIn, register }
 
 /// Client-side checks, mirrored from the API rules (the API still validates).
 enum EmailFieldError { required, invalidEmail, nameTooShort, weakPassword }
 
+/// The email form and its field errors.
 class EmailAuthState extends Equatable {
   const EmailAuthState({
     this.mode = EmailAuthMode.signIn,

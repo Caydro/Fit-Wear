@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+/// A city with its name in the app's language.
 class CityRef extends Equatable {
   const CityRef({
     required this.id,
@@ -85,4 +86,5 @@ class SignInResult extends Equatable {
   List<Object?> get props => [user, isNewUser];
 }
 
+/// Services a member can sign in with.
 enum SocialProvider { google, apple }

@@ -9,6 +9,7 @@ abstract interface class UrlOpener {
   Future<bool> openInApp(Uri uri);
 }
 
+/// Opens links with the phone's browser or the app that owns them.
 @LazySingleton(as: UrlOpener)
 class UrlLauncherOpener implements UrlOpener {
   @override

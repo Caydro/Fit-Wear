@@ -9,6 +9,7 @@ import 'package:fit_wear/features/location/domain/models/location_models.dart';
 import 'package:fit_wear/features/location/domain/repositories/location_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// The point under the pin and what is known about it.
 class LocationPickerState extends Equatable {
   const LocationPickerState({
     required this.center,

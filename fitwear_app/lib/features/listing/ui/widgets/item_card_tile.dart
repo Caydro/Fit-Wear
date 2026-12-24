@@ -132,6 +132,7 @@ class ItemCardTile extends StatelessWidget {
   }
 }
 
+/// Gives the photo the space the text leaves, whatever the text size.
 class _PhotoSlot extends StatelessWidget {
   const _PhotoSlot({required this.fill, required this.child});
 
@@ -143,6 +144,7 @@ class _PhotoSlot extends StatelessWidget {
       fill ? Expanded(child: child) : AspectRatio(aspectRatio: 4 / 5, child: child);
 }
 
+/// A small label on top of the photo.
 class _Pill extends StatelessWidget {
   const _Pill({required this.text, required this.background});
 

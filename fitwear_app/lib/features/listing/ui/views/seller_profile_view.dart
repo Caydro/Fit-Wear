@@ -80,6 +80,7 @@ class SellerProfileView extends StatelessWidget {
   }
 }
 
+/// Photo, name, numbers and a few words about the member.
 class _Header extends StatelessWidget {
   const _Header({required this.seller, this.onOpenReviews});
 
@@ -161,6 +162,7 @@ class _Header extends StatelessWidget {
   }
 }
 
+/// A number with what it counts.
 class _Fact extends StatelessWidget {
   const _Fact({required this.value, required this.label});
 

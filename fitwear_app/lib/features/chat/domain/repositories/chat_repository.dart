@@ -4,6 +4,7 @@ import 'package:fit_wear/core/pagination/paged_list_view_model.dart';
 import 'package:fit_wear/features/chat/domain/models/chat_models.dart';
 import 'package:fit_wear/features/location/domain/models/location_models.dart';
 
+/// Everything the app can do in chats.
 abstract interface class ChatRepository {
   Future<Result<CursorPage<Conversation>>> conversations(
     String? cursor, {
@@ -45,6 +46,7 @@ abstract interface class ChatRepository {
   Future<Result<void>> unblock(String userId);
 }
 
+/// The member's notification list and unread count.
 abstract interface class NotificationsRepository {
   Future<Result<CursorPage<AppNotification>>> list(String? cursor, {CancelToken? cancelToken});
 

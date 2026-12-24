@@ -190,6 +190,7 @@ class _SearchViewState extends State<SearchView> {
   }
 }
 
+/// Before typing: recent searches and "browse all".
 class _Idle extends StatelessWidget {
   const _Idle({required this.state});
 
@@ -259,6 +260,7 @@ class _Idle extends StatelessWidget {
   }
 }
 
+/// While typing: brands and kinds of clothing that match.
 class _Suggestions extends StatelessWidget {
   const _Suggestions({required this.state});
 
@@ -296,6 +298,7 @@ class _Suggestions extends StatelessWidget {
   }
 }
 
+/// Items found, with filters, order and "save this search".
 class _Results extends StatelessWidget {
   const _Results({
     required this.state,
@@ -383,6 +386,7 @@ class _Results extends StatelessWidget {
   }
 }
 
+/// Asks for a name for the saved search.
 class _SaveSearchDialog extends StatefulWidget {
   const _SaveSearchDialog({required this.initial});
 

@@ -148,6 +148,7 @@ class _InboxViewState extends State<InboxView> {
   }
 }
 
+/// Opens the notifications and shows how many are new.
 class _Bell extends StatelessWidget {
   const _Bell({required this.onTap});
 
@@ -168,6 +169,7 @@ class _Bell extends StatelessWidget {
   }
 }
 
+/// The "Messages" half of the inbox.
 class _Conversations extends StatelessWidget {
   const _Conversations({required this.onOpen, this.openId});
 
@@ -203,6 +205,7 @@ class _Conversations extends StatelessWidget {
   }
 }
 
+/// One chat in the inbox: item, person, last message and unread count.
 class _ConversationTile extends StatelessWidget {
   const _ConversationTile({required this.conversation, required this.onTap, this.isOpen = false});
 
@@ -311,6 +314,7 @@ class _ConversationTile extends StatelessWidget {
   }
 }
 
+/// The "Offers" half of the inbox, selling or buying, open or finished.
 class _Offers extends StatefulWidget {
   const _Offers({required this.createDeals, required this.onOpen});
 
@@ -381,6 +385,7 @@ class _OffersState extends State<_Offers> {
   }
 }
 
+/// The deals for the chosen filters.
 class _DealsList extends StatelessWidget {
   const _DealsList({required this.onOpen});
 

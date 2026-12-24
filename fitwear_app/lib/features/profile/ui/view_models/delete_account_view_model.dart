@@ -8,6 +8,7 @@ import 'package:fit_wear/features/profile/domain/repositories/profile_repository
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+/// The delete-account form and the data copy.
 class DeleteAccountState extends Equatable {
   const DeleteAccountState({
     required this.needsPassword,

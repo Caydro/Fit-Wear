@@ -22,6 +22,7 @@ enum DealActionDone {
   disputeWithdrawn,
 }
 
+/// One deal, the action in progress, and what just happened.
 class DealDetailsState extends Equatable {
   const DealDetailsState({
     this.status = LoadStatus.loading,

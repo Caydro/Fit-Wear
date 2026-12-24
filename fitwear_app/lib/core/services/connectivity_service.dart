@@ -11,6 +11,7 @@ abstract interface class ConnectivityService {
   Future<bool> checkNow();
 }
 
+/// Asks the phone whether any network is up.
 @LazySingleton(as: ConnectivityService)
 class ConnectivityPlusService implements ConnectivityService {
   ConnectivityPlusService(this._connectivity) {

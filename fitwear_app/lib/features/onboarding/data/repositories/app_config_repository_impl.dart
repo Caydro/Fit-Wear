@@ -10,6 +10,7 @@ import 'package:fit_wear/features/onboarding/domain/models/app_config.dart';
 import 'package:fit_wear/features/onboarding/domain/repositories/app_config_repository.dart';
 import 'package:injectable/injectable.dart';
 
+/// Loads the settings at startup and falls back to the last saved copy.
 @LazySingleton(as: AppConfigRepository)
 class AppConfigRepositoryImpl with RepositoryGuard implements AppConfigRepository {
   AppConfigRepositoryImpl(

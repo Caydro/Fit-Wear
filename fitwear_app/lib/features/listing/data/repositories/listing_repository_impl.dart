@@ -13,6 +13,7 @@ import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/listing/domain/repositories/listing_repository.dart';
 import 'package:injectable/injectable.dart';
 
+/// Items, their photos and fee previews through the API.
 @LazySingleton(as: ListingRepository)
 class ListingRepositoryImpl with RepositoryGuard implements ListingRepository {
   ListingRepositoryImpl(this._api, this.errorMapper);
@@ -105,6 +106,7 @@ class ListingRepositoryImpl with RepositoryGuard implements ListingRepository {
   );
 }
 
+/// The unfinished new item, kept on the phone.
 @LazySingleton(as: ListingDraftStore)
 class ListingDraftStoreImpl implements ListingDraftStore {
   ListingDraftStoreImpl(this._store);

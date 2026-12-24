@@ -20,6 +20,7 @@ abstract final class NetworkConfig {
   static const circuitCooldown = Duration(seconds: 30);
 }
 
+/// Waiting times and page sizes for lists, search and maps.
 abstract final class UiConfig {
   static const searchDebounce = Duration(milliseconds: 400);
 
@@ -28,6 +29,7 @@ abstract final class UiConfig {
   static const pageSize = 20;
 }
 
+/// Where maps start and how close they zoom.
 abstract final class MapConfig {
   /// Fallback map centre (Downtown Cairo) when nothing better is known.
   static const defaultLatitude = 30.0444;
@@ -38,6 +40,7 @@ abstract final class MapConfig {
   static const browseZoom = 12.5;
 }
 
+/// Distances used on Home and in the filters.
 abstract final class DiscoveryConfig {
   /// "Nearby" on Home.
   static const nearbyRadiusKm = 25.0;
@@ -46,16 +49,19 @@ abstract final class DiscoveryConfig {
   static const radiusOptions = [5, 10, 25, 50];
 }
 
+/// How long the saved server settings stay usable without a connection.
 abstract final class StartupConfig {
   /// Cached /config is used when the network fails, up to this age.
   static const configCacheMaxAge = Duration(days: 7);
 }
 
+/// The web address used in shared links.
 abstract final class LinkConfig {
   /// Public web domain used in shared links (deep links in milestone 9).
   static const webBase = 'https://fitwear.app';
 }
 
+/// Limits and timings of the "add item" flow.
 abstract final class ListingConfig {
   static const maxPhotos = 10;
   static const autosaveDelay = Duration(milliseconds: 800);

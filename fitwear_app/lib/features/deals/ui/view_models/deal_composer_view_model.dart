@@ -12,6 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// Why the form can't be sent yet; the View shows a message per problem.
 enum ComposerProblem { amountMissing, amountTooHigh, itemsMissing, tooManyItems, payerMissing }
 
+/// The offer form: chosen items, amounts and what is still missing.
 class DealComposerState extends Equatable {
   const DealComposerState({
     required this.kind,

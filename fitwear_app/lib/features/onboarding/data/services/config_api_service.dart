@@ -1,6 +1,7 @@
 import 'package:fit_wear/core/network/api_client.dart';
 import 'package:injectable/injectable.dart';
 
+/// The API call for the app settings.
 @lazySingleton
 class ConfigApiService {
   ConfigApiService(this._client);

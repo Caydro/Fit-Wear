@@ -13,6 +13,7 @@ import 'package:fit_wear/features/listing/ui/widgets/item_card_tile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// The three lists on Home.
 enum HomeFeed { nearby, newest, forYou }
 
 /// S10 Home: three feeds of live items around the member.
@@ -78,6 +79,7 @@ class HomeView extends StatelessWidget {
   }
 }
 
+/// One of the lists on Home.
 class _FeedTab extends StatelessWidget {
   const _FeedTab({required this.showArea, required this.onOpenItem});
 
@@ -103,6 +105,7 @@ class _FeedTab extends StatelessWidget {
   }
 }
 
+/// Says around which place "nearby" is.
 class _AreaLine extends StatelessWidget {
   const _AreaLine({required this.area});
 
@@ -133,6 +136,7 @@ class _AreaLine extends StatelessWidget {
   }
 }
 
+/// Keeps a tab's list and scroll position while another tab is open.
 class _KeepAlive extends StatefulWidget {
   const _KeepAlive({required this.child});
 

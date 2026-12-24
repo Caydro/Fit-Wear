@@ -21,6 +21,7 @@ class Arrangement {
 Future<String?> showCancelDealDialog(BuildContext context) =>
     showDialog<String>(context: context, builder: (_) => const _CancelDialog());
 
+/// Asks for a reason before cancelling a deal.
 class _CancelDialog extends StatefulWidget {
   const _CancelDialog();
 
@@ -99,6 +100,7 @@ Future<Arrangement?> showArrangeSheet(
   builder: (_) => _ArrangeSheet(deal: deal, paymentsEnabled: paymentsEnabled),
 );
 
+/// How the item changes hands and how it is paid.
 class _ArrangeSheet extends StatefulWidget {
   const _ArrangeSheet({required this.deal, required this.paymentsEnabled});
 
@@ -245,6 +247,7 @@ Future<(int, String)?> showReviewSheet(BuildContext context) => showModalBottomS
   builder: (_) => const _ReviewSheet(),
 );
 
+/// Stars and a comment after a deal.
 class _ReviewSheet extends StatefulWidget {
   const _ReviewSheet();
 
@@ -326,6 +329,7 @@ Future<(DisputeReason, String)?> showDisputeSheet(BuildContext context) =>
       builder: (_) => const _DisputeSheet(),
     );
 
+/// Reporting a problem with a paid item.
 class _DisputeSheet extends StatefulWidget {
   const _DisputeSheet();
 

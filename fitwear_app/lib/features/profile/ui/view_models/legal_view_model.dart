@@ -6,6 +6,7 @@ import 'package:fit_wear/features/profile/domain/models/profile_models.dart';
 import 'package:fit_wear/features/profile/domain/repositories/profile_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// The document being shown.
 class LegalState extends Equatable {
   const LegalState({this.status = LoadStatus.loading, this.document, this.failure});
 

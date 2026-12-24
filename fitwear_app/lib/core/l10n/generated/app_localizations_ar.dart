@@ -1463,6 +1463,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatPhoto => 'صورة';
 
   @override
+  String get appCredit => 'v1 من تطوير caydro';
+
+  @override
   String get inboxPickTitle => 'اختر محادثة';
 
   @override

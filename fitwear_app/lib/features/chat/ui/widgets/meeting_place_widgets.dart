@@ -118,6 +118,7 @@ class MeetingBanner extends StatelessWidget {
   }
 }
 
+/// One line of the meeting banner.
 class _MeetingRow extends StatelessWidget {
   const _MeetingRow({
     required this.icon,

@@ -9,6 +9,7 @@ abstract interface class SecureStore {
   Future<void> delete(String key);
 }
 
+/// Keychain on iPhone, encrypted storage on Android.
 @LazySingleton(as: SecureStore)
 class FlutterSecureStore implements SecureStore {
   FlutterSecureStore(this._storage);

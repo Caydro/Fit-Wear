@@ -7,6 +7,7 @@ import 'package:fit_wear/features/profile/domain/repositories/profile_repository
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+/// What a new member filled in so far.
 class CompleteProfileState extends Equatable {
   const CompleteProfileState({
     this.name = '',

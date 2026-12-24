@@ -2,9 +2,10 @@ import 'dart:developer' as developer;
 
 import 'package:dio/dio.dart';
 
-/// Debug-only request log. Tokens, passwords, codes and phone numbers are
-/// redacted. Added to Dio only when kDebugMode is true.
+/// Debug-only request log. Secrets and personal details (sign-in, contact, bank, exact place,
+/// messages) are redacted. Added to Dio only when kDebugMode is true.
 class RedactingLogInterceptor extends Interceptor {
+  /// Request fields never written to the log.
   static const _sensitiveKeys = {
     'authorization',
     'password',
@@ -14,6 +15,17 @@ class RedactingLogInterceptor extends Interceptor {
     'code',
     'phone',
     'email',
+    'token',
+    'id_token',
+    'name',
+    'account_name',
+    'iban',
+    'wallet_phone',
+    'latitude',
+    'longitude',
+    'address_line',
+    'body',
+    'message',
   };
 
   @override

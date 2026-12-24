@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+/// Light, dark, or whatever the phone uses.
 enum AppThemePreference { system, light, dark }
 
 /// App-wide user preferences. [languageCode] is `ar` or `en`.

@@ -6,6 +6,7 @@ import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/listing/domain/repositories/listing_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// A member's public profile.
 class SellerProfileState extends Equatable {
   const SellerProfileState({this.status = LoadStatus.loading, this.seller, this.failure});
 

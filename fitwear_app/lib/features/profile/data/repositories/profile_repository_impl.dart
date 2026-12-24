@@ -8,6 +8,7 @@ import 'package:fit_wear/features/profile/domain/models/profile_models.dart';
 import 'package:fit_wear/features/profile/domain/repositories/profile_repository.dart';
 import 'package:injectable/injectable.dart';
 
+/// The member's own details through the API.
 @LazySingleton(as: ProfileRepository)
 class ProfileRepositoryImpl with RepositoryGuard implements ProfileRepository {
   ProfileRepositoryImpl(this._api, this._auth, this.errorMapper);

@@ -193,6 +193,7 @@ class DealDetailsView extends StatelessWidget {
   }
 }
 
+/// Who the deal is with, whose turn it is, and the status.
 class _Header extends StatelessWidget {
   const _Header({required this.deal});
 
@@ -245,6 +246,7 @@ class _Header extends StatelessWidget {
   }
 }
 
+/// The item, and what is offered for it.
 class _Items extends StatelessWidget {
   const _Items({required this.deal, required this.onOpenItem});
 
@@ -286,6 +288,7 @@ class _Items extends StatelessWidget {
   }
 }
 
+/// Price, handover, payment and the message.
 class _Terms extends StatelessWidget {
   const _Terms({required this.deal});
 
@@ -384,6 +387,7 @@ class _Money extends StatelessWidget {
   );
 }
 
+/// Everything that happened in the deal so far.
 class _Timeline extends StatelessWidget {
   const _Timeline({required this.deal});
 
@@ -433,6 +437,7 @@ class _Timeline extends StatelessWidget {
   }
 }
 
+/// The main next step as a button, other choices below it.
 class _Actions extends StatelessWidget {
   const _Actions({required this.deal, required this.busy, required this.onAction});
 

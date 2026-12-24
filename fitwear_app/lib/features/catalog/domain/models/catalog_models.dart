@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:fit_wear/features/auth/domain/models/app_user.dart';
 
+/// One size, e.g. "M" or "EU 42".
 class SizeValue extends Equatable {
   const SizeValue({required this.id, required this.value, required this.label, this.conversions});
 
@@ -15,6 +16,7 @@ class SizeValue extends Equatable {
   List<Object?> get props => [id, value, label, conversions];
 }
 
+/// A way of sizing (letters, EU numbers, shoe sizes) and its values.
 class SizeSystem extends Equatable {
   const SizeSystem({
     required this.id,
@@ -32,6 +34,7 @@ class SizeSystem extends Equatable {
   List<Object?> get props => [id, code, name, values];
 }
 
+/// A city members can choose as home.
 typedef City = CityRef;
 
 /// A top-level category with its types (two levels).
@@ -71,6 +74,7 @@ class LookupOption extends Equatable {
   List<Object?> get props => [id, slug, name, group];
 }
 
+/// A colour with the shade to show.
 class ColorOption extends Equatable {
   const ColorOption({required this.id, required this.slug, required this.name, required this.hex});
 
@@ -83,6 +87,7 @@ class ColorOption extends Equatable {
   List<Object?> get props => [id, slug, name, hex];
 }
 
+/// A brand; [isLocal] marks Egyptian ones.
 class BrandOption extends Equatable {
   const BrandOption({required this.id, required this.name, required this.isLocal});
 

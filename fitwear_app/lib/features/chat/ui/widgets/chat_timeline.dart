@@ -279,6 +279,7 @@ class ContactHiddenNote extends StatelessWidget {
   }
 }
 
+/// "Today", "Yesterday" or a date above the first message of a day.
 class _DayHeading extends StatelessWidget {
   const _DayHeading({required this.day});
 
@@ -336,6 +337,7 @@ class _NewLine extends StatelessWidget {
   }
 }
 
+/// Back to the newest message, with the number missed while scrolled up.
 class _JumpButton extends StatelessWidget {
   const _JumpButton({required this.missed, required this.onTap});
 

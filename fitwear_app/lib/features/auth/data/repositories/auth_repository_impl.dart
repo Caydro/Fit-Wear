@@ -15,6 +15,7 @@ import 'package:fit_wear/features/auth/domain/models/app_user.dart';
 import 'package:fit_wear/features/auth/domain/repositories/auth_repository.dart';
 import 'package:injectable/injectable.dart';
 
+/// Signs members in and out and keeps the current member for the whole app.
 @LazySingleton(as: AuthRepository)
 class AuthRepositoryImpl with RepositoryGuard implements AuthRepository {
   AuthRepositoryImpl(this._api, this._social, this._tokens, this._secureStore, this.errorMapper) {

@@ -4,10 +4,12 @@ import 'package:fit_wear/core/auth/token_store.dart';
 import 'package:fit_wear/core/network/resilience/single_flight.dart';
 import 'package:injectable/injectable.dart';
 
+/// What came of asking the server for new tokens.
 sealed class RefreshOutcome {
   const RefreshOutcome();
 }
 
+/// New tokens arrived and are stored.
 final class Refreshed extends RefreshOutcome {
   const Refreshed(this.tokens);
   final AuthTokens tokens;

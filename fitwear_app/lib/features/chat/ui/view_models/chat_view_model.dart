@@ -13,6 +13,7 @@ import 'package:fit_wear/features/chat/domain/repositories/chat_repository.dart'
 import 'package:fit_wear/features/location/domain/models/location_models.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// Everything the chat page shows.
 class ChatState extends Equatable {
   const ChatState({
     this.status = LoadStatus.loading,

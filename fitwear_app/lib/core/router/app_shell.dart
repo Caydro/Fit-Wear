@@ -58,6 +58,7 @@ class AppShell extends StatelessWidget {
   }
 }
 
+/// What a main tab shows in the bar or the rail.
 typedef _Tab = ({Widget icon, Widget selectedIcon, String label});
 
 /// In the order of the router's branches.
@@ -84,6 +85,7 @@ List<_Tab> _tabs(AppLocalizations l10n) => [
   ),
 ];
 
+/// The navigation on phones held upright.
 class _BottomBar extends StatelessWidget {
   const _BottomBar({required this.index, required this.onTab, required this.onAdd});
 
@@ -131,6 +133,7 @@ class _BottomBar extends StatelessWidget {
   }
 }
 
+/// The navigation at the side on tablets and phones held sideways.
 class _Rail extends StatelessWidget {
   const _Rail({required this.index, required this.onTab, required this.onAdd});
 
@@ -181,6 +184,7 @@ class _Rail extends StatelessWidget {
   }
 }
 
+/// The number of unread messages on the Inbox icon.
 class _UnreadBadge extends StatelessWidget {
   const _UnreadBadge({required this.child});
 
@@ -194,6 +198,7 @@ class _UnreadBadge extends StatelessWidget {
   );
 }
 
+/// Shows a strip above the page while the phone has no connection.
 class _OfflineAware extends StatelessWidget {
   const _OfflineAware({required this.connectivity, required this.child});
 
@@ -220,6 +225,7 @@ class _OfflineAware extends StatelessWidget {
   }
 }
 
+/// The "no connection" strip.
 class _OfflineStrip extends StatelessWidget {
   const _OfflineStrip({required this.message});
 

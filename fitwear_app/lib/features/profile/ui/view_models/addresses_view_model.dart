@@ -7,6 +7,7 @@ import 'package:fit_wear/features/profile/domain/repositories/profile_repository
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+/// The saved places and the one being changed.
 class AddressesState extends Equatable {
   const AddressesState({
     this.status = LoadStatus.loading,

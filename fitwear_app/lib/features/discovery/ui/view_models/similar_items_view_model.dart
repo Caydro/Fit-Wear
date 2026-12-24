@@ -5,6 +5,7 @@ import 'package:fit_wear/features/discovery/domain/repositories/discovery_reposi
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// Items like the one being looked at.
 class SimilarItemsState extends Equatable {
   const SimilarItemsState({this.status = LoadStatus.loading, this.items = const []});
 

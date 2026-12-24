@@ -8,6 +8,7 @@ import 'package:fit_wear/features/onboarding/domain/repositories/onboarding_repo
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+/// The cities, narrowed down by what is typed.
 class CityPickerState extends Equatable {
   const CityPickerState({
     this.status = LoadStatus.loading,

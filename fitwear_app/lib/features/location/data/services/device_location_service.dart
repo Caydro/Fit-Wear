@@ -10,6 +10,7 @@ abstract interface class DeviceLocationService {
   Future<bool> openSettings();
 }
 
+/// The phone's position, asked for only when needed.
 @LazySingleton(as: DeviceLocationService)
 class GeolocatorLocationService implements DeviceLocationService {
   static const _timeout = Duration(seconds: 10);

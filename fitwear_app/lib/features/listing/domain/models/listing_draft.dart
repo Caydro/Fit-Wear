@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 
+/// Where one photo is on its way to the server.
 enum PhotoUploadState { uploading, uploaded, failed }
 
 /// A photo in the editor: a local file being uploaded, or one already on the server.

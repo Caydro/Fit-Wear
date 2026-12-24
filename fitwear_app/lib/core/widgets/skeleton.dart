@@ -59,6 +59,7 @@ class _SkeletonState extends State<Skeleton> with SingleTickerProviderStateMixin
   }
 }
 
+/// One grey block of a [Skeleton], in the shape of what will appear.
 class SkeletonBox extends StatelessWidget {
   const SkeletonBox({super.key, this.width, this.height, this.radius = AppRadii.input});
 

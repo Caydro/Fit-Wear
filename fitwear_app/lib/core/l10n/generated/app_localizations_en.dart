@@ -1466,6 +1466,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatPhoto => 'Photo';
 
   @override
+  String get appCredit => 'v1 made by caydro';
+
+  @override
   String get inboxPickTitle => 'Pick a chat';
 
   @override

@@ -278,6 +278,7 @@ class FilterSheet extends StatelessWidget {
   }
 }
 
+/// A titled group of filters.
 class _Section extends StatelessWidget {
   const _Section({required this.title, required this.child});
 
@@ -298,6 +299,7 @@ class _Section extends StatelessWidget {
   );
 }
 
+/// Choices as chips; one or several can be on.
 class _Chips<T> extends StatelessWidget {
   const _Chips({
     required this.values,
@@ -334,6 +336,7 @@ class _Chips<T> extends StatelessWidget {
   );
 }
 
+/// Colours as chips with a dot of the shade.
 class _ColorChips extends StatelessWidget {
   const _ColorChips({required this.colors, required this.selected, required this.onChanged});
 
@@ -367,6 +370,7 @@ class _ColorChips extends StatelessWidget {
   );
 }
 
+/// First the main category, then what is inside it.
 class _CategoryPicker extends StatelessWidget {
   const _CategoryPicker({
     required this.categories,
@@ -424,6 +428,7 @@ class _CategoryPicker extends StatelessWidget {
   }
 }
 
+/// Lowest and highest price.
 class _PriceRange extends StatefulWidget {
   const _PriceRange({
     required this.minMinor,

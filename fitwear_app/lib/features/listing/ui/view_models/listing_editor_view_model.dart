@@ -16,6 +16,7 @@ import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/listing/domain/repositories/listing_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// The steps of adding an item, in order.
 enum EditorStep { photos, details, size, deal, location, review }
 
 /// Which step owns a field the server reports as missing or invalid.
@@ -31,6 +32,7 @@ EditorStep stepForField(String field) => switch (field) {
   _ => EditorStep.details,
 };
 
+/// The item being written: step, photos, problems and saving.
 class ListingEditorState extends Equatable {
   const ListingEditorState({
     this.loadStatus = LoadStatus.loading,
@@ -561,6 +563,7 @@ class ListingEditorViewModel extends Cubit<ListingEditorState> {
   }
 }
 
+/// The size systems that suit a kind of clothing; ages only for children.
 extension on ListingEditorState {
   List<SizeSystem> allowedSizeSystemsFor(CategoryNode type, String? audience) {
     final kids = const {'girls', 'boys', 'baby'}.contains(audience);

@@ -2,8 +2,10 @@ import 'package:equatable/equatable.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/location/domain/models/location_models.dart';
 
+/// The order of search results.
 enum ItemSort { nearest, newest, priceAsc, priceDesc, popular }
 
+/// Only items that can be handed over in this way.
 enum DeliveryFilter { meetup, shipping }
 
 /// Every search filter. Sent as query parameters; saved searches store the same keys.
@@ -188,6 +190,7 @@ class SearchFilters extends Equatable {
   ];
 }
 
+/// An item on the map, at its approximate point.
 class MapMarkerItem extends Equatable {
   const MapMarkerItem({
     required this.id,
@@ -209,8 +212,10 @@ class MapMarkerItem extends Equatable {
   List<Object?> get props => [id, point, title, dealType, price, coverUrl];
 }
 
+/// Whether a search suggestion is a brand or a kind of clothing.
 enum SuggestionType { category, brand }
 
+/// A suggestion while typing in the search field.
 class SearchSuggestion extends Equatable {
   const SearchSuggestion({required this.type, required this.id, required this.label});
 
@@ -222,6 +227,7 @@ class SearchSuggestion extends Equatable {
   List<Object?> get props => [type, id, label];
 }
 
+/// Filters the member kept, with or without alerts for new items.
 class SavedSearch extends Equatable {
   const SavedSearch({
     required this.id,

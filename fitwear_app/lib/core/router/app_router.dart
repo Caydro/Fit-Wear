@@ -176,6 +176,7 @@ String? authRedirect(String location, AppUser? user) {
   return null;
 }
 
+/// Makes the router check its rules again whenever someone signs in or out.
 class _SessionListenable extends ChangeNotifier {
   _SessionListenable(Stream<AppUser?> changes) {
     _subscription = changes.listen((_) => notifyListeners());
@@ -192,6 +193,7 @@ class _SessionListenable extends ChangeNotifier {
 
 // ---------------------------------------------------------------- startup
 
+/// The start page: animation while the session and settings load.
 @TypedGoRoute<IntroRoute>(path: '/')
 class IntroRoute extends GoRouteData with $IntroRoute {
   const IntroRoute({this.from});
@@ -218,6 +220,13 @@ class IntroRoute extends GoRouteData with $IntroRoute {
   );
 }
 
+/// The real app stores only. This page can be opened by a link, and a fake "update" button that
+/// leads to someone's own download would be a good trick.
+bool isStoreLink(Uri uri) =>
+    uri.isScheme('https') &&
+    const {'play.google.com', 'apps.apple.com', 'itunes.apple.com'}.contains(uri.host);
+
+/// Shown when this app version is too old for the server.
 @TypedGoRoute<ForceUpdateRoute>(path: '/update')
 class ForceUpdateRoute extends GoRouteData with $ForceUpdateRoute {
   const ForceUpdateRoute({this.storeUrl});
@@ -228,11 +237,14 @@ class ForceUpdateRoute extends GoRouteData with $ForceUpdateRoute {
   Widget build(BuildContext context, GoRouterState state) {
     final uri = storeUrl == null ? null : Uri.tryParse(storeUrl!);
     return ForceUpdateView(
-      onUpdate: uri == null ? null : () => getIt<UrlOpener>().openExternal(uri),
+      onUpdate: uri == null || !isStoreLink(uri)
+          ? null
+          : () => getIt<UrlOpener>().openExternal(uri),
     );
   }
 }
 
+/// Shown while the service is down for maintenance.
 @TypedGoRoute<MaintenanceRoute>(path: '/maintenance')
 class MaintenanceRoute extends GoRouteData with $MaintenanceRoute {
   const MaintenanceRoute();
@@ -251,6 +263,7 @@ class MaintenanceRoute extends GoRouteData with $MaintenanceRoute {
     TypedGoRoute<CityPickerRoute>(path: 'city'),
   ],
 )
+/// First launch: language, then a short tour.
 class OnboardingRoute extends GoRouteData with $OnboardingRoute {
   const OnboardingRoute();
 
@@ -258,6 +271,7 @@ class OnboardingRoute extends GoRouteData with $OnboardingRoute {
   Widget build(BuildContext context, GoRouterState state) => const OnboardingView();
 }
 
+/// First launch: explains why location helps before the phone asks for it.
 class LocationPermissionRoute extends GoRouteData with $LocationPermissionRoute {
   const LocationPermissionRoute();
 
@@ -268,6 +282,7 @@ class LocationPermissionRoute extends GoRouteData with $LocationPermissionRoute 
   );
 }
 
+/// Choosing a city by hand instead of sharing the location.
 class CityPickerRoute extends GoRouteData with $CityPickerRoute {
   const CityPickerRoute();
 
@@ -294,6 +309,7 @@ class CityPickerRoute extends GoRouteData with $CityPickerRoute {
     TypedGoRoute<CompleteProfileRoute>(path: 'complete-profile'),
   ],
 )
+/// Choosing how to sign in.
 class SignInRoute extends GoRouteData with $SignInRoute {
   const SignInRoute();
 
@@ -302,6 +318,7 @@ class SignInRoute extends GoRouteData with $SignInRoute {
       BlocProvider(create: (_) => getIt<SignInHubViewModel>(), child: const SignInHubView());
 }
 
+/// Signing in with a phone number: asks for the number.
 class PhoneEntryRoute extends GoRouteData with $PhoneEntryRoute {
   const PhoneEntryRoute();
 
@@ -315,6 +332,7 @@ class PhoneEntryRoute extends GoRouteData with $PhoneEntryRoute {
   );
 }
 
+/// Signing in with a phone number: asks for the code from the SMS.
 class OtpRoute extends GoRouteData with $OtpRoute {
   const OtpRoute({required this.phone, this.resendIn = 60});
 
@@ -328,6 +346,7 @@ class OtpRoute extends GoRouteData with $OtpRoute {
   );
 }
 
+/// Signing in or registering with email and password.
 class EmailAuthRoute extends GoRouteData with $EmailAuthRoute {
   const EmailAuthRoute();
 
@@ -336,6 +355,7 @@ class EmailAuthRoute extends GoRouteData with $EmailAuthRoute {
       BlocProvider(create: (_) => getIt<EmailAuthViewModel>(), child: const EmailAuthView());
 }
 
+/// Setting a new password with a code sent by email.
 class ForgotPasswordRoute extends GoRouteData with $ForgotPasswordRoute {
   const ForgotPasswordRoute();
 
@@ -346,6 +366,7 @@ class ForgotPasswordRoute extends GoRouteData with $ForgotPasswordRoute {
   );
 }
 
+/// A new member's name, city and agreement to the terms.
 class CompleteProfileRoute extends GoRouteData with $CompleteProfileRoute {
   const CompleteProfileRoute();
 
@@ -363,6 +384,7 @@ class CompleteProfileRoute extends GoRouteData with $CompleteProfileRoute {
   }
 }
 
+/// Terms, privacy policy or prohibited items, by [slug].
 @TypedGoRoute<LegalRoute>(path: '/legal/:slug')
 class LegalRoute extends GoRouteData with $LegalRoute {
   const LegalRoute({required this.slug});
@@ -389,6 +411,7 @@ GeoPoint _homeCenter() {
   );
 }
 
+/// Picking a point on the map; returns a `PickedLocation`.
 @TypedGoRoute<LocationPickerRoute>(path: '/location-picker')
 class LocationPickerRoute extends GoRouteData with $LocationPickerRoute {
   const LocationPickerRoute({this.lat, this.lng});
@@ -410,6 +433,7 @@ class LocationPickerRoute extends GoRouteData with $LocationPickerRoute {
   }
 }
 
+/// Adding a new item.
 @TypedGoRoute<SellRoute>(path: '/sell')
 class SellRoute extends GoRouteData with $SellRoute {
   const SellRoute();
@@ -470,6 +494,7 @@ Widget _editor(BuildContext context, String? itemId) {
     TypedGoRoute<DealComposerRoute>(path: 'deal'),
   ],
 )
+/// One item.
 class ItemDetailsRoute extends GoRouteData with $ItemDetailsRoute {
   const ItemDetailsRoute({required this.id});
 
@@ -535,6 +560,7 @@ class ItemDetailsRoute extends GoRouteData with $ItemDetailsRoute {
 
 String? _myUserId() => getIt<AuthRepository>().currentUser?.id;
 
+/// The chat with an item's owner, opened from the item.
 class ItemChatRoute extends GoRouteData with $ItemChatRoute {
   const ItemChatRoute({required this.id});
 
@@ -592,6 +618,7 @@ Widget _chat({String? conversationId, String? itemId, bool isPane = false}) => B
   ),
 );
 
+/// Writing an offer, a purchase, an exchange or a request for an item.
 class DealComposerRoute extends GoRouteData with $DealComposerRoute {
   const DealComposerRoute({required this.id, this.kind = 'purchase'});
 
@@ -635,6 +662,7 @@ Widget _composer({required String itemId, required DealKind kind, Deal? counterO
   path: '/deals/:id',
   routes: [TypedGoRoute<DealCounterRoute>(path: 'counter')],
 )
+/// One deal with everything that can be done next.
 class DealDetailsRoute extends GoRouteData with $DealDetailsRoute {
   const DealDetailsRoute({required this.id});
 
@@ -674,6 +702,7 @@ class DealDetailsRoute extends GoRouteData with $DealDetailsRoute {
   );
 }
 
+/// Answering a deal with different terms.
 class DealCounterRoute extends GoRouteData with $DealCounterRoute {
   const DealCounterRoute({required this.id, this.$extra});
 
@@ -693,6 +722,7 @@ class DealCounterRoute extends GoRouteData with $DealCounterRoute {
   path: '/chats/:id',
   routes: [TypedGoRoute<MeetingPickerRoute>(path: 'meeting-place')],
 )
+/// One chat, opened from the inbox or a notification.
 class ChatRoute extends GoRouteData with $ChatRoute {
   const ChatRoute({required this.id});
 
@@ -728,6 +758,7 @@ class MeetingPickerRoute extends GoRouteData with $MeetingPickerRoute {
   );
 }
 
+/// Everything that happened to the member's deals and searches.
 @TypedGoRoute<NotificationsRoute>(path: '/notifications')
 class NotificationsRoute extends GoRouteData with $NotificationsRoute {
   const NotificationsRoute();
@@ -756,6 +787,7 @@ class NotificationsRoute extends GoRouteData with $NotificationsRoute {
   );
 }
 
+/// Changing one of the member's own items.
 class ItemEditRoute extends GoRouteData with $ItemEditRoute {
   const ItemEditRoute({required this.id});
 
@@ -765,6 +797,7 @@ class ItemEditRoute extends GoRouteData with $ItemEditRoute {
   Widget build(BuildContext context, GoRouterState state) => _editor(context, id);
 }
 
+/// An item's photos in full screen.
 class ItemPhotosRoute extends GoRouteData with $ItemPhotosRoute {
   const ItemPhotosRoute({required this.id, this.index = 0, this.$extra});
 
@@ -781,6 +814,7 @@ class ItemPhotosRoute extends GoRouteData with $ItemPhotosRoute {
   path: '/users/:id',
   routes: [TypedGoRoute<SellerReviewsRoute>(path: 'reviews')],
 )
+/// Another member's public profile and items.
 class SellerRoute extends GoRouteData with $SellerRoute {
   const SellerRoute({required this.id});
 
@@ -814,6 +848,7 @@ class SellerRoute extends GoRouteData with $SellerRoute {
   );
 }
 
+/// What others wrote about a member.
 class SellerReviewsRoute extends GoRouteData with $SellerReviewsRoute {
   const SellerReviewsRoute({required this.id});
 
@@ -871,6 +906,7 @@ class SellerReviewsRoute extends GoRouteData with $SellerReviewsRoute {
     ),
   ],
 )
+/// The four main tabs and the navigation around them.
 class MainShellRoute extends StatefulShellRouteData {
   const MainShellRoute();
 
@@ -882,22 +918,27 @@ class MainShellRoute extends StatefulShellRouteData {
   ) => AppShell(navigationShell: navigationShell, connectivity: getIt<ConnectivityService>());
 }
 
+/// Keeps the Home tab's own page history.
 class HomeBranch extends StatefulShellBranchData {
   const HomeBranch();
 }
 
+/// Keeps the Search tab's own page history.
 class SearchBranch extends StatefulShellBranchData {
   const SearchBranch();
 }
 
+/// Keeps the Inbox tab's own page history.
 class DealsBranch extends StatefulShellBranchData {
   const DealsBranch();
 }
 
+/// Keeps the Profile tab's own page history.
 class ProfileBranch extends StatefulShellBranchData {
   const ProfileBranch();
 }
 
+/// The Home tab.
 class HomeRoute extends GoRouteData with $HomeRoute {
   const HomeRoute();
 
@@ -930,6 +971,7 @@ class HomeRoute extends GoRouteData with $HomeRoute {
 void _openItem(BuildContext context, ItemCard item) =>
     ItemDetailsRoute(id: item.id).push<void>(context);
 
+/// The Search tab.
 class SearchRoute extends GoRouteData with $SearchRoute {
   const SearchRoute();
 
@@ -967,6 +1009,7 @@ Widget _search(SearchFilters? initial) {
   );
 }
 
+/// Search opened with filters already set, e.g. from a saved search.
 @TypedGoRoute<SearchResultsRoute>(path: '/results')
 class SearchResultsRoute extends GoRouteData with $SearchResultsRoute {
   const SearchResultsRoute({this.$extra});
@@ -978,6 +1021,7 @@ class SearchResultsRoute extends GoRouteData with $SearchResultsRoute {
       _search($extra ?? const SearchFilters());
 }
 
+/// Items on the map.
 @TypedGoRoute<MapRoute>(path: '/map')
 class MapRoute extends GoRouteData with $MapRoute {
   const MapRoute({this.$extra});
@@ -1008,6 +1052,7 @@ class MapRoute extends GoRouteData with $MapRoute {
   }
 }
 
+/// Items the member saved.
 @TypedGoRoute<FavoritesRoute>(path: '/favorites')
 class FavoritesRoute extends GoRouteData with $FavoritesRoute {
   const FavoritesRoute();
@@ -1026,6 +1071,7 @@ class FavoritesRoute extends GoRouteData with $FavoritesRoute {
   );
 }
 
+/// Saved searches and their alerts.
 @TypedGoRoute<SavedSearchesRoute>(path: '/saved-searches')
 class SavedSearchesRoute extends GoRouteData with $SavedSearchesRoute {
   const SavedSearchesRoute();
@@ -1043,6 +1089,7 @@ class SavedSearchesRoute extends GoRouteData with $SavedSearchesRoute {
   );
 }
 
+/// The Inbox tab: chats and offers.
 class DealsRoute extends GoRouteData with $DealsRoute {
   const DealsRoute();
 
@@ -1077,6 +1124,7 @@ class DealsRoute extends GoRouteData with $DealsRoute {
       );
 }
 
+/// The Profile tab.
 class ProfileRoute extends GoRouteData with $ProfileRoute {
   const ProfileRoute();
 
@@ -1085,6 +1133,7 @@ class ProfileRoute extends GoRouteData with $ProfileRoute {
       ProfileHubView(flavor: getIt<AppEnvironment>().flavor);
 }
 
+/// The member's money: available, held and history.
 class WalletRoute extends GoRouteData with $WalletRoute {
   const WalletRoute();
 
@@ -1114,6 +1163,7 @@ class WalletRoute extends GoRouteData with $WalletRoute {
   );
 }
 
+/// Withdrawing money from the wallet.
 class PayoutRoute extends GoRouteData with $PayoutRoute {
   const PayoutRoute({this.$extra});
 
@@ -1131,6 +1181,7 @@ class PayoutRoute extends GoRouteData with $PayoutRoute {
   }
 }
 
+/// Members this member blocked.
 class BlockedRoute extends GoRouteData with $BlockedRoute {
   const BlockedRoute();
 
@@ -1145,6 +1196,7 @@ class BlockedRoute extends GoRouteData with $BlockedRoute {
   );
 }
 
+/// Receipts and commission invoices.
 class InvoicesRoute extends GoRouteData with $InvoicesRoute {
   const InvoicesRoute();
 
@@ -1159,6 +1211,7 @@ class InvoicesRoute extends GoRouteData with $InvoicesRoute {
   );
 }
 
+/// The member's own items by status.
 class MyListingsRoute extends GoRouteData with $MyListingsRoute {
   const MyListingsRoute();
 
@@ -1176,6 +1229,7 @@ class MyListingsRoute extends GoRouteData with $MyListingsRoute {
   );
 }
 
+/// Name, photo, city and a few words about the member.
 class EditProfileRoute extends GoRouteData with $EditProfileRoute {
   const EditProfileRoute();
 
@@ -1190,6 +1244,7 @@ class EditProfileRoute extends GoRouteData with $EditProfileRoute {
   );
 }
 
+/// The sizes the member wears.
 class MySizesRoute extends GoRouteData with $MySizesRoute {
   const MySizesRoute();
 
@@ -1204,6 +1259,7 @@ class MySizesRoute extends GoRouteData with $MySizesRoute {
   );
 }
 
+/// Saved places such as Home and Work.
 class AddressesRoute extends GoRouteData with $AddressesRoute {
   const AddressesRoute();
 
@@ -1218,6 +1274,7 @@ class AddressesRoute extends GoRouteData with $AddressesRoute {
   );
 }
 
+/// Adding or changing a saved place.
 class AddressEditRoute extends GoRouteData with $AddressEditRoute {
   const AddressEditRoute({this.addressId, this.$extra});
 
@@ -1235,6 +1292,7 @@ class AddressEditRoute extends GoRouteData with $AddressEditRoute {
   );
 }
 
+/// Confirming a phone number for a member who is already signed in.
 class VerifyPhoneRoute extends GoRouteData with $VerifyPhoneRoute {
   const VerifyPhoneRoute();
 
@@ -1250,6 +1308,7 @@ class VerifyPhoneRoute extends GoRouteData with $VerifyPhoneRoute {
   );
 }
 
+/// The SMS code for [VerifyPhoneRoute].
 class VerifyPhoneCodeRoute extends GoRouteData with $VerifyPhoneCodeRoute {
   const VerifyPhoneCodeRoute({required this.phone, this.resendIn = 60});
 
@@ -1280,6 +1339,7 @@ class VerifyPhoneCodeRoute extends GoRouteData with $VerifyPhoneCodeRoute {
   }
 }
 
+/// Language, appearance, legal pages and account deletion.
 class SettingsRoute extends GoRouteData with $SettingsRoute {
   const SettingsRoute();
 
@@ -1290,6 +1350,7 @@ class SettingsRoute extends GoRouteData with $SettingsRoute {
   );
 }
 
+/// Downloading the member's data and deleting the account.
 class DeleteAccountRoute extends GoRouteData with $DeleteAccountRoute {
   const DeleteAccountRoute();
 

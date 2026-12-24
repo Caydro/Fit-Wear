@@ -3,6 +3,7 @@ import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Builds the light and dark look for each language (Arabic has its own fonts).
 abstract final class AppTheme {
   static ThemeData light({required bool isArabic}) =>
       _build(AppColorSchemes.light, FitWearTokens.light, isArabic: isArabic);

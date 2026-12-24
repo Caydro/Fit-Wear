@@ -9,6 +9,7 @@ import 'package:fit_wear/features/deals/domain/repositories/deals_repository.dar
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:injectable/injectable.dart';
 
+/// Deals and reviews through the API.
 @LazySingleton(as: DealsRepository)
 class DealsRepositoryImpl with RepositoryGuard implements DealsRepository {
   DealsRepositoryImpl(this._api, this.errorMapper);

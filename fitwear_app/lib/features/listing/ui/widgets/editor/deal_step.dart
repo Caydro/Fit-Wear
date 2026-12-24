@@ -132,6 +132,7 @@ class DealStep extends StatelessWidget {
   }
 }
 
+/// What the seller gets if the item sells at this price.
 class _FeeCard extends StatelessWidget {
   const _FeeCard({required this.preview, required this.language});
 

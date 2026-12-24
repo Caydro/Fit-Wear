@@ -3,6 +3,7 @@ import 'package:fit_wear/features/deals/domain/models/deal_models.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/location/domain/models/location_models.dart';
 
+/// What a chat entry is. Deal and meeting entries are drawn as tags, not bubbles.
 enum MessageType { text, photo, deal, meeting, system }
 
 /// What happened to a meeting place, as shown on its chat card.
@@ -34,6 +35,7 @@ class MeetingPlace extends Equatable {
   List<Object?> get props => [id, point, proposedBy, name, address];
 }
 
+/// A meeting-place entry in a chat: what happened, and to which place.
 class MeetingCard extends Equatable {
   const MeetingCard({required this.event, this.place});
 
@@ -82,6 +84,7 @@ class DealCard extends Equatable {
   List<Object?> get props => [dealId, event, kind, amount, topUp, topUpPayer, offeredCount];
 }
 
+/// One entry in a chat, already sent or still on its way.
 class ChatMessage extends Equatable {
   const ChatMessage({
     required this.id,
@@ -159,6 +162,7 @@ class OpenDealSummary extends Equatable {
   List<Object?> get props => [id, status, kind];
 }
 
+/// A chat about one item between two members, seen from this member's side.
 class Conversation extends Equatable {
   const Conversation({
     required this.id,
@@ -228,6 +232,7 @@ class Conversation extends Equatable {
   ];
 }
 
+/// One line in the notification list. [type] decides its text and icon.
 class AppNotification extends Equatable {
   const AppNotification({
     required this.id,

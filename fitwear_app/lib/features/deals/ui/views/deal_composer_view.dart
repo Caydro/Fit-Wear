@@ -85,6 +85,7 @@ class DealComposerView extends StatelessWidget {
   }
 }
 
+/// The fields for the kind of deal being made.
 class _Form extends StatelessWidget {
   const _Form({required this.state, required this.minorUnit, required this.onListItem});
 
@@ -205,6 +206,7 @@ class _Form extends StatelessWidget {
   }
 }
 
+/// The item the offer is about.
 class _ItemSummary extends StatelessWidget {
   const _ItemSummary({required this.item, required this.priceText});
 
@@ -244,6 +246,7 @@ class _ItemSummary extends StatelessWidget {
   );
 }
 
+/// The member's own items to choose from for an exchange.
 class _ItemPicker extends StatelessWidget {
   const _ItemPicker({required this.items, required this.selected, required this.onToggle});
 
@@ -313,6 +316,7 @@ class _ItemPicker extends StatelessWidget {
   );
 }
 
+/// An amount of money, typed in Western or Arabic digits.
 class _MoneyField extends StatelessWidget {
   const _MoneyField({
     required this.label,

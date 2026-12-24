@@ -5,8 +5,10 @@ import 'package:fit_wear/features/auth/domain/models/app_user.dart';
 import 'package:fit_wear/features/auth/domain/repositories/auth_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// Unknown until startup has checked, then signed in or out.
 enum SessionStatus { unknown, signedOut, signedIn }
 
+/// Who is signed in.
 class SessionState extends Equatable {
   const SessionState({required this.status, this.user});
 

@@ -9,6 +9,7 @@ abstract interface class KeyValueStore {
   Future<void> remove(String key);
 }
 
+/// Small settings kept on the phone. Never for secrets.
 @LazySingleton(as: KeyValueStore)
 class SharedPreferencesStore implements KeyValueStore {
   SharedPreferencesStore(this._prefs);

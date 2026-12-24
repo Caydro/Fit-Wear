@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:fit_wear/features/auth/domain/models/app_user.dart';
 
+/// A saved place. Its exact point is only ever shown to its owner.
 class Address extends Equatable {
   const Address({
     required this.id,
@@ -57,6 +58,7 @@ class AddressDraft extends Equatable {
   List<Object?> get props => [label, latitude, longitude, area, addressLine, isDefault];
 }
 
+/// A size the member wears, and for whom.
 class UserSize extends Equatable {
   const UserSize({
     required this.sizeValueId,
@@ -76,6 +78,7 @@ class UserSize extends Equatable {
   List<Object?> get props => [sizeValueId, sizeSystem, value, label, audience];
 }
 
+/// A legal text in the app's language, with its version.
 class LegalDocument extends Equatable {
   const LegalDocument({
     required this.slug,
@@ -93,8 +96,10 @@ class LegalDocument extends Equatable {
   List<Object?> get props => [slug, version, title, body];
 }
 
+/// Whether the copy of the member's data is ready.
 enum DataExportState { pending, ready, failed }
 
+/// A copy of the member's data, requested before leaving or out of interest.
 class DataExport extends Equatable {
   const DataExport({required this.state, this.downloadUrl, this.expiresAt});
 
@@ -106,12 +111,14 @@ class DataExport extends Equatable {
   List<Object?> get props => [state, downloadUrl, expiresAt];
 }
 
+/// The names of the legal documents in links and the API.
 abstract final class LegalSlugs {
   static const terms = 'terms';
   static const privacy = 'privacy';
   static const prohibitedItems = 'prohibited-items';
 }
 
+/// Who clothes are for, in the order shown.
 abstract final class Audiences {
   static const all = ['women', 'men', 'unisex', 'girls', 'boys', 'baby'];
 }

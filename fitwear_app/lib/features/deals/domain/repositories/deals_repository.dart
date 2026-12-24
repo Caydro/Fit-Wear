@@ -3,6 +3,7 @@ import 'package:fit_wear/core/error/result.dart';
 import 'package:fit_wear/core/pagination/paged_list_view_model.dart';
 import 'package:fit_wear/features/deals/domain/models/deal_models.dart';
 
+/// Everything the app can do with deals and reviews.
 abstract interface class DealsRepository {
   Future<Result<CursorPage<Deal>>> list({
     DealsRoleFilter? role,

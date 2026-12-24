@@ -1,8 +1,10 @@
 import 'package:equatable/equatable.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 
+/// How a deal started: buying at the price, an offer, an exchange, or asking for a free item.
 enum DealKind { purchase, offer, exchange, request }
 
+/// Where a deal stands. Only the server moves it; the app asks.
 enum DealStatus {
   pending,
   countered,
@@ -17,6 +19,7 @@ enum DealStatus {
   cancelled,
 }
 
+/// What this member may do now. The server decides and sends the list.
 enum DealAction {
   accept,
   decline,
@@ -31,20 +34,28 @@ enum DealAction {
   review,
 }
 
+/// Why a buyer reports a problem.
 enum DisputeReason { notReceived, notAsDescribed, wrongSize, counterfeit, other }
 
+/// Where the money of a deal is.
 enum PaymentStatus { pending, paid, failed, released, refunded, partiallyRefunded }
 
+/// Which side of a deal this member is on.
 enum DealRole { buyer, seller }
 
+/// One of the two sides, e.g. who adds money to an exchange.
 enum DealParty { buyer, seller }
 
+/// Meeting in person or shipping.
 enum DeliveryMethod { meetup, shipping }
 
+/// Paying in the app (held until the item arrives) or cash.
 enum PaymentMethod { inApp, cash }
 
+/// Deals where the member sells, or where they buy.
 enum DealsRoleFilter { buying, selling }
 
+/// Groups of deal states the pages ask about.
 extension DealStatusX on DealStatus {
   bool get isNegotiating => this == DealStatus.pending || this == DealStatus.countered;
 
@@ -58,6 +69,7 @@ extension DealStatusX on DealStatus {
   bool get isOpen => isNegotiating || isInProgress;
 }
 
+/// One line of a deal's history.
 class DealEvent extends Equatable {
   const DealEvent({required this.type, required this.byMe, required this.at, this.data = const {}});
 
@@ -112,6 +124,7 @@ class DealPayment extends Equatable {
   List<Object?> get props => [status, payerIsMe, total, item, topUp, protectionFee, refunded];
 }
 
+/// A reported problem and what came of it.
 class DealDispute extends Equatable {
   const DealDispute({
     required this.status,
@@ -141,6 +154,7 @@ class CheckoutLink extends Equatable {
   List<Object?> get props => [url, returnUrl, total];
 }
 
+/// One deal between two members, seen from this member's side.
 class Deal extends Equatable {
   const Deal({
     required this.id,
@@ -269,6 +283,7 @@ class DealTerms extends Equatable {
   List<Object?> get props => [kind, amountMinor, offeredItemIds, topUpMinor, topUpPayer, message];
 }
 
+/// What one member wrote about another after a deal.
 class Review extends Equatable {
   const Review({
     required this.id,

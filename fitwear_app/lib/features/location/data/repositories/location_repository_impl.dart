@@ -8,6 +8,7 @@ import 'package:fit_wear/features/location/domain/models/location_models.dart';
 import 'package:fit_wear/features/location/domain/repositories/location_repository.dart';
 import 'package:injectable/injectable.dart';
 
+/// Places through our API, which asks Google.
 @LazySingleton(as: LocationRepository)
 class LocationRepositoryImpl with RepositoryGuard implements LocationRepository {
   LocationRepositoryImpl(this._api, this.errorMapper);

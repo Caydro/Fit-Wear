@@ -1,6 +1,7 @@
 import 'package:image_picker/image_picker.dart';
 import 'package:injectable/injectable.dart';
 
+/// Take a new photo, or choose one from the phone.
 enum ImageSourceKind { camera, gallery }
 
 /// Picks a photo, already downscaled on the device. Wraps image_picker.
@@ -12,6 +13,7 @@ abstract interface class ImagePickerService {
   Future<List<String>> pickMany({required int limit, double maxSize = 1600, int quality = 85});
 }
 
+/// The phone's own camera and photo picker; photos are made smaller on the way in.
 @LazySingleton(as: ImagePickerService)
 class ImagePickerPackageService implements ImagePickerService {
   final _picker = ImagePicker();

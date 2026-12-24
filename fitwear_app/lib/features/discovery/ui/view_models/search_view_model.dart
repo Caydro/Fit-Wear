@@ -9,10 +9,13 @@ import 'package:fit_wear/features/discovery/domain/models/discovery_models.dart'
 import 'package:fit_wear/features/discovery/domain/repositories/discovery_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// Nothing typed yet, typing with suggestions, or looking at results.
 enum SearchPhase { idle, typing, results }
 
+/// How saving the current search is going.
 enum SaveSearchStatus { idle, saving, saved, failed }
 
+/// The search page: text, suggestions, filters and order.
 class SearchState extends Equatable {
   const SearchState({
     this.phase = SearchPhase.idle,

@@ -13,6 +13,7 @@ class CursorPage<T> {
   final String? nextCursor;
 }
 
+/// One long list: what is loaded, whether there is more, and what went wrong.
 class PagedState<T> extends Equatable {
   const PagedState({
     this.status = LoadStatus.loading,

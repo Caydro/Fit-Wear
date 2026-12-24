@@ -8,6 +8,7 @@ import 'package:fit_wear/features/profile/domain/models/profile_models.dart';
 import 'package:fit_wear/features/profile/domain/repositories/profile_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// The saved-place form.
 class AddressEditState extends Equatable {
   const AddressEditState({
     required this.label,

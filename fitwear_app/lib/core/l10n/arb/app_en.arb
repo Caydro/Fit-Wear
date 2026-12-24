@@ -686,6 +686,7 @@
   "chatRetry": "Retry",
   "chatDiscard": "Delete",
   "chatPhoto": "Photo",
+  "appCredit": "v1 made by caydro",
   "inboxPickTitle": "Pick a chat",
   "inboxPickBody": "Your messages open here.",
   "meetingWaiting": "Waiting for their answer",

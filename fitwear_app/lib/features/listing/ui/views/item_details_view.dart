@@ -357,6 +357,7 @@ class ItemDetailsView extends StatelessWidget {
   };
 }
 
+/// A fallback for empty text.
 extension on String {
   String ifEmpty(String fallback) => isEmpty ? fallback : this;
 }
@@ -434,6 +435,7 @@ class _PhotosState extends State<_Photos> {
   }
 }
 
+/// Tells the owner why others can't see the item.
 class _StatusBanner extends StatelessWidget {
   const _StatusBanner({required this.item});
 
@@ -467,6 +469,7 @@ class _StatusBanner extends StatelessWidget {
   }
 }
 
+/// The owner, leading to their profile.
 class _SellerCard extends StatelessWidget {
   const _SellerCard({required this.seller, required this.onTap});
 
@@ -528,6 +531,7 @@ class _SellerCard extends StatelessWidget {
   }
 }
 
+/// What a visitor can do: message, exchange, offer, buy or ask.
 class _BuyerBar extends StatelessWidget {
   const _BuyerBar({required this.item, required this.onIntent, this.onMessage});
 
@@ -579,6 +583,7 @@ class _BuyerBar extends StatelessWidget {
   }
 }
 
+/// What the owner can do: edit, pause or delete.
 class _OwnerBar extends StatelessWidget {
   const _OwnerBar({required this.item, required this.busy, required this.onEdit});
 

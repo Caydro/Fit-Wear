@@ -10,6 +10,7 @@ import 'package:fit_wear/features/profile/domain/repositories/profile_repository
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+/// The profile form and the photo upload.
 class EditProfileState extends Equatable {
   const EditProfileState({
     required this.user,

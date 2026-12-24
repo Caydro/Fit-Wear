@@ -33,6 +33,7 @@ abstract interface class SocialSignInService {
   Future<SocialCredential> signIn(SocialProvider provider);
 }
 
+/// Google and Apple sign-in through the phone's own dialogs.
 @LazySingleton(as: SocialSignInService)
 class PlatformSocialSignInService implements SocialSignInService {
   /// Google needs the backend's "web" OAuth client ID to issue an ID token.

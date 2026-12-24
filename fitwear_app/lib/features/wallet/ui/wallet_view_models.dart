@@ -9,6 +9,7 @@ import 'package:fit_wear/features/wallet/data/wallet_repository.dart';
 import 'package:fit_wear/features/wallet/domain/wallet_models.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// The balance and the withdrawals.
 class WalletState extends Equatable {
   const WalletState({
     this.status = LoadStatus.loading,
@@ -51,6 +52,7 @@ class WalletViewModel extends Cubit<WalletState> {
   }
 }
 
+/// The wallet's history, page by page.
 class WalletEntriesViewModel extends PagedListViewModel<WalletEntry> {
   WalletEntriesViewModel(this._wallet);
 
@@ -64,6 +66,7 @@ class WalletEntriesViewModel extends PagedListViewModel<WalletEntry> {
   Object idOf(WalletEntry item) => item.id;
 }
 
+/// The invoices, page by page, and a short-lived link to each PDF.
 class InvoicesViewModel extends PagedListViewModel<InvoiceSummary> {
   InvoicesViewModel(this._wallet);
 
@@ -80,8 +83,10 @@ class InvoicesViewModel extends PagedListViewModel<InvoiceSummary> {
   Future<Result<Uri>> linkFor(InvoiceSummary invoice) => _wallet.invoiceLink(invoice.number);
 }
 
+/// The fields that can have a mistake.
 enum PayoutField { amount, accountName, bankName, iban, walletPhone }
 
+/// The withdrawal form and its mistakes.
 class PayoutFormState extends Equatable {
   const PayoutFormState({
     required this.summary,

@@ -8,6 +8,7 @@ import 'package:fit_wear/features/catalog/domain/models/catalog_models.dart';
 import 'package:fit_wear/features/catalog/domain/repositories/catalog_repository.dart';
 import 'package:injectable/injectable.dart';
 
+/// Loads the lists once and keeps them while the app is open; they rarely change.
 @LazySingleton(as: CatalogRepository)
 class CatalogRepositoryImpl with RepositoryGuard implements CatalogRepository {
   CatalogRepositoryImpl(this._api, this._locale, this.errorMapper);

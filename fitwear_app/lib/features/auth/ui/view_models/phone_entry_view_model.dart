@@ -6,6 +6,7 @@ import 'package:fit_wear/features/auth/domain/repositories/auth_repository.dart'
 import 'package:fit_wear/features/auth/ui/view_models/form_status.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// The phone number form.
 class PhoneEntryState extends Equatable {
   const PhoneEntryState({
     this.input = '',

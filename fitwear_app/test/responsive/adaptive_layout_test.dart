@@ -86,6 +86,17 @@ void main() {
     expect(app.problems, isEmpty);
   });
 
+  testWidgets('Profile and Settings end with the credit line', (tester) async {
+    final app = await AppHarness.start(tester, device: Device.phone);
+    for (final page in ['/profile', '/profile/settings']) {
+      await app.open(page, page);
+      await tester.drag(find.byType(ListView).last, const Offset(0, -3000));
+      await app.settle();
+      expect(find.text('v1 made by caydro').hitTestable(), findsOneWidget, reason: page);
+    }
+    await app.stop();
+  });
+
   testWidgets('guests can open the inbox tab and leave the sign-in page', (tester) async {
     final app = await AppHarness.start(tester, device: Device.phone, signedIn: false);
     await app.open('inbox', '/deals');

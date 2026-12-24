@@ -5,6 +5,7 @@ import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/utils/phone_number.dart';
 import 'package:fit_wear/core/widgets/adaptive.dart';
 import 'package:fit_wear/core/widgets/app_button.dart';
+import 'package:fit_wear/core/widgets/app_credit.dart';
 import 'package:fit_wear/core/widgets/avatar.dart';
 import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:fit_wear/core/widgets/section_card.dart';
@@ -34,6 +35,7 @@ class ProfileHubView extends StatelessWidget {
   }
 }
 
+/// The profile page for someone who isn't signed in.
 class _GuestBody extends StatelessWidget {
   const _GuestBody({required this.flavor});
 
@@ -69,11 +71,13 @@ class _GuestBody extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.lg),
         _CommonSections(flavor: flavor),
+        const AppCredit(),
       ],
     );
   }
 }
 
+/// The profile page of the signed-in member.
 class _MemberBody extends StatelessWidget {
   const _MemberBody({required this.user, required this.flavor});
 
@@ -185,6 +189,7 @@ class _MemberBody extends StatelessWidget {
             ),
           ],
         ),
+        const AppCredit(),
       ],
     );
   }
@@ -208,6 +213,7 @@ class _MemberBody extends StatelessWidget {
   }
 }
 
+/// Settings and legal pages, for guests and members alike.
 class _CommonSections extends StatelessWidget {
   const _CommonSections({required this.flavor});
 
@@ -256,6 +262,7 @@ class _CommonSections extends StatelessWidget {
   }
 }
 
+/// A small mark such as "Phone verified".
 class _Badge extends StatelessWidget {
   const _Badge({required this.icon, required this.label});
 
@@ -276,6 +283,7 @@ class _Badge extends StatelessWidget {
   }
 }
 
+/// A reminder with a button, e.g. to verify the phone number.
 class _Callout extends StatelessWidget {
   const _Callout({
     required this.title,

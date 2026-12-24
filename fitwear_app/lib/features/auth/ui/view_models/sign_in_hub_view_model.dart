@@ -5,6 +5,7 @@ import 'package:fit_wear/features/auth/domain/repositories/auth_repository.dart'
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+/// Which sign-in button is working, and what went wrong.
 class SignInHubState extends Equatable {
   const SignInHubState({
     required this.availableProviders,

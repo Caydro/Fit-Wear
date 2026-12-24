@@ -16,6 +16,7 @@ import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/location/domain/models/location_models.dart';
 import 'package:injectable/injectable.dart';
 
+/// Search, map and saved searches through the API.
 @LazySingleton(as: DiscoveryRepository)
 class DiscoveryRepositoryImpl with RepositoryGuard implements DiscoveryRepository {
   DiscoveryRepositoryImpl(this._api, this._favorites, this.errorMapper);
@@ -133,6 +134,7 @@ class DiscoveryRepositoryImpl with RepositoryGuard implements DiscoveryRepositor
   );
 }
 
+/// Saves and removes favourites, and tells every open list about it.
 @LazySingleton(as: FavoritesRepository)
 class FavoritesRepositoryImpl with RepositoryGuard implements FavoritesRepository {
   FavoritesRepositoryImpl(this._api, this.errorMapper, AuthRepository auth) {
@@ -204,6 +206,7 @@ class FavoritesRepositoryImpl with RepositoryGuard implements FavoritesRepositor
   }
 }
 
+/// The last searches, kept only on this phone.
 @LazySingleton(as: RecentSearchesStore)
 class RecentSearchesStoreImpl implements RecentSearchesStore {
   RecentSearchesStoreImpl(this._store);

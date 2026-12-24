@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:fit_wear/core/error/failure.dart';
 
+/// How startup is going.
 sealed class IntroState extends Equatable {
   const IntroState();
 
@@ -8,6 +9,7 @@ sealed class IntroState extends Equatable {
   List<Object?> get props => [];
 }
 
+/// Still restoring the session and loading settings.
 final class IntroLoading extends IntroState {
   const IntroLoading();
 }
@@ -25,6 +27,7 @@ final class IntroReady extends IntroState {
   List<Object?> get props => [hasSession, needsOnboarding];
 }
 
+/// This version is too old; [storeUrl] leads to the new one.
 final class IntroForceUpdate extends IntroState {
   const IntroForceUpdate({this.storeUrl});
 
@@ -34,6 +37,7 @@ final class IntroForceUpdate extends IntroState {
   List<Object?> get props => [storeUrl];
 }
 
+/// The service is down for maintenance.
 final class IntroMaintenance extends IntroState {
   const IntroMaintenance();
 }

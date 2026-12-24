@@ -263,6 +263,7 @@ class DetailsStep extends StatelessWidget {
   }
 }
 
+/// A dot of the colour to choose.
 class _Swatch extends StatelessWidget {
   const _Swatch({required this.color});
 

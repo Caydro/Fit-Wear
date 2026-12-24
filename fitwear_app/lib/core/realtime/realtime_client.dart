@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
+/// Whether the live connection (WebSocket) is up.
 enum RealtimeState { disconnected, connecting, connected }
 
 /// One event pushed by the server on a channel.

@@ -13,6 +13,7 @@ import 'package:fit_wear/features/discovery/domain/repositories/discovery_reposi
 import 'package:fit_wear/features/discovery/domain/repositories/search_area_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// The filters being chosen and how many items they would find.
 class FilterSheetState extends Equatable {
   const FilterSheetState({
     required this.draft,

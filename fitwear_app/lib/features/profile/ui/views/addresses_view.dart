@@ -100,6 +100,7 @@ class AddressesView extends StatelessWidget {
   }
 }
 
+/// One saved place with its menu.
 class _AddressCard extends StatelessWidget {
   const _AddressCard({
     required this.address,

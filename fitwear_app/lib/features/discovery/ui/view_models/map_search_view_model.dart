@@ -12,6 +12,7 @@ import 'package:fit_wear/features/discovery/domain/repositories/search_area_repo
 import 'package:fit_wear/features/location/domain/models/location_models.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// The items in view and the one tapped.
 class MapSearchState extends Equatable {
   const MapSearchState({
     this.status = LoadStatus.loading,

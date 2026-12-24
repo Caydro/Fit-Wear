@@ -6,6 +6,7 @@ abstract interface class ShareService {
   Future<void> shareLink(String text, Uri link);
 }
 
+/// Opens the phone's share sheet.
 @LazySingleton(as: ShareService)
 class SharePlusService implements ShareService {
   @override

@@ -130,6 +130,7 @@ class _MapSearchViewState extends State<MapSearchView> {
   }
 }
 
+/// The note at the top of the map: pins are approximate, or nothing here.
 class _Banner extends StatelessWidget {
   const _Banner({required this.text, required this.busy});
 
@@ -152,6 +153,7 @@ class _Banner extends StatelessWidget {
   );
 }
 
+/// The item whose pin was tapped.
 class _SelectedCard extends StatelessWidget {
   const _SelectedCard({required this.marker, required this.onTap});
 

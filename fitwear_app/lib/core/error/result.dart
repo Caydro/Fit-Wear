@@ -17,12 +17,14 @@ sealed class Result<T> {
   };
 }
 
+/// It worked; [value] is the answer.
 final class Ok<T> extends Result<T> {
   const Ok(this.value);
 
   final T value;
 }
 
+/// It didn't; [failure] says why.
 final class Err<T> extends Result<T> {
   const Err(this.failure);
 

@@ -10,8 +10,10 @@ import 'package:fit_wear/features/profile/domain/repositories/profile_repository
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+/// A size together with the audience it was chosen for.
 typedef SizeChoice = ({int sizeValueId, String audience});
 
+/// The sizes chosen, and whether they differ from what is saved.
 class MySizesState extends Equatable {
   const MySizesState({
     this.status = LoadStatus.loading,

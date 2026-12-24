@@ -84,6 +84,7 @@ class NotificationsViewModel extends PagedListViewModel<AppNotification> {
   }
 }
 
+/// The unread numbers on the Inbox tab and the bell.
 class BadgesState extends Equatable {
   const BadgesState({this.unreadMessages = 0, this.unreadNotifications = 0});
 

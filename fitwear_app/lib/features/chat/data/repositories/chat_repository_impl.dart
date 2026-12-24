@@ -9,6 +9,7 @@ import 'package:fit_wear/features/chat/domain/repositories/chat_repository.dart'
 import 'package:fit_wear/features/location/domain/models/location_models.dart';
 import 'package:injectable/injectable.dart';
 
+/// Chats through the API. Live updates come separately, over the realtime client.
 @LazySingleton(as: ChatRepository)
 class ChatRepositoryImpl with RepositoryGuard implements ChatRepository {
   ChatRepositoryImpl(this._api, this.errorMapper);
@@ -104,6 +105,7 @@ class ChatRepositoryImpl with RepositoryGuard implements ChatRepository {
   Future<Result<void>> unblock(String userId) => guard(() => _api.unblock(userId));
 }
 
+/// The notification list through the API.
 @LazySingleton(as: NotificationsRepository)
 class NotificationsRepositoryImpl with RepositoryGuard implements NotificationsRepository {
   NotificationsRepositoryImpl(this._api, this.errorMapper);

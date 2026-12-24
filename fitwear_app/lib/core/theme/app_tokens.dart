@@ -12,6 +12,7 @@ abstract final class AppSpacing {
   static const double xxl = 48;
 }
 
+/// How round corners are.
 abstract final class AppRadii {
   static const double input = 14;
   static const double button = 16;
@@ -20,6 +21,7 @@ abstract final class AppRadii {
   static const double pill = 999;
 }
 
+/// Shared sizes of buttons, loaders and pictures.
 abstract final class AppSizes {
   /// Minimum tap target (Material and WCAG guidance).
   static const double minTapTarget = 48;
@@ -31,6 +33,7 @@ abstract final class AppSizes {
   static const double illustration = 96;
 }
 
+/// How long animations take.
 abstract final class AppMotion {
   static const fast = Duration(milliseconds: 150);
   static const medium = Duration(milliseconds: 250);
@@ -125,6 +128,7 @@ class FitWearTokens extends ThemeExtension<FitWearTokens> {
   }
 }
 
+/// Shorthand for theme values: `context.colors`, `context.textStyles`, `context.tokens`.
 extension FitWearThemeX on BuildContext {
   FitWearTokens get tokens => Theme.of(this).extension<FitWearTokens>()!;
   ColorScheme get colors => Theme.of(this).colorScheme;

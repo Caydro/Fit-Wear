@@ -5,6 +5,7 @@ import 'package:fit_wear/core/widgets/fw_loader.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// How much a button stands out: the main action, a second choice, or a quiet one.
 enum AppButtonVariant { primary, secondary, text }
 
 /// The one button for actions. While [isLoading] it shows the brand loader and

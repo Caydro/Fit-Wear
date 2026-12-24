@@ -164,6 +164,7 @@ class WalletView extends StatelessWidget {
   }
 }
 
+/// The available and held amounts at the top of the wallet.
 class _Balances extends StatelessWidget {
   const _Balances({required this.summary});
 

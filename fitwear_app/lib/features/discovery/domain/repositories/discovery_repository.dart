@@ -5,6 +5,7 @@ import 'package:fit_wear/features/discovery/domain/models/discovery_models.dart'
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 import 'package:fit_wear/features/location/domain/models/location_models.dart';
 
+/// Finding items: search, map, similar items and saved searches.
 abstract interface class DiscoveryRepository {
   Future<Result<CursorPage<ItemCard>>> search(
     SearchFilters filters,

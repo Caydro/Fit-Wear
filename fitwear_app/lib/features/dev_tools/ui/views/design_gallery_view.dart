@@ -161,6 +161,7 @@ class _DesignGalleryViewState extends State<DesignGalleryView> {
   }
 }
 
+/// A titled group of samples.
 class _Section extends StatelessWidget {
   const _Section({required this.title, required this.child});
 
@@ -181,6 +182,7 @@ class _Section extends StatelessWidget {
   );
 }
 
+/// One theme colour with its name.
 class _Swatch extends StatelessWidget {
   const _Swatch(this.name, this.background, this.foreground);
 
@@ -202,6 +204,7 @@ class _Swatch extends StatelessWidget {
   );
 }
 
+/// A sample page in a frame, so full-page views fit in the list.
 class _Framed extends StatelessWidget {
   const _Framed({required this.child});
 

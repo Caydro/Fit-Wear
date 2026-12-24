@@ -2,6 +2,7 @@ import 'package:fit_wear/core/l10n/l10n.dart';
 import 'package:fit_wear/core/router/app_router.dart';
 import 'package:fit_wear/core/theme/app_tokens.dart';
 import 'package:fit_wear/core/widgets/adaptive.dart';
+import 'package:fit_wear/core/widgets/app_credit.dart';
 import 'package:fit_wear/core/widgets/section_card.dart';
 import 'package:fit_wear/features/auth/ui/view_models/session_view_model.dart';
 import 'package:fit_wear/features/settings/domain/models/app_preferences.dart';
@@ -91,6 +92,7 @@ class SettingsView extends StatelessWidget {
               ],
             ),
           ],
+          const AppCredit(),
         ],
       ),
     );

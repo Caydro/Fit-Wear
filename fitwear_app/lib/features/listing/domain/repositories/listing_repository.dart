@@ -4,8 +4,10 @@ import 'package:fit_wear/core/pagination/paged_list_view_model.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_draft.dart';
 import 'package:fit_wear/features/listing/domain/models/listing_models.dart';
 
+/// The groups on "My listings".
 enum MyItemsTab { active, draft, paused, closed }
 
+/// Everything the app can do with items and member profiles.
 abstract interface class ListingRepository {
   Future<Result<ItemDetails>> createDraft(ListingDraft draft, {required String idempotencyKey});
   Future<Result<ItemDetails>> save(String id, ListingDraft draft);

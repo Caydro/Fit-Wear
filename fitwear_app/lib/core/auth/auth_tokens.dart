@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+/// The access token (short-lived) and the refresh token that replaces it.
 class AuthTokens extends Equatable {
   const AuthTokens({
     required this.accessToken,

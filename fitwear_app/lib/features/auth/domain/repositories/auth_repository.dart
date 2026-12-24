@@ -1,6 +1,7 @@
 import 'package:fit_wear/core/error/result.dart';
 import 'package:fit_wear/features/auth/domain/models/app_user.dart';
 
+/// A code is on its way: how long it lasts and when another can be sent.
 class OtpSent {
   const OtpSent({required this.expiresIn, required this.resendIn});
 

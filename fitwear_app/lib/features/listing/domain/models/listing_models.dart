@@ -1,11 +1,15 @@
 import 'package:equatable/equatable.dart';
 
+/// How worn an item is, best first.
 enum ItemCondition { newWithTags, newWithoutTags, likeNew, good, fair }
 
+/// What the owner wants for an item.
 enum DealType { exchange, sell, exchangeOrSell, giveAway }
 
+/// Who pays for shipping.
 enum ShippingPayer { seller, buyer }
 
+/// Where an item stands; only active ones are found by others.
 enum ItemStatus {
   draft,
   pendingReview,
@@ -30,11 +34,13 @@ T? enumFromApi<T extends Enum>(List<T> values, Object? api) {
   return null;
 }
 
+/// What a deal type means for the form and the buttons.
 extension DealTypeX on DealType {
   bool get needsPrice => this == DealType.sell || this == DealType.exchangeOrSell;
   bool get acceptsExchange => this == DealType.exchange || this == DealType.exchangeOrSell;
 }
 
+/// An amount in the smallest unit (piastres), so nothing is lost to rounding.
 class Money extends Equatable {
   const Money(this.amountMinor, this.currency);
 
@@ -45,6 +51,7 @@ class Money extends Equatable {
   List<Object?> get props => [amountMinor, currency];
 }
 
+/// One photo in the three sizes the server makes.
 class ItemPhoto extends Equatable {
   const ItemPhoto({
     required this.id,
@@ -62,6 +69,7 @@ class ItemPhoto extends Equatable {
   List<Object?> get props => [id, thumbUrl, mediumUrl, largeUrl];
 }
 
+/// What anyone may know about a member. Never phone, email or exact place.
 class SellerSummary extends Equatable {
   const SellerSummary({
     required this.id,
@@ -111,6 +119,7 @@ class SellerSummary extends Equatable {
   ];
 }
 
+/// An item as shown in lists.
 class ItemCard extends Equatable {
   const ItemCard({
     required this.id,
@@ -158,6 +167,7 @@ class ItemCard extends Equatable {
   ];
 }
 
+/// An id with its name, e.g. a material or a style.
 class NamedRef extends Equatable {
   const NamedRef(this.id, this.name);
 
@@ -168,6 +178,7 @@ class NamedRef extends Equatable {
   List<Object?> get props => [id, name];
 }
 
+/// Everything on an item's page.
 class ItemDetails extends Equatable {
   const ItemDetails({
     required this.id,
@@ -320,6 +331,7 @@ class ItemDetails extends Equatable {
   ];
 }
 
+/// What the seller would get after our fee and VAT, worked out by the server.
 class FeePreview extends Equatable {
   const FeePreview({
     required this.priceMinor,

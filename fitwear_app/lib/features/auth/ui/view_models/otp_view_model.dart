@@ -8,6 +8,7 @@ import 'package:fit_wear/features/auth/domain/repositories/auth_repository.dart'
 import 'package:fit_wear/features/auth/ui/view_models/form_status.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+/// The code screen: checking, wrong code, and the countdown to a new one.
 class OtpState extends Equatable {
   const OtpState({
     required this.phone,

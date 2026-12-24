@@ -3,6 +3,7 @@ import 'package:fit_wear/core/network/api_client.dart';
 import 'package:fit_wear/core/network/api_response.dart';
 import 'package:injectable/injectable.dart';
 
+/// The API calls behind items and member profiles.
 @lazySingleton
 class ListingApiService {
   ListingApiService(this._client);

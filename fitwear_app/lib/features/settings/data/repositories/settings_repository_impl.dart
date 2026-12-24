@@ -3,6 +3,7 @@ import 'package:fit_wear/features/settings/domain/models/app_preferences.dart';
 import 'package:fit_wear/features/settings/domain/repositories/settings_repository.dart';
 import 'package:injectable/injectable.dart';
 
+/// Keeps language and appearance on the phone.
 @LazySingleton(as: SettingsRepository)
 class SettingsRepositoryImpl implements SettingsRepository {
   SettingsRepositoryImpl(this._store);

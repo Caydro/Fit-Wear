@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:fit_wear/core/network/api_client.dart';
 import 'package:injectable/injectable.dart';
 
+/// The API's lookup lists: categories, sizes, colours, brands and so on.
 @lazySingleton
 class CatalogApiService {
   CatalogApiService(this._client);

@@ -8,6 +8,7 @@ import 'package:fit_wear/features/discovery/domain/repositories/discovery_reposi
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
+/// Counts changes so hearts redraw; which items are saved lives in the repository.
 class FavoriteHeartsState extends Equatable {
   const FavoriteHeartsState({this.version = 0});
 
@@ -18,19 +19,23 @@ class FavoriteHeartsState extends Equatable {
   List<Object?> get props => [version];
 }
 
+/// What came of tapping a heart.
 sealed class FavoriteToggleOutcome {
   const FavoriteToggleOutcome();
 }
 
+/// The heart changed.
 final class FavoriteToggled extends FavoriteToggleOutcome {
   const FavoriteToggled({required this.isFavorite});
   final bool isFavorite;
 }
 
+/// A guest tapped it: invite them to sign in.
 final class FavoriteNeedsSignIn extends FavoriteToggleOutcome {
   const FavoriteNeedsSignIn();
 }
 
+/// It could not be saved, so the heart went back.
 final class FavoriteFailed extends FavoriteToggleOutcome {
   const FavoriteFailed(this.failure);
   final Failure failure;

@@ -3,6 +3,7 @@ import 'package:fit_wear/core/network/api_client.dart';
 import 'package:fit_wear/core/network/api_response.dart';
 import 'package:injectable/injectable.dart';
 
+/// The API calls behind chats, meeting places, blocking and notifications.
 @lazySingleton
 class ChatApiService {
   ChatApiService(this._client);

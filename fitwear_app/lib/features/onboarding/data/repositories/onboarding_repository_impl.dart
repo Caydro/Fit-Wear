@@ -6,6 +6,7 @@ import 'package:fit_wear/features/auth/domain/models/app_user.dart';
 import 'package:fit_wear/features/onboarding/domain/repositories/onboarding_repository.dart';
 import 'package:injectable/injectable.dart';
 
+/// Remembers on the phone that the tour was seen, and the home city.
 @LazySingleton(as: OnboardingRepository)
 class OnboardingRepositoryImpl implements OnboardingRepository {
   OnboardingRepositoryImpl(this._store);

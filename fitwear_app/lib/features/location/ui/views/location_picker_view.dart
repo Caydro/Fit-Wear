@@ -191,6 +191,7 @@ class _LocationPickerViewState extends State<LocationPickerView> {
   }
 }
 
+/// The search field and what it found.
 class _SearchPanel extends StatelessWidget {
   const _SearchPanel({required this.controller, required this.state});
 
@@ -258,6 +259,7 @@ class _SearchPanel extends StatelessWidget {
   }
 }
 
+/// The chosen place with the buttons to confirm it.
 class _BottomPanel extends StatelessWidget {
   const _BottomPanel({
     required this.state,

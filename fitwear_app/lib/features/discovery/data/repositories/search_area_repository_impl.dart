@@ -4,6 +4,7 @@ import 'package:fit_wear/features/location/domain/models/location_models.dart';
 import 'package:fit_wear/features/onboarding/domain/repositories/onboarding_repository.dart';
 import 'package:injectable/injectable.dart';
 
+/// Finds the best known area: the phone's position, else the home city.
 @LazySingleton(as: SearchAreaRepository)
 class SearchAreaRepositoryImpl implements SearchAreaRepository {
   SearchAreaRepositoryImpl(this._device, this._onboarding) : _clock = DateTime.now;

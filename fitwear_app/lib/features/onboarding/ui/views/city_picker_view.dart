@@ -70,6 +70,7 @@ class CityPickerView extends StatelessWidget {
   }
 }
 
+/// Grey lines while the cities load.
 class _CitySkeleton extends StatelessWidget {
   const _CitySkeleton();
 

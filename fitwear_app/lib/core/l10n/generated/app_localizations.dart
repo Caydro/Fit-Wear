@@ -2847,6 +2847,12 @@ abstract class AppLocalizations {
   /// **'Photo'**
   String get chatPhoto;
 
+  /// No description provided for @appCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'v1 made by caydro'**
+  String get appCredit;
+
   /// No description provided for @inboxPickTitle.
   ///
   /// In en, this message translates to:

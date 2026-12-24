@@ -70,6 +70,7 @@ class StatusView extends StatelessWidget {
   }
 }
 
+/// A list with nothing in it: says what belongs there and offers a way to start.
 class EmptyView extends StatelessWidget {
   const EmptyView({
     required this.title,
