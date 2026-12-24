@@ -108,20 +108,25 @@ class SecurityTest extends TestCase
         }
     }
 
-    public function test_chat_photos_are_stored_without_their_gps_location(): void
+    public function test_no_stored_photo_keeps_its_gps_location(): void
     {
         Storage::fake('public');
-        $item = Item::factory()->active()->create();
-        $this->actingAsMember(User::factory()->withVerifiedPhone()->create());
-        $chat = $this->postJson("/api/v1/items/{$item->ulid}/conversation")->json('data.id');
+        $member = $this->actingAsMember(User::factory()->withVerifiedPhone()->create());
+        $chat = $this->postJson('/api/v1/items/'.Item::factory()->active()->create()->ulid.'/conversation')->json('data.id');
+        $own = Item::factory()->active()->create(['user_id' => $member->id]);
+        $json = ['Accept' => 'application/json'];
 
-        $this->post("/api/v1/conversations/{$chat}/messages", ['photo' => $this->photoWithGps()], ['Accept' => 'application/json'])->assertCreated();
+        $this->post("/api/v1/conversations/{$chat}/messages", ['photo' => $this->photoWithGps()], $json)->assertCreated();
+        $this->post("/api/v1/items/{$own->ulid}/photos", ['photo' => $this->photoWithGps()], $json)->assertCreated();
+        $this->post('/api/v1/me/avatar', ['avatar' => $this->photoWithGps()], $json)->assertOk();
 
-        $stored = Message::query()->latest('id')->firstOrFail()->getFirstMedia('photo');
-        foreach (Storage::disk('public')->allFiles() as $file) {
-            $this->assertStringNotContainsString('Exif', Storage::disk('public')->get($file), "{$file} kept its metadata");
+        $files = Storage::disk('public')->allFiles();
+        $this->assertGreaterThanOrEqual(6, count($files));
+        foreach ($files as $file) {
+            $this->assertFalse(str_contains((string) Storage::disk('public')->get($file), 'Exif'), "{$file} kept its metadata");
         }
-        $this->assertNotNull($stored);
+        $sent = Message::query()->latest('id')->firstOrFail()->getFirstMedia('photo');
+        $this->assertGreaterThanOrEqual(600, getimagesize($sent->getPath())[0], 'the picture itself is intact');
     }
 
     public function test_huge_chat_photos_are_refused_before_they_are_opened(): void

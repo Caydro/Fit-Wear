@@ -3,6 +3,7 @@
 namespace App\Support\Media;
 
 use Illuminate\Http\UploadedFile;
+use Spatie\Image\Enums\ImageDriver;
 use Spatie\Image\Image;
 
 /**
@@ -24,7 +25,14 @@ class PhotoCleaner
         $cleanPath = tempnam(sys_get_temp_dir(), 'photo').'.jpg';
 
         try {
-            Image::load($photo->getRealPath())->width($maxEdge)->height($maxEdge)->format('jpg')->save($cleanPath);
+            // GD on purpose. Left to choose, the library takes Imagick where it is installed (most
+            // Linux servers), and Imagick copies the GPS position into the new file.
+            Image::useImageDriver(ImageDriver::Gd)
+                ->loadFile($photo->getRealPath())
+                ->width($maxEdge)
+                ->height($maxEdge)
+                ->format('jpg')
+                ->save($cleanPath);
 
             return $store($cleanPath);
         } finally {
