@@ -18,6 +18,8 @@ Work through this list before every store release. Items marked "you" need your 
 
 ## Server
 - [ ] `APP_ENV=production`, `APP_DEBUG=false`, HTTPS only, real `APP_KEY`.
+- [ ] `TRUSTED_PROXIES` set to your load balancer's addresses. Without it every member shares one rate limit and sign-in stops working under load.
+- [ ] An outgoing mail service (`MAIL_*`). Password codes are sent by email.
 - [ ] MySQL 8.4 with daily backups, plus a tested restore.
 - [ ] Redis for cache, queue and locks (`CACHE_STORE=redis`, `QUEUE_CONNECTION=redis`).
 - [ ] Meilisearch for search (`SCOUT_DRIVER=meilisearch`), then `php artisan scout:sync-index-settings` and `php artisan scout:import "App\Models\Item"`.
@@ -25,7 +27,9 @@ Work through this list before every store release. Items marked "you" need your 
 - [ ] A queue worker (Horizon on Linux) and a cron entry for `php artisan schedule:run` every minute.
 - [ ] Deploy: `composer install --no-dev -o`, `php artisan migrate --force`, `php artisan optimize`, `php artisan filament:assets`, `php artisan storage:link`.
 - [ ] Seed reference data once: `php artisan db:seed --class=DatabaseSeeder` (idempotent).
+- [ ] Change the one-time password right after the first sign-in (admin panel, account menu, Profile). Consider two-factor sign-in for admins: they can move money.
 - [ ] Create the first admin: `php artisan staff:create you@example.com "Name" --role=admin`.
+- [ ] An independent security test before real money goes through the app.
 - [ ] Error monitoring: connect Sentry or similar to Laravel's log, and set the app's `CrashReporter` adapter.
 - [ ] Rate limits reviewed for your expected traffic (`AppServiceProvider::configureRateLimiting`).
 
