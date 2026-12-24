@@ -19,6 +19,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # The version this code was generated and formatted with. Raise it together with yours.
+          flutter-version: "3.50.1"
           cache: true
       - run: flutter pub get
       - name: Generated code is up to date
@@ -27,7 +29,11 @@ jobs:
           flutter gen-l10n
           # The saved copies are formatted like the rest of the code.
           dart format lib
-          git diff --exit-code -- .
+          git diff --exit-code -- . && exit 0
+          # Show what differs right on the run's page.
+          git diff --stat -- . | while read -r line; do echo "::error::$line"; done
+          git diff -U0 -- . | grep '^[-+]' | head -40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0} END {print ""}' | sed 's/^/::error title=Differences::/'
+          exit 1
       - name: Format
         run: dart format --output=none --set-exit-if-changed lib test
       - name: Analyze
@@ -48,6 +54,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # The version this code was generated and formatted with. Raise it together with yours.
+          flutter-version: "3.50.1"
           cache: true
       - run: flutter pub get
       # Signed with the debug key until release signing secrets are added to the repository.

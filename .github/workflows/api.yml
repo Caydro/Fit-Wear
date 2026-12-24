@@ -44,6 +44,15 @@ jobs:
           DB_HOST: 127.0.0.1
           DB_USERNAME: root
           DB_PASSWORD: ""
-        run: php artisan test
+        run: php artisan test --log-junit junit.xml
+      - name: Name the failed tests on the run's page
+        if: failure()
+        run: |
+          [ -f junit.xml ] || exit 0
+          php -r '
+            foreach (simplexml_load_file("junit.xml")->xpath("//testcase[failure or error]") as $case) {
+              $text = trim((string) ($case->failure ?: $case->error));
+              echo "::error title=", $case["name"], "::", strtr(substr($text, 0, 1500), ["%" => "%25", "\r" => "", "\n" => "%0A"]), "\n";
+            }'
       - name: Security audit
         run: composer audit
